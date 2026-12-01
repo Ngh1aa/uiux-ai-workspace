@@ -1,14 +1,17 @@
 # Nền tảng kiến thức
 
-Giải thích **vì sao** một màn đẹp và dùng được, để các luật trong [`TASTE.md`](../TASTE.md),
-[`CRAFT.md`](../CRAFT.md) và skill không chỉ là danh sách phải thuộc. TASTE thắng mọi trang ở đây.
-Chỉ mở trang cần cho việc đang làm. Phần Claude vốn đã biết (định nghĩa chung) được lược; trang giữ quyết định,
-số liệu, đặc thù tiếng Việt và gu chủ repo.
+Giải thích **vì sao** một màn đẹp và dùng được. Chỉ mở trang cần cho việc đang làm.
+
+**Mọi trang ở đây là mặc định, không phải luật.** Số liệu và lời khuyên (số màu, số họ chữ, mật độ, kiểu bố cục,
+số chuyển động) là điểm xuất phát khi phong cách chưa nói gì. Brief, mẫu tham khảo hay [bộ gu](styles/README.md)
+nói khác thì theo đó. Chỉ [`TASTE.md`](../TASTE.md) (chuẩn chất lượng) là luôn giữ; xem "Phong cách thắng mặc
+định" ở [`CRAFT.md`](../CRAFT.md).
 
 | Trang | Đọc khi |
 |---|---|
 | [`examples/`](examples/README.md) | **Xem trước tiên:** các cặp Sai/Đúng có ảnh, và màn chủ repo đã duyệt khi có |
-| [`owner-picks.md`](owner-picks.md) | **Website, landing:** 9 trang chủ repo chọn, vì sao đẹp, số đo chuyển động; công thức dựng sẵn ở [`motion-recipes/`](motion-recipes/index.html) |
+| [`styles/`](styles/README.md) | Phong cách lấy từ đâu; các bộ gu tuỳ chọn |
+| [`owner-picks.md`](owner-picks.md) | Một bộ tham khảo cho website, landing: 9 trang chủ repo từng chọn, số đo chuyển động; công thức dựng sẵn ở [`motion-recipes/`](motion-recipes/index.html) |
 | [`layout-and-density.md`](layout-and-density.md) | Chia vùng, lưới, mật độ, khi màn còn trống |
 | [`gestalt-and-hierarchy.md`](gestalt-and-hierarchy.md) | Nhóm khối, thứ bậc, tự kiểm bằng làm mờ và bản xám |
 | [`composition.md`](composition.md) | Cân bằng, nhịp, chữ ký thị giác, landing mỗi section một hình |

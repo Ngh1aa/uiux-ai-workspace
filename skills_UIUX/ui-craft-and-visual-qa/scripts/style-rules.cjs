@@ -12,7 +12,7 @@ const STYLE_RULES = new Set([
   'gradient-surface', 'tile-rainbow', 'chart-donut', 'chart-gauge', 'chart-legend', 'colors', 'coverage',
   'flat-scale', 'panel-orphan', 'panel-void', 'thin-highlight', 'void', 'dot', 'emoji', 'subtitle',
   // static-check
-  'generic-font', 'purple-gradient', 'arrow',
+  'generic-font', 'purple-gradient', 'arrow', 'eyebrow',
   // flow-check
   'caption', 'disabled-reason', 'label-long', 'time-no-date',
 ]);

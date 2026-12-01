@@ -4,10 +4,11 @@ Mỗi loại màn trả lời một câu hỏi chính của người dùng. Xác
 nội dung. Màn mẫu chạy được nằm trong [`mobile.html`](mobile.html), [`web.html`](web.html) và
 [`landing.html`](landing.html) (khung section landing page).
 
-Áp dụng cùng [`TASTE.md`](../../TASTE.md). Nếu một quy tắc ở đây mâu thuẫn với yêu cầu của dự án,
-theo dự án.
+Áp dụng cùng [`TASTE.md`](../../TASTE.md). Phần **câu hỏi của màn và cấu trúc** dùng cho mọi phong cách; phần
+**bề mặt** (một card nổi bật, một màu nhấn, nút nền đậm, thanh điều hướng dạng viên) là mặc định của starter,
+phong cách của dự án hoặc mẫu tham khảo thắng.
 
-## Quy tắc chung cho mọi màn
+## Mặc định chung của starter
 
 - Một màn tối đa **một** card nổi bật (`.app-hero`). Thanh tab và nút chính không tính.
 - Mọi card cùng một bán kính (`--ds-card-radius`). Khối lồng bên trong dùng bán kính nhỏ hơn.

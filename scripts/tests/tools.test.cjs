@@ -78,7 +78,7 @@ test('new-project: ghi chú giao lấy mẫu từ CRAFT.md và FLOW.md, brief tr
   const notes = fs.readFileSync(path.join(dir, 'DESIGN-NOTES.md'), 'utf8');
   assert.ok(notes.includes(project.textBlock('CRAFT.md')));
   assert.ok(notes.includes(project.textBlock('FLOW.md')));
-  assert.match(notes, /Một điểm táo bạo/);
+  assert.match(notes, /Nguồn phong cách/);
   assert.match(notes, /Chưa kiểm:/);
   assert.match(notes, /`CHƯA DUYỆT`/);
   const brief = fs.readFileSync(path.join(dir, 'BRAND-BRIEF.md'), 'utf8');

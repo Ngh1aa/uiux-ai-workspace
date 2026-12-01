@@ -45,7 +45,7 @@ chú dự án có sẵn bảng sơ đồ trang.
 1. Điền khối kế hoạch thị giác của [CRAFT.md](../CRAFT.md), ghi tên trang mẫu đã chọn ở bước 1 và ý tưởng của
    ngành sẽ thành tương tác hoặc hình khối (chữ ký thị giác).
 2. Dựng 2–3 hướng cho **trang chủ**, cùng nội dung thật, khác nhau về cấu trúc và thứ bậc, không chỉ khác màu.
-   Chuyển động lấy từ [motion-recipes](../foundations/motion-recipes/index.html), tối đa 3 công thức mỗi trang.
+   Chuyển động theo phong cách; công thức dựng sẵn ở [motion-recipes](../foundations/motion-recipes/index.html).
 3. Chụp 390 và 1440 px, gửi chủ repo chọn theo [cổng duyệt hướng](../WORKFLOWS.md#cổng-duyệt-hướng-m-l-xl).
    **Dừng** các trang còn lại cho tới khi có câu trả lời.
 

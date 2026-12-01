@@ -1,7 +1,7 @@
 # Bố cục, lưới và mật độ
 
 Chia màn thế nào để gọn mà vẫn đầy đặn. Đọc khi dựng màn từ cỡ S, nhất là desktop và artboard.
-[`TASTE.md`](../TASTE.md) thắng mọi số liệu ở đây; brief dự án thắng TASTE.
+Số liệu ở đây là mặc định; phong cách của brief hoặc mẫu thắng (dày đặc kiểu tạp chí hay thoáng rộng đều được).
 
 ## 1. Khoảng trắng chủ động và bị động
 

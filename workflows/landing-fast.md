@@ -12,13 +12,14 @@ trọng (như bỏ qua playbook ngành). Mười bước dưới đây là phầ
 2. **Mở playbook đúng ngành** trong [`industry-playbooks/references/`](../skills_UIUX/industry-playbooks/SKILL.md)
    (bán hàng: `ecommerce-website.md`, phần mềm: `saas-website.md`, chung: `landing-page.md`). Ghi ra một
    điều playbook đòi mà trang phải có, ví dụ thẻ sản phẩm bán hàng phải dẫn tới trang chi tiết hoặc giỏ hàng.
-3. **Tạo khung:** `node scripts/new-project.cjs <thư mục> --kind landing`. Khung kiểu biên tập có sẵn chỗ giữ
-   ảnh, menu, form có màn kết quả và ba chuyển động có bản tĩnh. Chỉ giữ phần brief yêu cầu.
+3. **Tạo khung:** `node scripts/new-project.cjs <thư mục> --kind landing`. Khung có sẵn chỗ giữ ảnh, menu, form
+   có màn kết quả và chuyển động có bản tĩnh. Chỉ giữ phần brief yêu cầu. Khung không bắt buộc: phong cách khác
+   xa bố cục của khung thì dựng từ trang trắng, vẫn giữ `data-flow-form` và `[data-result]` để bấm thử được.
 4. **Ghi năm dòng vào `DESIGN-NOTES.md`** trước khi dựng: nguồn phong cách (mẫu hoặc bộ gu), một ý tưởng của ngành thành hình
    khối hoặc chuyển động, họ chữ, màu (nền, chữ, một màu nhấn), bo góc.
 5. **Đổi `brand.css`** theo năm dòng đó, rồi chạy `python3 design-system/scripts/check-brand.py brand.css`.
-6. **Hai hướng cho phần đầu trang:** giữ nguyên phần dưới, đổi hero (thêm class `hero--b` là có hướng thứ
-   hai). Hai hướng phải khác cấu trúc, không chỉ khác màu.
+6. **Hai hướng cho phần đầu trang** khi tự đề xuất phong cách: giữ nguyên phần dưới, đổi hero. Hai hướng phải
+   khác cấu trúc, không chỉ khác màu. Làm sát một mẫu thì một hướng theo mẫu là đủ.
 7. **Mỗi thứ bấm được dẫn tới chỗ thật.** Chưa có trang đích thì ghi trong ghi chú giao, không để `href="#"`.
 8. **Soát một lệnh:** `node scripts/design-check.cjs <trang.html> --kind web`. Lệnh soát nguồn, render ở bốn cỡ
    màn, thương hiệu và bấm thử thật (menu, Back, form có `data-flow-form`, giảm chuyển động).
