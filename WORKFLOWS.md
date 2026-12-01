@@ -1,13 +1,10 @@
 # Chọn workflow theo cỡ việc
 
-**Đây là nguồn định tuyến duy nhất:** việc lớn cỡ nào và cần làm những bước gì. Danh sách skill của mỗi cỡ dưới đây là đủ; nếu một skill
-gợi ý đọc thêm skill khác thì chỉ đọc khi việc thật sự cần.
+**Nguồn định tuyến duy nhất:** việc lớn cỡ nào, làm những bước gì. Danh sách skill của mỗi cỡ là đủ; skill gợi ý đọc
+thêm skill khác thì chỉ đọc khi việc thật sự cần.
 
-Mọi cỡ việc trên dự án khách hàng đều bắt đầu từ brand brief
-([`BRAND-BRIEF.template.md`](BRAND-BRIEF.template.md)); việc nhỏ thì đọc lại brief đã có.
-
-> Quy tắc vàng: chọn cỡ **nhỏ nhất** đủ an toàn. Việc nhỏ chạy quy trình lớn là lãng phí;
-> việc lớn chạy quy trình nhỏ là nợ thiết kế.
+Dự án khách hàng bắt đầu từ brand brief ([`BRAND-BRIEF.template.md`](BRAND-BRIEF.template.md)).
+Chọn cỡ **nhỏ nhất** đủ an toàn.
 
 ## 1. Xác định cỡ việc trong 30 giây
 
@@ -28,14 +25,13 @@ Mọi cỡ việc trên dự án khách hàng đều bắt đầu từ brand bri
 | **L** Khu vực sản phẩm | Làm lại phần giới thiệu ban đầu và trang chủ app, website nhiều trang |
 | **XL** Sản phẩm mới | App mới từ con số 0, dựng design system |
 
-Không chắc? Chọn cỡ lớn hơn một bậc cho phần **nghiên cứu và cấu trúc**, giữ cỡ nhỏ cho phần **thị giác**.
+Không chắc thì chọn lớn hơn một bậc cho **nghiên cứu và cấu trúc**, giữ cỡ nhỏ cho **thị giác**.
 
 ## 2. Workflow theo cỡ
 
 Mỗi workflow có: bước làm, skill cần đọc (chỉ đọc đúng những file này) và sản phẩm phải giao.
-**Đẹp hay xấu do chủ repo chấm khi xem ảnh.** Agent không chấm điểm phần nhìn và không tự kết luận "đẹp" hay
-"Đạt" cho thị giác; agent chỉ soát lỗi giao diện và luồng, tức checker, FLOW và các hard fail của
-[rubric](skills_UIUX/design-critique-and-rationale/references/quality-bar-rubric.md).
+**Đẹp hay xấu do chủ repo chấm khi xem ảnh.** Agent không chấm điểm phần nhìn; chỉ soát lỗi: checker, FLOW và hard
+fail của [rubric](skills_UIUX/design-critique-and-rationale/references/quality-bar-rubric.md).
 
 ### XS — Micro và S — Component, trạng thái
 
@@ -49,9 +45,7 @@ dựng từ token, viết chữ cho lỗi và trạng thái rỗng. Bước chi 
 
 ### M — Màn hình / tính năng
 
-Đường đọc trước khi dựng: START-HERE → AGENTS → TASTE → CRAFT → [FLOW](FLOW.md) → trang này → bốn
-SKILL.md dưới đây. Reference, pattern và nền tảng chỉ mở đúng phần cần khi quyết định phát sinh
-(`python scripts/reading-paths.py` đo độ dài đường đọc).
+Đọc trước khi dựng: [FLOW](FLOW.md) và bốn SKILL.md dưới đây; reference chỉ mở đúng phần cần.
 
 1. **Khung vấn đề** (1 trang): người dùng là ai, việc chính, câu "Làm sao để", kết quả đo được.
    Brief chỉ nêu giải pháp, hoặc chưa ai biết người dùng là ai, thì chạy
@@ -72,43 +66,29 @@ SKILL.md dưới đây. Reference, pattern và nền tảng chỉ mở đúng ph
   [`visual-design-direction`](skills_UIUX/visual-design-direction/SKILL.md) ·
   [`ui-craft-and-visual-qa`](skills_UIUX/ui-craft-and-visual-qa/SKILL.md) ·
   [`design-critique-and-rationale`](skills_UIUX/design-critique-and-rationale/SKILL.md)
-- Bắt buộc: [`CRAFT.md`](CRAFT.md) và khối kế hoạch thị giác của nó trước bước 5. Cần chi tiết hơn
-  thì mở [craft standards](skills_UIUX/ui-craft-and-visual-qa/references/craft-standards.md).
+- Bắt buộc: khối kế hoạch thị giác của [`CRAFT.md`](CRAFT.md) trước bước 5.
 - Mobile thêm: [`mobile-app-design`](skills_UIUX/mobile-app-design/SKILL.md) và dòng nền tảng ở mục 3.
 - Web, hoặc sản phẩm tài chính trên mọi nền tảng, thêm: dòng nền tảng tương ứng ở mục 3, và một playbook đúng ngành của khách trong
   [`industry-playbooks`](skills_UIUX/industry-playbooks/SKILL.md) (không có thì bỏ qua).
 - **Website và landing, bắt buộc trước bước 5:** đọc [`owner-picks`](foundations/owner-picks.md) và hỏi chủ repo
   hai điều: có được dùng ảnh thật không, chữ và màu gần trang mẫu nào. Chưa có câu trả lời thì chưa dựng thị giác.
-- Mẫu tài liệu: [`templates/ux/`](skills_UIUX/templates/ux/README.md) (khung vấn đề, luồng việc, đặc tả khung dây,
-  [duyệt hướng](skills_UIUX/templates/ux/direction-approval.md)).
+- Mẫu tài liệu: [`templates/ux/`](skills_UIUX/templates/ux/README.md).
 - Giao: luồng, bảng màn hình × trạng thái, màn đã dựng ở 2 cỡ, danh sách lỗi đã soát, ghi chú bàn giao.
 - Xong khi: đạt mục 4; phần nhìn ghi `CHƯA DUYỆT` tới khi chủ repo xem ảnh.
 
 #### Cổng duyệt hướng (M, L, XL)
 
-Đổi hướng sau khi đã dựng mười màn tốn gấp nhiều lần đổi khi mới có một màn. Vì vậy:
-
-1. Dựng 2–3 hướng trên **cùng** màn quyết định chính, cùng nội dung thật, cùng khung. Các hướng phải khác
-   nhau về bản chất (thứ bậc, mật độ, giọng thị giác), không chỉ khác màu.
-2. Ghi vào [mẫu duyệt hướng](skills_UIUX/templates/ux/direction-approval.md): mỗi hướng phục vụ việc chính
-   ra sao, đánh đổi gì, rủi ro gì, và hướng được đề xuất kèm lý do.
-3. Đưa người quyết định (khách, chủ sản phẩm) xem ảnh chụp, **dừng** các màn còn lại cho tới khi có câu trả lời.
-4. Không có ai để hỏi (đề chuẩn, làm thử, khách vắng) thì đi tiếp với hướng đề xuất, ghi trạng thái
-   `CHƯA DUYỆT` trong mẫu và trong ghi chú giao. Không ghi là đã duyệt khi chưa ai chọn.
-
-Với L và XL, hướng được duyệt mới là đầu vào cho bước "Thử trên 3 màn hình khác bản chất".
+Dựng 2–3 hướng khác nhau về bản chất trên **cùng** màn quyết định chính, gửi người quyết định xem ảnh và
+**dừng** các màn còn lại tới khi có câu trả lời. Không có ai để hỏi thì đi tiếp với hướng đề xuất và ghi
+`CHƯA DUYỆT`. Cách làm: [workflows/direction-gate.md](workflows/direction-gate.md).
 
 ### L — Khu vực sản phẩm, làm lại
 
 Như **M**, cộng: đánh giá hiện trạng và 3–5 sản phẩm tham chiếu, kiến trúc thông tin cho cả khu vực, hướng
 thị giác thử trên 3 màn khác bản chất, soát lỗi 3 vòng. Bước chi tiết: [workflows/L-XL.md](workflows/L-XL.md).
 
-- Sản phẩm đã có code: [`brownfield-redesign`](skills_UIUX/brownfield-redesign/SKILL.md) là bắt buộc.
-- Skill thêm: [`website-audit-and-redesign`](skills_UIUX/website-audit-and-redesign/SKILL.md) hoặc
-  [`mobile-app-design`](skills_UIUX/mobile-app-design/SKILL.md),
-  [`design-reference-research-and-benchmark`](skills_UIUX/design-reference-research-and-benchmark/SKILL.md),
-  [`information-architecture`](skills_UIUX/information-architecture/SKILL.md),
-  [`research-lite`](skills_UIUX/design-thinking-lite/references/research-lite/README.md) khi thiếu hiểu biết người dùng.
+- Sản phẩm đã có code: [`brownfield-redesign`](skills_UIUX/brownfield-redesign/SKILL.md) là bắt buộc. Website từ hai
+  trang: track Hệ thống website (mục 3). Danh sách skill thêm ở file bước chi tiết.
 - Xong khi: như M, cộng ảnh nhất quán xuyên màn hình.
 
 ### XL — Sản phẩm mới / chưa có design system
@@ -116,9 +96,6 @@ thị giác thử trên 3 màn khác bản chất, soát lỗi 3 vòng. Bước 
 Như **L**, cộng khám phá, nguyên tắc trải nghiệm, track Design System chạy song song và kế hoạch kiểm chứng
 (chi tiết trong [workflows/L-XL.md](workflows/L-XL.md)).
 
-- Skill thêm: [`audience-intent-and-top-tasks`](skills_UIUX/audience-intent-and-top-tasks/SKILL.md),
-  [`experience-principles-and-signature-moments`](skills_UIUX/experience-principles-and-signature-moments/SKILL.md),
-  [`design-system-and-components`](skills_UIUX/design-system-and-components/SKILL.md).
 - Xong khi: như L, cộng design system qua `validate.py`.
 
 ## 3. Track theo nền tảng và track đặc thù
@@ -151,10 +128,10 @@ Bảng chọn; cách làm và lưu ý của từng track ở [workflows/tracks.m
 - Đã **nhìn ảnh chụp trang đã dựng**; đủ trạng thái liên quan (rỗng, đang tải, lỗi, nội dung dài, chữ lớn, tối).
 - Luồng đạt [FLOW.md](FLOW.md), `flow-check` không có lỗi chắc chắn; luồng bắt buộc FAIL hoặc UNKNOWN chặn
   kết luận Đạt.
-- Contrast và vùng chạm đạt [`CRAFT.md`](CRAFT.md); không hard fail nào của rubric. Không chấm điểm phần nhìn.
+- Contrast và vùng chạm đạt [`CRAFT.md`](CRAFT.md); không hard fail nào của rubric.
 - Ghi rõ điều gì **chưa** kiểm chứng (người dùng thật, thiết bị thật, trình đọc màn hình).
 - M trở lên: hướng thị giác đã qua cổng duyệt, hoặc ghi `CHƯA DUYỆT`. L, XL có agent độc lập soát lỗi theo
-  [hồ sơ ảnh](skills_UIUX/design-critique-and-rationale/references/independent-review.md); agent đó cũng không chấm đẹp.
+  [hồ sơ ảnh](skills_UIUX/design-critique-and-rationale/references/independent-review.md).
 - Website nhiều trang: `site-check` không còn lỗi (mục 3, track Hệ thống website).
 - Lỗi mới checker và rubric đều không bắt được thì ghi vào [`TASTE-LOG.md`](TASTE-LOG.md).
 - Redesign sản phẩm có code: `overlay-check.py` không còn lỗi, test hành vi xanh trước và sau, ADN được giữ
@@ -162,8 +139,5 @@ Bảng chọn; cách làm và lưu ý của từng track ở [workflows/tracks.m
 
 ## 5. Khi agent có agent con
 
-- Phiên chính giữ brief, TASTE và mọi quyết định: đề xuất hướng, kết luận soát lỗi, lời giao.
-- Cổng duyệt hướng: mỗi hướng một agent con, cùng file nội dung và cùng khung, khác luận điểm cấu trúc. Tối đa
-  3 agent cùng lúc. Phiên chính chụp, mở ảnh, điền mẫu duyệt hướng rồi hỏi người quyết định kèm ảnh.
-- Soát độc lập: agent mới, chỉ nhận hồ sơ ảnh; không dùng lại agent đã dựng màn.
-- Agent con trả về đường dẫn file và kết quả lệnh. Phiên chính tự mở ảnh, không nhận lời "đã đạt".
+Phiên chính giữ brief, TASTE và mọi quyết định; agent con chỉ dựng hoặc soát. Cách chia việc:
+[workflows/subagents.md](workflows/subagents.md).

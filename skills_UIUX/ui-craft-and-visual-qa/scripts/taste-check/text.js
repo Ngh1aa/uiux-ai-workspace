@@ -95,7 +95,7 @@ const textRules = {
       }
       // Chữ bị cắt bằng dấu …
       if (st.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1) {
-        warnings.push({ rule: 'ellipsis', message: `Chữ bị cắt bằng "…": ${describe(el)}` });
+        errors.push({ rule: 'ellipsis', message: `Chữ bị cắt bằng "…": ${describe(el)}. TASTE: không bao giờ cắt chữ; nới ô hoặc cho xuống dòng` });
       }
     }
   },

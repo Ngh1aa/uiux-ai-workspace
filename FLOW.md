@@ -15,17 +15,15 @@ Không thêm ngoại lệ ở đây để nới một dòng của TASTE.
 - Mỗi màn cần giải thích được đường vào. Màn khởi đầu, deep link, xác thực và trạng thái hệ thống có thể không có đường vào nội bộ.
 - Back trở về ngữ cảnh vừa rời, giữ lựa chọn và bản nháp phù hợp; không làm rơi sang vai trò khác. Điều hướng theo tác vụ và nền tảng.
 
-## Hậu quả, xác nhận và kết quả
+## Hậu quả, kết quả và tính nhất quán
 
-- Hành động không hoàn tác được hoặc liên quan tiền theo danh sách trong TASTE: sheet xác nhận có Hủy, hiện đúng đối tượng, số tiền hoặc phạm vi, rồi màn kết quả theo bố cục chung ở TASTE "Màn kết quả" (không nút Hoàn tác, Sửa trên màn thành công).
-- Hành động chính khác (Lưu, Gửi, Tạo, Duyệt): màn kết quả hoặc thẻ trạng thái; màn quay về hiện số liệu đã cập nhật.
+Luật nằm ở TASTE ("Luồng và hành động", "Màn kết quả", "Chữ"); ở đây chỉ thêm điều TASTE không nói:
+
+- Sheet xác nhận hiện đúng đối tượng, số tiền hoặc phạm vi.
 - Lỗi có phản hồi cụ thể và đường khôi phục; giữ dữ liệu hợp lệ. Không báo thành công khi tác vụ thất bại.
-- Nút chính khoá khi thiếu dữ liệu, không dòng lý do phía trên; lỗi từng trường hiện sau khi bấm gửi. Trạng thái loading tránh gửi lặp.
-
-## Nội dung và tính nhất quán
-
-- Chọn, tóm tắt, xác nhận và kết quả khớp đối tượng, vai trò, số lượng, tổng tiền, ngày, trạng thái **trong một lượt thao tác**. Lệch tên hay số giữa các màn mẫu không liên quan đến lượt thao tác đó thì bỏ qua (xem TASTE "Khi soát bản mẫu").
-- Câu chữ theo TASTE: nhãn nút tối đa 3 từ, nút không kèm số lượng, ngày có ngày tháng (không tự thêm thứ), không dòng giải thích phụ, không ghi chú bản mẫu trên màn.
+  Trạng thái loading tránh gửi lặp.
+- Chọn, tóm tắt, xác nhận và kết quả khớp đối tượng, vai trò, số lượng, tổng tiền, ngày, trạng thái **trong một
+  lượt thao tác**.
 - Cùng loại dòng hoặc card có affordance giống nhau. Dòng khoá và tiêu đề nhóm khác loại nên có thể khác.
 
 ## Kiểm trước khi giao

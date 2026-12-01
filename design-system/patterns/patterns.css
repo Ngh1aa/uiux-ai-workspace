@@ -116,7 +116,7 @@
 .pt-avatar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: var(--ds-shape-pill); background: var(--ds-surface-brand-subtle); color: var(--ds-text-brand); font: var(--ds-font-weight-bold) var(--ds-type-label-md-font-size)/1 var(--ds-font-family-sans); }
 .pt-avatar--lg { width: 72px; height: 72px; font-size: var(--ds-font-size-500); }
 .pt-strong { font-weight: var(--ds-font-weight-semibold); }
-.pt-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 0; }
+.pt-clamp { margin: 0; text-wrap: pretty; } /* tên cũ; không còn cắt dòng (TASTE: không cắt chữ) */
 .pt-quote { margin: 0; font: var(--ds-font-weight-medium) var(--ds-font-size-500)/1.5 var(--pt-display); }
 .pt-quote::before { content: "“"; display: block; height: 32px; color: var(--ds-text-brand); font: var(--ds-font-weight-bold) 56px/1 var(--pt-display); }
 .pt-tags { display: flex; flex-wrap: wrap; gap: var(--ds-space-200); margin: 0; padding: 0; list-style: none; }

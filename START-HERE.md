@@ -12,7 +12,7 @@ Repo giúp thiết kế website/app đúng tác vụ, thương hiệu và chất
 4. Dựng tại nguồn, tái dùng component/token đang có. Qua cổng hướng trước khi nhân rộng.
 5. Soát source, render và hành vi riêng. Mở ảnh mobile/desktop sáng/tối, sửa rồi kiểm lại.
 6. Giao ngắn: thay đổi, kiểm tra, bằng chứng, giới hạn. Chưa kiểm ghi `UNKNOWN`, không suy PASS.
-   Đẹp hay xấu do chủ repo chấm khi xem ảnh; agent chỉ báo lỗi đã soát, phần nhìn ghi `CHƯA DUYỆT`.
+   Phần nhìn ghi `CHƯA DUYỆT`: đẹp hay xấu do chủ repo chấm khi xem ảnh.
 
 Chỉ dùng để thiết kế thì clone nông theo lệnh trong [README](README.md).
 Ba lệnh dùng ở mọi dự án: `node scripts/doctor.cjs` kiểm máy trước khi làm;

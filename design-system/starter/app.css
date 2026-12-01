@@ -38,7 +38,7 @@
 
 /* ---------- Header ---------- */
 .app-header { display: flex; align-items: center; gap: var(--ds-spacing-inline-md); flex: none; padding: var(--ds-space-200) var(--ds-spacing-inset-lg) var(--ds-space-300); }
-.app-header__title { flex: 1; min-width: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-header__title { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
 .app-round { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: var(--ds-shape-pill); background: var(--ds-surface-raised); color: var(--ds-text-primary); text-decoration: none; cursor: pointer; }
 .app-round:hover { background: var(--ds-action-secondary-bg-hover); }
 .app-round[aria-disabled="true"] { color: var(--ds-action-disabled-text); cursor: not-allowed; }
@@ -82,9 +82,9 @@
 .app-dot--urgent { background: var(--ds-feedback-danger-icon); }
 .app-count { flex: none; width: 44px; text-align: right; font: var(--ds-font-weight-bold) 28px/36px var(--app-font-display, var(--ds-font-family-sans)); letter-spacing: var(--ds-font-tracking-tight); font-variant-numeric: tabular-nums; }
 .app-count--brand { color: var(--ds-text-brand); }
-.app-line { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-line { display: block; overflow-wrap: anywhere; text-wrap: pretty; }
 .app-meta { display: flex; align-items: center; gap: var(--ds-space-100); margin-top: 2px; white-space: nowrap; color: var(--ds-text-secondary); font: var(--ds-type-body-sm-font-weight) var(--ds-type-body-sm-font-size)/var(--ds-type-body-sm-line-height) var(--ds-font-family-sans); }
-.app-meta { overflow: hidden; text-overflow: ellipsis; }
+.app-meta { overflow-wrap: anywhere; text-wrap: pretty; }
 .app-meta--urgent { color: var(--ds-feedback-danger-text); font-weight: var(--ds-font-weight-semibold); }
 .app-meta__gap { display: inline-block; width: var(--ds-space-200); }
 .app-mono { font-family: var(--ds-font-family-mono); letter-spacing: 0.04em; }
@@ -136,7 +136,7 @@
 /* ---------- Thanh thanh toán: lựa chọn và tổng tiền luôn thấy ---------- */
 .app-checkout { gap: var(--ds-space-300); }
 .app-checkout__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ds-spacing-inline-md); white-space: nowrap; }
-.app-checkout__what { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ds-text-secondary); font: var(--ds-type-body-md-font-weight) var(--ds-type-body-md-font-size)/var(--ds-type-body-md-line-height) var(--ds-font-family-sans); }
+.app-checkout__what { min-width: 0; overflow-wrap: anywhere; color: var(--ds-text-secondary); font: var(--ds-type-body-md-font-weight) var(--ds-type-body-md-font-size)/var(--ds-type-body-md-line-height) var(--ds-font-family-sans); }
 .app-checkout__what strong { color: var(--ds-text-primary); font-weight: var(--ds-font-weight-semibold); }
 .app-checkout__total { flex: none; font: var(--ds-font-weight-bold) 24px/32px var(--app-font-display, var(--ds-font-family-sans)); font-variant-numeric: tabular-nums; }
 .app-checkout .ds-button[aria-disabled="true"] { background: var(--ds-action-disabled-bg); color: var(--ds-action-disabled-text); cursor: not-allowed; }
