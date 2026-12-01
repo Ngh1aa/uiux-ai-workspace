@@ -54,12 +54,10 @@ test('no-result: accepts declared result and requires runtime feedback verificat
   assert.ok(!has(result, 'no-result'));
   assert.ok(has(result, 'no-result', 'unknown'));
 });
-test('disabled-no-reason: linked or nearby useful reason accepted', () => {
-  assert.ok(has(check('<button data-primary disabled>Gửi</button>'), 'disabled-no-reason'));
-  assert.ok(has(check('<button data-primary disabled aria-describedby="empty">Gửi</button><p id="empty"></p>'), 'disabled-no-reason'));
-  assert.ok(!has(check('<button data-primary disabled aria-describedby="reason">Gửi</button><p id="reason">Chọn người nhận</p>'), 'disabled-no-reason'));
-  assert.ok(!has(check('<div><button data-primary disabled>Gửi</button><p data-reason>Chọn người nhận</p></div>'), 'disabled-no-reason'));
-  assert.ok(!has(check('<button disabled>Gửi</button>'), 'disabled-no-reason'));
+test('disabled-reason: locked primary button must not carry a reason line', () => {
+  assert.ok(has(check('<div><button data-primary disabled>Gửi</button><p data-reason>Chọn người nhận</p></div>'), 'disabled-reason'));
+  assert.ok(!has(check('<button data-primary disabled>Gửi</button>'), 'disabled-reason'));
+  assert.ok(!has(check('<div><button data-primary>Gửi</button><p data-reason>Chọn người nhận</p></div>'), 'disabled-reason'));
 });
 test('row-mismatch: review inconsistent affordances without rejecting purposeful rows', () => {
   assert.ok(has(check('<ul><li><a href="/1" data-chevron>A</a></li><li>B</li></ul>'), 'row-mismatch'));

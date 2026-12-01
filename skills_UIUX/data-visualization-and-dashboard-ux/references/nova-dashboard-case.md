@@ -40,7 +40,7 @@ có cớ ghi "FAIL có chủ ý".
 
 ## Đã đổi trong repo
 
-- TASTE mục "Dashboard": việc cần xử lý đứng trước; kỳ trong tiêu đề, giờ cập nhật một chỗ; nhãn
+- TASTE mục "Dashboard": việc cần xử lý đứng trước; kỳ trong tiêu đề, giờ cập nhật một chỗ (từ 01/12/2026: bỏ hẳn dòng giờ cập nhật); nhãn
   trực tiếp; màu trạng thái riêng; donut ≤ 3 phần; panel cân hàng.
 - `taste-check`: `chart-donut`, `chart-name` (lỗi); `chart-gauge`, `chart-values`, `chart-legend`,
   `status-series` (cảnh báo); `panel-void`, `panel-orphan` (bố cục, lỗi khi strict); nhận query string.

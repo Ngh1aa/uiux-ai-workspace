@@ -35,11 +35,11 @@ hàng, 19% doanh thu"). Khi có nhiều kỳ hạn, cho chọn ngay trên màn v
 - Màn kết quả nói: ngày tiền đến, tài khoản nhận, kỳ trả đầu, số tiền mỗi kỳ.
 - Lỗi khi gửi: nói rõ **chưa có tiền nào chuyển đi** hoặc chưa có gì được ghi nhận, giữ dữ liệu đã nhập, chặn gửi lặp,
   và không để danh sách bên dưới vẫn ghi "Đã nhận".
-- Đề xuất có hạn: ghi hạn kèm thứ; quá hạn thì có đường xin đề xuất mới.
+- Đề xuất có hạn: ghi hạn bằng ngày tháng; quá hạn thì có đường xin đề xuất mới.
 
 ## Màn vận hành (người duyệt)
 
-- Duyệt bị khoá khi thiếu điều kiện, kèm lý do đọc được; yêu cầu bổ sung và từ chối luôn sẵn.
+- Duyệt bị khoá khi thiếu điều kiện, không dòng lý do phía trên nút (TASTE); yêu cầu bổ sung và từ chối luôn sẵn.
 - Từ chối bắt chọn lý do gửi người dùng; yêu cầu bổ sung nói đúng giấy tờ và hạn, và lời nhắn hiện y nguyên ở phía người dùng.
 - Hạn xử lý hôm nay nổi lên bằng icon và chữ, không chỉ bằng màu.
 

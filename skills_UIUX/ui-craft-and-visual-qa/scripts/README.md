@@ -94,7 +94,7 @@ Theo thứ tự:
 1. Cài Playwright ngoài repo, một lần cho cả máy, rồi chạy lại: `node scripts/doctor.cjs --install`
    (vào `~/.uiux-tools`; không cần đặt `NODE_PATH`).
 2. Mạng chặn, không cài được: mở trang bằng trình duyệt có sẵn trong phiên, chụp 390 px và 1280 px ở
-   cả sáng và tối, soát bằng mắt theo checklist "Trước khi giao" trong [`TASTE.md`](../../../TASTE.md).
+   cả sáng và tối, soát bằng mắt, đối chiếu từng dòng của [`TASTE.md`](../../../TASTE.md).
 3. Luôn chạy thêm `static-check.cjs` (không cần cài gì).
 
 Khi giao, ghi rõ đã soát bằng cách nào và phần nào chưa soát được. Không nói "đã đạt" khi mới chỉ
@@ -150,7 +150,7 @@ node --test design-system/tests/gom-moc-flow.test.cjs
 
 - `errors` / `FAIL`: liên kết giữ chỗ hoặc đích fragment thiếu trong nguồn khi không có khả năng
   JS xử lý; biến mẫu/ghi chú nội bộ trong text; khai báo rủi ro cao nhưng cố tình bỏ review.
-- `warnings` / `WARN`: `no-entry`, `no-confirm`, `no-result`, `disabled-no-reason`, `row-mismatch`,
+- `warnings` / `WARN`: `no-entry`, `no-confirm`, `no-result`, `disabled-reason`, `row-mismatch`,
   `label-long`, `time-no-date`, `caption` cần xem từng chỗ; quy tắc gốc ở `TASTE.md` không có ngoại lệ ngoài brief. Các nhóm có thể trở
   thành lỗi chắc chắn khi có hợp đồng tường minh. Không lấy từ khóa để kết luận giao dịch xảy ra.
 - `unknown` / `UNKNOWN`: event handler, submit form, thao tác tại chỗ, Back và navigation động cần
