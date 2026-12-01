@@ -2,7 +2,8 @@
 /**
  * Cổng soát một lệnh: chạy static-check, flow-check, taste-check và check-brand với đúng cỡ màn
  * của loại sản phẩm, rồi ghi kết luận từng lớp là PASS, FAIL hoặc UNKNOWN. Loại web từ hai trang trở lên
- * chạy thêm site-check (liên kết, menu, footer, CSS chung giữa các trang).
+ * chạy thêm site-check (liên kết, menu, footer, CSS chung giữa các trang). Loại web còn bấm thử thật bằng
+ * landing-flow (menu, Back, form có data-flow-form, giảm chuyển động); không có Playwright thì lớp này UNKNOWN.
  *
  * Dùng:
  *   node scripts/design-check.cjs <trang.html> [...] [tuỳ chọn]
@@ -174,7 +175,11 @@ function check(opts) {
   }
 
   const brand = opts.brand ? path.resolve(opts.brand) : path.join(path.dirname(files[0]), 'brand.css');
-  if (fs.existsSync(brand)) {
+  if (!fs.existsSync(brand) && opts.brand) throw new Error(`không có file ${opts.brand}`);
+  if (!fs.existsSync(brand)) {
+    layers.push({ name: 'Thương hiệu (check-brand)', required: false, status: 'UNKNOWN', errors: null, warnings: null,
+      note: 'không có brand.css cạnh trang: chưa soát lớp thương hiệu; dùng --brand <file> nếu token nằm chỗ khác' });
+  } else {
     section('check-brand (lớp thương hiệu)');
     const python = findPython();
     if (!python) {
@@ -186,8 +191,6 @@ function check(opts) {
         status: res.status === 0 ? 'PASS' : res.status === 1 ? 'FAIL' : 'UNKNOWN',
         errors: (text.match(/^ {2}lỗi /gm) || []).length, warnings: (text.match(/^ {2}cảnh báo /gm) || []).length });
     }
-  } else if (opts.brand) {
-    throw new Error(`không có file ${opts.brand}`);
   }
 
   if (opts.kind === 'web' && new Set(files).size >= 2) {
@@ -201,8 +204,21 @@ function check(opts) {
       errors: siteData ? siteData.errorCount : null, warnings: siteData ? siteData.warningCount : null });
   }
 
-  layers.push({ name: 'Hành vi (bấm thử theo FLOW.md)', required: false, status: 'UNKNOWN', errors: null, warnings: null,
-    note: 'công cụ này không bấm luồng; ghi PASS/FAIL sau khi chạy kịch bản trình duyệt' });
+  if (opts.kind === 'web' && !opts.skipRender) {
+    section('landing-flow (bấm thử trong trình duyệt)');
+    const flowJson2 = path.join(out, 'landing-flow.json');
+    fs.rmSync(flowJson2, { force: true });
+    const res = run(process.execPath, [path.join(REPO, 'scripts', 'landing-flow.cjs'), ...new Set(files), '--width', '390', '--width', '1440', '--json', flowJson2], opts.quiet);
+    const data = readJson(flowJson2);
+    const ran = data && data.status !== 'UNKNOWN';
+    layers.push({ name: 'Hành vi (landing-flow)', required: !!ran, evidence: flowJson2,
+      status: !data ? 'UNKNOWN' : data.status,
+      errors: data ? data.results.filter((r) => r.status === 'FAIL').length : null, warnings: data ? data.results.filter((r) => r.status === 'UNKNOWN').length : null,
+      note: !data ? `không chạy được (mã ${res.status})` : !ran ? data.note : 'menu, Back, form data-flow-form, giảm chuyển động; luồng riêng của sản phẩm vẫn phải bấm theo FLOW.md' });
+  } else {
+    layers.push({ name: 'Hành vi (bấm thử theo FLOW.md)', required: false, status: 'UNKNOWN', errors: null, warnings: null,
+      note: 'công cụ này không bấm luồng; ghi PASS/FAIL sau khi chạy kịch bản trình duyệt' });
+  }
 
   const report = { schema_version: 1, kind: opts.kind, pages: opts.pages, root, out, verdict: verdict(layers), layers,
     screenshots: shots, checked_at: new Date().toISOString() };
@@ -226,7 +242,9 @@ function print(report) {
   if (report.verdict === 'CHECKER_PASS') {
     process.stdout.write('Checker không còn lỗi. Chưa phải "Đạt", còn:\n');
     process.stdout.write(`  1. Mở ${report.screenshots.length} ảnh trong ${rel(report.out)} và đối chiếu TASTE.md; từng cảnh báo đã sửa hoặc có lý do giữ.\n`);
-    process.stdout.write('  2. Bấm thử luồng theo FLOW.md, ghi PASS/FAIL/UNKNOWN từng điều.\n');
+    process.stdout.write(report.layers.some((l) => l.name.startsWith('Hành vi (landing-flow)') && l.status === 'PASS')
+      ? '  2. Luồng chung đã bấm thử; luồng riêng của sản phẩm (giỏ hàng, đặt lịch...) vẫn bấm theo FLOW.md.\n'
+      : '  2. Bấm thử luồng theo FLOW.md, ghi PASS/FAIL/UNKNOWN từng điều.\n');
     process.stdout.write('  3. Phần nhìn ghi CHƯA DUYỆT tới khi chủ repo xem ảnh; không tự chấm đẹp.\n');
   }
 }

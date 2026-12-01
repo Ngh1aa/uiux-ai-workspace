@@ -110,6 +110,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/tools/node_modules
         run: node --test skills_UIUX/ui-craft-and-visual-qa/scripts/taste-check.test.cjs
+      - name: Landing flow script (menu, Back, form, reduced motion)
+        env:
+          NODE_PATH: ${{ runner.temp }}/tools/node_modules
+        run: node --test scripts/tests/landing-flow.test.cjs
       - name: Booking selection, confirmation and edit regression
         env:
           NODE_PATH: ${{ runner.temp }}/tools/node_modules

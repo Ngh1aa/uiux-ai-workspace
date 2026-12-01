@@ -4,6 +4,14 @@
  * Mỗi luật nhận ctx = { root, all, isPart, rootRect, rootBg, errors, warnings, massOf, highlights }. */
 const DEMO = /\b(?:dữ liệu|số liệu|lời|lịch|ngữ cảnh|nội dung|mẫu tương tác)\s+(?:mẫu|minh ho[aạ]|minh họa|từ đề|theo đề)|\b(?:bản|là) minh (?:ho[aạ]|họa)(?![\p{L}])|\bminh (?:ho[aạ]|họa) theo\b|\bbản mẫu (?:này|không|chưa)|\btrong bản mẫu\b|\bbrowser preview\b|\bdữ liệu (?:từ |theo )?đề bài\b|\bmô phỏng quyền\b|\btheo brief\b|\bbackend\b/iu;
 const SUBTITLE = /[.?…]$|^(?:bấm|chạm|chọn|xem|nhấn|kéo|để|giúp|theo|mỗi|đây là|tất cả)\b/i;
+// Phần tử nằm trong một hàng cuộn ngang (băng chuyền sản phẩm): mục cuộn ra ngoài màn là chủ đích, không phải chữ sát mép.
+const inSideScroller = (el) => {
+  for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+    const ox = getComputedStyle(node).overflowX;
+    if ((ox === 'auto' || ox === 'scroll') && node.scrollWidth > node.clientWidth + 1) return true;
+  }
+  return false;
+};
 const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}️/u;
 const textRules = {
   // 1. Dấu chấm giữa nối cụm từ
@@ -90,7 +98,7 @@ const textRules = {
       // Chữ sát mép màn
       const tr = el.getBoundingClientRect();
       const edge = Math.min(tr.left - rootRect.left, rootRect.right - tr.right);
-      if (rootRect.width <= 600 && edge < 12 && !el.closest('nav, [role="tablist"]') && getComputedStyle(el).position !== 'fixed') {
+      if (rootRect.width <= 600 && edge < 12 && !el.closest('nav, [role="tablist"]') && getComputedStyle(el).position !== 'fixed' && !inSideScroller(el)) {
         warnings.push({ rule: 'edge', message: `Chữ cách mép màn ${Math.max(0, Math.round(edge))}px (nên ≥ 16px): ${describe(el)}` });
       }
       // Chữ bị cắt bằng dấu …
@@ -128,7 +136,10 @@ const textRules = {
       const next = el.nextElementSibling;
       const nt = next && visible(next) && !next.matches(INTERACTIVE) && !next.closest('[role="alert"], [role="status"], [aria-live]')
         ? (next.textContent || '').replace(/\s+/g, ' ').trim() : '';
-      if (nt && next.children.length <= 1 && parseFloat(getComputedStyle(next).fontSize) < parseFloat(st.fontSize) &&
+      // Đoạn chữ lớn (từ 20 px) là nội dung chính của section, ví dụ câu tuyên bố thương hiệu, không phải dòng chú thích.
+      // Đoạn nhỏ hơn mà vẫn là nội dung thì đánh dấu data-content.
+      const nextSize = next ? parseFloat(getComputedStyle(next).fontSize) : 0;
+      if (nt && !next.hasAttribute('data-content') && nextSize < 20 && next.children.length <= 1 && nextSize < parseFloat(st.fontSize) &&
           nt.split(' ').length >= 4 && SUBTITLE.test(nt)) {
         warnings.push({ rule: 'subtitle', message: `Dòng giải thích phụ dưới tiêu đề: "${nt.slice(0, 60)}". Bỏ nếu không phải dữ liệu, lỗi hay trạng thái` });
       }

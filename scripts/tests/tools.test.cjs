@@ -149,6 +149,18 @@ test('design-check: chưa render thì kết luận UNKNOWN, không bao giờ CHE
   assert.doesNotMatch(res.stdout, /CHECKER_PASS/);
 });
 
+test('design-check: không có brand.css thì ghi rõ lớp thương hiệu chưa soát, không bỏ qua im lặng', (t) => {
+  const dir = tmp(t);
+  project.create(dir, ['mobile']);
+  fs.rmSync(path.join(dir, 'brand.css'));
+  runGate([path.join(dir, 'mobile.html'), '--skip-render', '--quiet']);
+  const report = JSON.parse(fs.readFileSync(path.join(dir, 'qa/design-check.json'), 'utf8'));
+  const brand = report.layers.find((l) => l.name.startsWith('Thương hiệu'));
+  assert.ok(brand, 'phải có lớp thương hiệu trong báo cáo');
+  assert.equal(brand.status, 'UNKNOWN');
+  assert.match(brand.note, /không có brand\.css/);
+});
+
 test('design-check: lỗi nguồn làm kết luận FAIL dù chưa render', (t) => {
   const dir = tmp(t);
   const page = path.join(dir, 'page.html');
