@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter kit landing: kiểu biên tập</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../generated/tokens.css">
+<link rel="stylesheet" href="../components/components.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="editorial.css">
+</head>
+<body>
+<!--
+  KHUNG LANDING KIỂU BIÊN TẬP, KHÔNG PHẢI GIAO DIỆN MẪU. Rút từ các trang trong foundations/owner-picks.md:
+  ảnh lớn, lưới lệch, ít card, một họ chữ chênh cỡ lớn, ba chuyển động kể chuyện có bản tĩnh.
+  Giữ: cấu trúc, cách menu dẫn tới section, form có data-flow-form và [data-result], data-lines / data-img / data-words.
+  Thay hết: chữ trong [ngoặc], màu và bo góc trong brand.css, ảnh. Khối màu phẳng .ph là chỗ giữ ảnh: thay bằng <img>
+  cùng tỉ lệ. Chỉ giữ section brief yêu cầu; tiêu đề section dùng đúng chữ ở menu. Hướng hero B: thêm class hero--b.
+-->
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+
+<header class="top">
+  <a class="logo" href="#main">[Tên]</a>
+  <nav class="menu" aria-label="Điều hướng chính">
+    <a href="#noi-bat">[Mục 1]</a>
+    <a href="#nhom-huong">[Mục 2]</a>
+    <a href="#cau-chuyen">[Mục 3]</a>
+    <a href="#nhan-tin">[Mục 4]</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- hero:start -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__pair">
+      <div class="ph ph--a hero__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+      <div class="ph ph--b hero__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+    </div>
+    <div class="hero__text">
+      <h1 class="display lines" id="hero-title" data-lines>
+        <span class="ln"><span>[Câu định vị,</span></span>
+        <span class="ln"><span>dòng thứ hai]</span></span>
+      </h1>
+      <a class="btn" href="#noi-bat">[Hành động chính]</a>
+    </div>
+  </section>
+  <!-- hero:end -->
+
+  <section class="featured" id="noi-bat" aria-labelledby="noi-bat-title">
+    <h2 class="title lines" id="noi-bat-title" data-lines><span class="ln"><span>[Mục 1]</span></span></h2>
+    <div class="rail" tabindex="0" role="group" aria-label="[Mục 1], cuộn ngang">
+      <article class="item">
+        <div class="ph ph--a item__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+        <h3 class="item__name">[Sản phẩm 1]</h3>
+        <p class="item__note">[Đặc điểm chính]</p>
+        <p class="item__price">[Giá]</p>
+      </article>
+      <article class="item">
+        <div class="ph ph--c item__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+        <h3 class="item__name">[Sản phẩm 2]</h3>
+        <p class="item__note">[Đặc điểm chính]</p>
+        <p class="item__price">[Giá]</p>
+      </article>
+      <article class="item">
+        <div class="ph ph--b item__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+        <h3 class="item__name">[Sản phẩm 3]</h3>
+        <p class="item__note">[Đặc điểm chính]</p>
+        <p class="item__price">[Giá]</p>
+      </article>
+      <article class="item">
+        <div class="ph ph--d item__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+        <h3 class="item__name">[Sản phẩm 4]</h3>
+        <p class="item__note">[Đặc điểm chính]</p>
+        <p class="item__price">[Giá]</p>
+      </article>
+      <article class="item">
+        <div class="ph ph--a item__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+        <h3 class="item__name">[Sản phẩm 5]</h3>
+        <p class="item__note">[Đặc điểm chính]</p>
+        <p class="item__price">[Giá]</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="groups" id="nhom-huong" aria-labelledby="nhom-huong-title">
+    <h2 class="title lines" id="nhom-huong-title" data-lines><span class="ln"><span>[Mục 2]</span></span></h2>
+    <ul class="groups__list">
+      <li class="group">
+        <h3 class="group__name">[Nhóm 1]</h3>
+        <p class="group__note">[Mô tả ngắn]</p>
+        <div class="ph ph--b group__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+      </li>
+      <li class="group">
+        <h3 class="group__name">[Nhóm 2]</h3>
+        <p class="group__note">[Mô tả ngắn]</p>
+        <div class="ph ph--d group__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+      </li>
+      <li class="group">
+        <h3 class="group__name">[Nhóm 3]</h3>
+        <p class="group__note">[Mô tả ngắn]</p>
+        <div class="ph ph--c group__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="story" id="cau-chuyen" aria-labelledby="cau-chuyen-title">
+    <div class="ph ph--c story__img" data-img role="img" aria-label="[Mô tả ảnh]"></div>
+    <div class="story__text">
+      <h2 class="title lines" id="cau-chuyen-title" data-lines><span class="ln"><span>[Mục 3]</span></span></h2>
+      <p class="statement" data-words>[Câu tuyên bố của thương hiệu, hai đến ba câu, viết bằng từ ngữ thường ngày.]</p>
+    </div>
+  </section>
+
+  <section class="news" id="nhan-tin" aria-labelledby="nhan-tin-title">
+    <h2 class="title lines" id="nhan-tin-title" data-lines><span class="ln"><span>[Mục 4]</span></span></h2>
+    <form class="news__form" novalidate data-news data-flow-form="nhan-tin">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-error">
+        <p class="field__error" id="email-error" role="alert" hidden>Email chưa đúng. Ví dụ: ten@email.com</p>
+      </div>
+      <button class="btn" type="submit" disabled>Đăng ký</button>
+    </form>
+    <div class="result" data-result hidden tabindex="-1">
+      <h3 class="result__title">Đã đăng ký</h3>
+      <dl class="result__card">
+        <div><dt>Email</dt><dd data-result-email></dd></div>
+        <div><dt>Đăng ký lúc</dt><dd data-result-time></dd></div>
+      </dl>
+      <button class="btn btn--light" type="button" data-done>Xong</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="#main">[Tên]</a>
+  <nav class="menu" aria-label="Điều hướng cuối trang">
+    <a href="#noi-bat">[Mục 1]</a>
+    <a href="#nhom-huong">[Mục 2]</a>
+    <a href="#cau-chuyen">[Mục 3]</a>
+    <a href="#nhan-tin">[Mục 4]</a>
+  </nav>
+  <address class="foot__addr">[Địa chỉ]<br><a href="tel:0000000000">[Số điện thoại]</a></address>
+</footer>
+
+<script src="editorial.js"></script>
+</body>
+</html>

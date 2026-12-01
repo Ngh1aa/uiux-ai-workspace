@@ -151,8 +151,9 @@ Mẫu chạy được: [`desktop.html`](desktop.html). Cách chia vùng chi ti�
 
 Câu hỏi: *Cái này có đáng để tôi bấm nút không?*
 
-- Thứ tự mặc định theo [`landing.html`](landing.html): hero, bằng chứng, vấn đề, lợi ích, cách
-  hoạt động, bảng giá, lời khách, câu hỏi, lời mời cuối. Bỏ section không có nội dung thật.
+- Website thương hiệu, bán hàng: bắt đầu từ [`editorial.html`](editorial.html) (ảnh lớn, lưới lệch, ít card).
+  Trang bán phần mềm: thứ tự theo [`landing.html`](landing.html) (hero, bằng chứng, vấn đề, lợi ích, cách
+  hoạt động, bảng giá, lời khách, câu hỏi, lời mời cuối). Cả hai: chỉ giữ section brief yêu cầu.
 - Hero một lời hứa, một nút chính; bố cục lệch, hình thật. Không hero căn giữa với ảnh trừu tượng.
 - Lợi ích là các hàng xen kẽ có bằng chứng, không phải ba card icon giống nhau.
 - Cùng một hành động chính xuất hiện ở header, hero và lời mời cuối, cùng một nhãn.

@@ -10,7 +10,8 @@ brief ([`BRAND-BRIEF.template.md`](../../BRAND-BRIEF.template.md)).
 |---|---|
 | [`mobile.html`](mobile.html) | 8 màn app mẫu: trang chủ, danh sách, chi tiết, biểu mẫu, rỗng, đang tải, lỗi, chọn nhanh |
 | [`web.html`](web.html) | Trang quản trị mẫu, co giãn từ máy tính xuống điện thoại |
-| [`landing.html`](landing.html) | Khung section cho landing page: header, hero, bằng chứng, vấn đề, lợi ích, cách hoạt động, bảng giá, lời khách, câu hỏi, lời mời cuối, footer |
+| [`editorial.html`](editorial.html) | **Khung landing mặc định**, kiểu biên tập rút từ `foundations/owner-picks.md`: hai ảnh dọc chia đôi màn (thêm `hero--b` để có hướng chữ lớn trái, một ảnh lệch phải), hàng sản phẩm cuộn ngang, danh sách nhóm chữ lớn, ảnh và câu tuyên bố, form nhận tin có màn kết quả. Dùng cùng [`editorial.css`](editorial.css) và [`editorial.js`](editorial.js) (ba chuyển động có bản tĩnh) |
+| [`landing.html`](landing.html) | Khung section kiểu trang bán phần mềm (`--kind landing-saas`), chỉ dùng khi brief đúng loại đó: header, hero, bằng chứng, vấn đề, lợi ích, cách hoạt động, bảng giá, lời khách, câu hỏi, lời mời cuối, footer |
 | [`mobile-ios.html`](mobile-ios.html), [`mobile-android.html`](mobile-android.html) | Cùng một luồng 4 màn (danh sách, chi tiết, form, xác nhận phá huỷ) theo chrome iOS và Material 3. Dùng cùng [`native.css`](native.css); bảng đối chiếu trong `PATTERNS.md` |
 | [`desktop.html`](desktop.html) | 6 khung app desktop 1440 × 900: tổng quan, danh sách và chi tiết, form nhiều bước, chi tiết đối tượng, cài đặt, đăng nhập chia đôi. Dùng cùng [`desktop.css`](desktop.css) |
 | [`web-states.html`](web-states.html) | Trạng thái từng khối của trang web: đang tải, dữ liệu cũ, lỗi, rỗng |
@@ -23,7 +24,7 @@ brief ([`BRAND-BRIEF.template.md`](../../BRAND-BRIEF.template.md)).
 
 ## Bắt đầu một dự án
 
-Cách nhanh: `node scripts/new-project.cjs <thư mục dự án> --kind mobile|web|landing|website|desktop|ios|android` làm
+Cách nhanh: `node scripts/new-project.cjs <thư mục dự án> --kind mobile|web|landing|landing-saas|website|desktop|ios|android` làm
 bước 1 và phần chép của bước 2 (design system vào `ds/`, đường dẫn CSS đã đổi), kèm brand brief và ghi chú
 giao để điền. Làm tay thì theo các bước dưới.
 

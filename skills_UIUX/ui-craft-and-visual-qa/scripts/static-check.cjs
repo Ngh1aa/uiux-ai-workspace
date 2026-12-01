@@ -60,7 +60,8 @@ function localCss(html, file, pageOnly = false) {
 }
 
 function check(file) {
-  const html = fs.readFileSync(file, 'utf8');
+  // Ghi chú HTML (<!-- ... -->) không hiện trên màn: bỏ trước khi soát, để chữ "<img>" trong ghi chú không bị báo.
+  const html = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, ' ');
   const errors = [];
   const warnings = [];
   const err = (rule, message) => errors.push({ rule, message });

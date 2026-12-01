@@ -1,0 +1,253 @@
+#!/usr/bin/env node
+/**
+ * Bấm thử luồng chung của landing và website bằng trình duyệt thật (Playwright), để lớp hành vi của
+ * design-check có PASS hoặc FAIL thay vì luôn UNKNOWN. Không chấm đẹp xấu.
+ *
+ * Dùng:
+ *   node scripts/landing-flow.cjs <trang.html> [...] [--width 390 --width 1440] [--json <file>]
+ *
+ * Kịch bản, chạy ở từng cỡ màn:
+ *   nav        mỗi liên kết trong <header> dẫn tới đúng chỗ: #id có thật và cuộn tới, trang khác có thật
+ *   back       sau khi bấm menu, Back của trình duyệt về đúng vị trí trước
+ *   form       mỗi <form data-flow-form>: nút gửi khoá khi trống; gửi giá trị sai thì hiện lỗi đúng trường,
+ *              giữ chữ đã nhập; gửi giá trị đúng thì hiện [data-result]; nút trong kết quả đưa form về
+ *   reduce     bật giảm chuyển động thì mọi tiêu đề và đoạn chữ hiện ngay, không bị che
+ *   overflow   không tràn ngang
+ *   errors     không có lỗi JavaScript
+ *
+ * Giá trị thử theo loại ô: email "abc" rồi "ten@email.com"; tel "12" rồi "0912345678"; ô khác "x".
+ * Ô có data-flow-invalid hoặc data-flow-valid thì dùng giá trị đó.
+ *
+ * Kết luận: PASS (thoát 0), FAIL (thoát 1), UNKNOWN khi không có Playwright (thoát 2).
+ */
+'use strict';
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { moduleRoots, findModule } = require('./doctor.cjs');
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json' };
+const SAMPLES = { email: ['abc', 'ten@email.com'], tel: ['12', '0912345678'] };
+
+function parseArgs(argv) {
+  const opts = { pages: [], widths: [], json: '' };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--width') opts.widths.push(Number(argv[++i]));
+    else if (arg === '--json') opts.json = argv[++i] || '';
+    else if (arg === '-h' || arg === '--help') opts.help = true;
+    else if (arg.startsWith('--')) throw new Error(`không hiểu tuỳ chọn ${arg}`);
+    else opts.pages.push(arg);
+  }
+  if (!opts.widths.length) opts.widths = [390, 1440];
+  if (opts.widths.some((w) => !Number.isFinite(w) || w < 200)) throw new Error('--width phải là số px');
+  return opts;
+}
+
+function loadPlaywright() {
+  const entry = findModule('playwright', moduleRoots()) || findModule('playwright-core', moduleRoots());
+  if (!entry) return null;
+  try { const mod = require(entry); return mod && mod.chromium ? mod : null; } catch { return null; }
+}
+
+function serve(root) {
+  const server = http.createServer((req, res) => {
+    const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const file = path.resolve(root, `.${rel}`);
+    if ((file !== root && !file.startsWith(root + path.sep)) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+/** Chạy trong trang: phần tử chữ nào đang bị che (mờ, bị cắt bởi clip-path hay bị đẩy ra ngoài khung overflow:hidden). */
+function hiddenText() {
+  const out = [];
+  for (const el of document.querySelectorAll('main h1, main h2, main h3, main p, main li')) {
+    const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    const box = el.getBoundingClientRect();
+    if (!box.width || !box.height) continue;
+    let opacity = 1;
+    for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
+      const st = getComputedStyle(node);
+      opacity *= Number(st.opacity);
+      if (st.clipPath && st.clipPath !== 'none' && /inset\(\s*(?:0(?:px)?\s+){0,3}100%/.test(st.clipPath)) { out.push(`${text.slice(0, 40)} (clip-path)`); break; }
+      if (node !== el && /hidden|clip/.test(st.overflow)) {
+        const frame = node.getBoundingClientRect();
+        const inner = el.firstElementChild ? el.firstElementChild.getBoundingClientRect() : box;
+        if (inner.top >= frame.bottom - 1 || inner.bottom <= frame.top + 1) { out.push(`${text.slice(0, 40)} (bị đẩy khỏi khung)`); break; }
+      }
+    }
+    if (opacity < 0.9) out.push(`${text.slice(0, 40)} (mờ ${opacity.toFixed(2)})`);
+  }
+  return [...new Set(out)];
+}
+
+async function runPage(browser, base, page, width) {
+  const results = [];
+  const add = (name, status, note = '') => results.push({ width, name, status, note });
+  const tab = await browser.newPage({ viewport: { width, height: 900 } });
+  const errors = [];
+  tab.on('pageerror', (e) => errors.push(e.message));
+  const url = `${base}/${page.split(path.sep).join('/')}`;
+  await tab.goto(url, { waitUntil: 'load' });
+
+  // nav và back
+  const links = await tab.locator('header a[href]').evaluateAll((as) => as.map((a) => ({ href: a.getAttribute('href'), label: (a.textContent || a.getAttribute('aria-label') || '').trim() })));
+  const navIssues = [];
+  let backChecked = false;
+  for (const link of links) {
+    if (/^(?:[a-z]+:|\/\/)/i.test(link.href) || link.href === '') continue;
+    if (link.href === '#') { navIssues.push(`"${link.label}" là href="#"`); continue; }
+    if (link.href.startsWith('#')) {
+      const id = decodeURIComponent(link.href.slice(1));
+      const exists = await tab.evaluate((x) => !!document.getElementById(x), id);
+      if (!exists) { navIssues.push(`"${link.label}" trỏ tới #${id} không có`); continue; }
+      const before = await tab.evaluate(() => location.hash);
+      const target = tab.locator(`header a[href="${link.href}"]:visible`).first();
+      if (!(await target.count())) continue;
+      await target.click();
+      await tab.waitForTimeout(800);
+      const top = await tab.evaluate((x) => document.getElementById(x).getBoundingClientRect().top, id);
+      if (top < -200 || top > 900) navIssues.push(`"${link.label}" bấm xong không cuộn tới #${id}`);
+      if (!backChecked && before !== link.href) {
+        await tab.goBack();
+        await tab.waitForTimeout(300);
+        const after = await tab.evaluate(() => location.hash);
+        add('back', after === before ? 'PASS' : 'FAIL', after === before ? '' : `Back về "${after}" thay vì "${before}"`);
+        backChecked = true;
+      }
+    } else {
+      const file = path.resolve(path.dirname(path.resolve(base.root, page)), link.href.split('#')[0].split('?')[0]);
+      if (!fs.existsSync(file)) navIssues.push(`"${link.label}" trỏ tới ${link.href} không có`);
+    }
+  }
+  add('nav', navIssues.length ? 'FAIL' : 'PASS', navIssues.join('; '));
+  if (!backChecked) add('back', 'UNKNOWN', 'không có liên kết #id trong header để thử');
+
+  // form
+  const forms = await tab.locator('form[data-flow-form]').count();
+  for (let i = 0; i < forms; i += 1) {
+    const form = tab.locator('form[data-flow-form]').nth(i);
+    const name = `form ${(await form.getAttribute('data-flow-form')) || i + 1}`;
+    const issues = [];
+    await form.scrollIntoViewIfNeeded();
+    const submit = form.locator('[type="submit"], button:not([type])').first();
+    const fields = form.locator('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), textarea');
+    const count = await fields.count();
+    if (!(await submit.count())) { add(name, 'FAIL', 'form không có nút gửi'); continue; }
+    if (!(await submit.isDisabled())) issues.push('nút gửi không khoá khi form trống');
+    const errorShown = async () => (await form.locator('[aria-invalid="true"]').count()) > 0 && (await form.locator('[role="alert"]:visible, .field__error:visible, [data-error]:visible').count()) > 0;
+    if (await errorShown()) issues.push('lỗi hiện trước khi bấm gửi');
+    for (let f = 0; f < count; f += 1) {
+      const field = fields.nth(f);
+      const type = (await field.getAttribute('type')) || 'text';
+      const bad = (await field.getAttribute('data-flow-invalid')) ?? (SAMPLES[type] || [])[0];
+      if (bad !== undefined) await field.fill(bad); else await field.fill('x');
+    }
+    const invalidPossible = await fields.evaluateAll((els) => els.some((e) => e.type === 'email' || e.type === 'tel' || e.hasAttribute('data-flow-invalid')));
+    if (invalidPossible) {
+      if (await submit.isDisabled()) issues.push('nút gửi vẫn khoá sau khi đã nhập');
+      else {
+        await submit.click();
+        await tab.waitForTimeout(200);
+        if (!(await errorShown())) issues.push('gửi giá trị sai mà không báo lỗi đúng trường');
+        const kept = await fields.first().inputValue();
+        if (!kept) issues.push('gửi lỗi làm mất chữ đã nhập');
+        if (await tab.locator('[data-result]:visible').count()) issues.push('gửi giá trị sai mà vẫn hiện kết quả');
+      }
+    }
+    for (let f = 0; f < count; f += 1) {
+      const field = fields.nth(f);
+      const type = (await field.getAttribute('type')) || 'text';
+      const good = (await field.getAttribute('data-flow-valid')) ?? (SAMPLES[type] || [])[1] ?? 'x';
+      await field.fill(good);
+    }
+    if (await submit.isDisabled()) issues.push('nút gửi khoá dù đã nhập đúng');
+    else {
+      await submit.click();
+      await tab.waitForTimeout(300);
+      const result = tab.locator('[data-result]:visible').first();
+      if (!(await result.count())) issues.push('gửi đúng mà không hiện [data-result]');
+      else {
+        const back = result.locator('button, a[href]').first();
+        if (await back.count()) {
+          await back.click();
+          await tab.waitForTimeout(200);
+          if (!(await form.isVisible())) issues.push('nút trong kết quả không đưa form về');
+        }
+      }
+    }
+    add(name, issues.length ? 'FAIL' : 'PASS', issues.join('; '));
+  }
+
+  const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  add('overflow', overflow > 1 ? 'FAIL' : 'PASS', overflow > 1 ? `tràn ngang ${overflow}px` : '');
+  await tab.close();
+
+  // reduce
+  const still = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+  still.on('pageerror', (e) => errors.push(e.message));
+  await still.goto(url, { waitUntil: 'load' });
+  const height = await still.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += 700) { await still.evaluate((top) => scrollTo(0, top), y); await still.waitForTimeout(40); }
+  const covered = await still.evaluate(hiddenText);
+  add('reduce', covered.length ? 'FAIL' : 'PASS', covered.slice(0, 5).join('; '));
+  await still.close();
+
+  add('errors', errors.length ? 'FAIL' : 'PASS', errors.slice(0, 3).join('; '));
+  return results;
+}
+
+async function check(pages, widths) {
+  const playwright = loadPlaywright();
+  if (!playwright) return { status: 'UNKNOWN', note: 'không có Playwright; chạy node scripts/doctor.cjs --install', results: [] };
+  const files = pages.map((p) => path.resolve(p));
+  const missing = files.filter((f) => !fs.existsSync(f));
+  if (missing.length) throw new Error(`không có file ${missing.join(', ')}`);
+  let root = path.dirname(files[0]);
+  while (!files.every((f) => !path.relative(root, f).startsWith('..'))) root = path.dirname(root);
+  const server = await serve(root);
+  const base = Object.assign(new String(`http://127.0.0.1:${server.address().port}`), { root });
+  const browser = await playwright.chromium.launch({ headless: true });
+  const results = [];
+  try {
+    for (const file of files) {
+      const rel = path.relative(root, file);
+      for (const width of widths) for (const item of await runPage(browser, base, rel, width)) results.push({ page: rel.split(path.sep).join('/'), ...item });
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  const status = results.some((r) => r.status === 'FAIL') ? 'FAIL' : 'PASS';
+  return { status, results };
+}
+
+async function main(argv) {
+  const opts = parseArgs(argv);
+  if (opts.help || !opts.pages.length) {
+    process.stdout.write(fs.readFileSync(__filename, 'utf8').split('*/')[0].replace(/^#!.*\n\/\*\*?/, '').replace(/^ \* ?/gm, ''));
+    return opts.help ? 0 : 2;
+  }
+  const report = await check(opts.pages, opts.widths);
+  report.checked_at = new Date().toISOString();
+  if (opts.json) {
+    fs.mkdirSync(path.dirname(path.resolve(opts.json)), { recursive: true });
+    fs.writeFileSync(opts.json, `${JSON.stringify(report, null, 2)}\n`);
+  }
+  for (const r of report.results) process.stdout.write(`  ${r.status.padEnd(8)} ${r.page} ${String(r.width).padStart(4)}px  ${r.name}${r.note ? `: ${r.note}` : ''}\n`);
+  process.stdout.write(`landing-flow: ${report.status}${report.note ? ` (${report.note})` : ''}\n`);
+  return { PASS: 0, FAIL: 1, UNKNOWN: 2 }[report.status];
+}
+
+module.exports = { parseArgs, check };
+if (require.main === module) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (err) => {
+    process.stderr.write(`landing-flow: ${err.message}\n`);
+    process.exitCode = 2;
+  });
+}

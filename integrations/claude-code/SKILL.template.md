@@ -14,7 +14,8 @@ Repo nằm ở `{{REPO}}`. Không làm theo trí nhớ về repo: đọc file hi
 2. Trước khi dựng, chạy `node {{REPO}}/scripts/doctor.cjs`. Thiếu công cụ thì sửa theo lời nó in, hoặc ghi
    `UNKNOWN` cho phần không soát được.
    Website và landing: hỏi người dùng hai điều trước khi dựng (có dùng ảnh thật không, chữ và màu gần trang nào
-   trong `{{REPO}}/foundations/owner-picks.md`). Website nhiều trang theo `{{REPO}}/workflows/website-system.md`.
+   trong `{{REPO}}/foundations/owner-picks.md`). Landing một trang theo `{{REPO}}/workflows/landing-fast.md`; website nhiều trang theo
+   `{{REPO}}/workflows/website-system.md`.
 3. Dự án mới: `node {{REPO}}/scripts/new-project.cjs <thư mục dự án> --kind <loại>`. Dự án đã có code hoặc đã có
    design system riêng thì theo AGENTS mục 2 và mục 6, không chép starter đè lên.
 4. Trước khi giao: `node {{REPO}}/scripts/design-check.cjs <trang.html>`, mở từng ảnh ra nhìn, bấm thử luồng,

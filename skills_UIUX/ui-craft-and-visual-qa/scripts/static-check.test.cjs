@@ -87,3 +87,8 @@ test('TASTE: bắt ghi chú bản mẫu, biến mẫu và chữ dưới 12px; b�
   const ok = run('<p data-annotation>Dữ liệu minh hoạ theo đề bài</p><p>Lịch học tuần này</p>');
   assert.deepEqual(ok.errors, []);
 });
+
+test('không soát thẻ nằm trong ghi chú HTML', () => {
+  const r = run('<!-- Khối màu là chỗ giữ ảnh: thay bằng <img> cùng tỉ lệ. --><p>Nội dung</p>');
+  assert.ok(!r.errors.includes('alt'));
+});

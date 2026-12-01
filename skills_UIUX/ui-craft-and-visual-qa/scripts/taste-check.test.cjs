@@ -176,6 +176,13 @@ test('cảnh báo chữ sát mép màn hẹp', () => {
   assert.ok(r.rules('Sát mép', 'warnings').includes('edge'));
 });
 
+test('không cảnh báo chữ sát mép cho mục đang cuộn ra ngoài trong hàng cuộn ngang', () => {
+  const rail = '<div style="display:flex;gap:16px;overflow-x:auto;padding:0 20px">' +
+    ['Violet No. 1', 'Đêm Diên Vĩ', 'Sương Sớm'].map((n) => `<article style="flex:none;width:260px"><h3 style="margin:0;font-size:18px">${n}</h3></article>`).join('') + '</div>';
+  const r = run(`<section data-screen="Băng chuyền">${rail}</section>`);
+  assert.ok(!r.rules('Băng chuyền', 'warnings').includes('edge'));
+});
+
 test('bỏ qua phần chỉ dành cho trình đọc màn hình', () => {
   const r = run('<section data-screen="Ẩn"><div class="card"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Một dòng chữ rất dài chỉ để trình đọc màn hình đọc · không hiện</span>A</div></section>');
   assert.deepEqual(r.rules('Ẩn', 'errors'), []);
@@ -351,6 +358,10 @@ test('cảnh báo dòng giải thích phụ dưới tiêu đề, không cảnh b
   assert.ok(bad.rules('Phụ', 'warnings').includes('subtitle'));
   const ok = run('<section data-screen="Dữ liệu"><h2 style="font-size:24px;margin:0">Sân Phú Nhuận</h2><p style="margin:0">Thứ Sáu 24/10, sân số 3</p></section>');
   assert.ok(!ok.rules('Dữ liệu', 'warnings').includes('subtitle'));
+  const statement = run('<section data-screen="Tuyên bố"><h2 style="font-size:48px;margin:0">Câu chuyện</h2><p style="margin:0;font-size:28px">Mỗi mùi hương được pha bằng tay, theo từng mẻ nhỏ.</p></section>');
+  assert.ok(!statement.rules('Tuyên bố', 'warnings').includes('subtitle'));
+  const marked = run('<section data-screen="Đánh dấu"><h2 style="font-size:24px;margin:0">Câu chuyện</h2><p data-content style="margin:0">Mỗi mùi hương được pha bằng tay, theo từng mẻ nhỏ.</p></section>');
+  assert.ok(!marked.rules('Đánh dấu', 'warnings').includes('subtitle'));
 });
 
 // Dashboard và biểu đồ, thêm 2026-11-02 từ bài test thật trên Nova Home (xem

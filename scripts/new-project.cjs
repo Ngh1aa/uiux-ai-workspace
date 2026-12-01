@@ -6,7 +6,9 @@
  * Dùng:
  *   node scripts/new-project.cjs <thư mục dự án> --kind <loại> [--kind <loại> ...] [--force]
  *
- * Loại: mobile, web, landing, website, desktop, ios, android (xem design-system/starter/README.md).
+ * Loại: mobile, web, landing, landing-saas, website, desktop, ios, android (xem design-system/starter/README.md).
+ * landing: khung kiểu biên tập (editorial.html), mặc định cho website thương hiệu và bán hàng.
+ * landing-saas: khung section kiểu trang bán phần mềm (landing.html), chỉ khi brief đúng loại đó.
  * website: trang chủ index.html từ khung landing, kèm mục "Sơ đồ trang" trong ghi chú giao; các trang còn
  * lại dựng từ trang chủ sau khi hướng được duyệt (workflows/website-system.md), không chép sẵn.
  *
@@ -33,8 +35,9 @@ const STARTER = path.join(DS, 'starter');
 const KINDS = {
   mobile: { page: 'mobile.html', css: [] },
   web: { page: 'web.html', css: [] },
-  landing: { page: 'landing.html', css: [] },
-  website: { page: 'landing.html', css: [], out: 'index.html' },
+  landing: { page: 'editorial.html', css: ['editorial.css'], js: ['editorial.js'], base: ['brand.css'] },
+  'landing-saas': { page: 'landing.html', css: [] },
+  website: { page: 'editorial.html', css: ['editorial.css'], js: ['editorial.js'], base: ['brand.css'], out: 'index.html' },
   desktop: { page: 'desktop.html', css: ['desktop.css'] },
   ios: { page: 'mobile-ios.html', css: ['native.css'] },
   android: { page: 'mobile-android.html', css: ['native.css'] },
@@ -182,7 +185,7 @@ function create(dir, kinds, { force = false } = {}) {
   for (const kind of kinds) {
     const spec = KINDS[kind];
     files.set(spec.out || `${kind}.html`, rewritePage(fs.readFileSync(path.join(STARTER, spec.page), 'utf8')));
-    for (const css of ['brand.css', 'app.css', ...spec.css]) files.set(css, fs.readFileSync(path.join(STARTER, css)));
+    for (const file of [...(spec.base || ['brand.css', 'app.css']), ...spec.css, ...(spec.js || [])]) files.set(file, fs.readFileSync(path.join(STARTER, file)));
   }
   files.set('BRAND-BRIEF.md', absoluteLinks(fs.readFileSync(path.join(REPO, 'BRAND-BRIEF.template.md'), 'utf8'), REPO));
   files.set('DESIGN-NOTES.md', designNotes(kinds));

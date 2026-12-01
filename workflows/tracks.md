@@ -10,6 +10,7 @@ Mở khi việc thuộc một nền tảng hoặc track dưới đây; [WORKFLOW
 | Android | [Android spec sheet](../skills_UIUX/mobile-app-design/references/android/android-spec-sheet.md) · [`android-app-design`](../skills_UIUX/mobile-app-design/references/android/README.md) | Edge-to-edge, predictive back, window size classes |
 | Cả hai | [Mobile patterns playbook](../skills_UIUX/mobile-app-design/references/mobile-patterns-playbook.md) | Chung ý nghĩa, khác "chrome": không ép iOS và Android giống hệt nhau |
 | Web marketing, landing | [`owner-picks`](../foundations/owner-picks.md) · [`responsive-and-device-strategy`](../skills_UIUX/responsive-and-device-strategy/SKILL.md) | Hỏi ảnh thật và trang mẫu trước khi dựng; mobile không phải desktop thu nhỏ |
+| Landing một trang | [landing-fast.md](landing-fast.md) | Mười bước, không cắt bước hỏi, playbook ngành và bấm thử |
 | Hệ thống website | [website-system.md](website-system.md) | Một nền chung cho mọi trang; duyệt hướng trên trang chủ trước khi nhân rộng |
 | Web app / dashboard | [Web app patterns](../skills_UIUX/ui-craft-and-visual-qa/references/web-app-patterns.md) · [`data-tables-and-enterprise-ux`](../skills_UIUX/data-tables-and-enterprise-ux/SKILL.md) · [`data-visualization-and-dashboard-ux`](../skills_UIUX/data-visualization-and-dashboard-ux/SKILL.md) | Mật độ cao nhưng quét được; bàn phím là công dân hạng nhất |
 | Demo trên trình duyệt cho app | [`mobile-web-preview`](../skills_UIUX/mobile-app-design/references/web-preview/README.md) | Bằng chứng trình duyệt không chứng minh app native |

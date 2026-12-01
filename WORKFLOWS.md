@@ -105,7 +105,8 @@ Bảng chọn; cách làm và lưu ý của từng track ở [workflows/tracks.m
 | Khi | Đọc thêm |
 |---|---|
 | iOS, Android | [`ios-app-design`](skills_UIUX/mobile-app-design/references/ios/README.md), [`android-app-design`](skills_UIUX/mobile-app-design/references/android/README.md) và spec sheet của nền tảng |
-| Web marketing, landing | [`owner-picks`](foundations/owner-picks.md), [`responsive-and-device-strategy`](skills_UIUX/responsive-and-device-strategy/SKILL.md) |
+| Landing một trang | [workflows/landing-fast.md](workflows/landing-fast.md) |
+| Web marketing | [`owner-picks`](foundations/owner-picks.md), [`responsive-and-device-strategy`](skills_UIUX/responsive-and-device-strategy/SKILL.md) |
 | Hệ thống website (từ hai trang) | [workflows/website-system.md](workflows/website-system.md): hỏi, sơ đồ trang, nền chung, duyệt hướng, nhân rộng, `site-check` |
 | Web app, dashboard | [`data-tables-and-enterprise-ux`](skills_UIUX/data-tables-and-enterprise-ux/SKILL.md), [`data-visualization-and-dashboard-ux`](skills_UIUX/data-visualization-and-dashboard-ux/SKILL.md) |
 | Chỉ review, audit | [rubric](skills_UIUX/design-critique-and-rationale/references/quality-bar-rubric.md), [`ux-laws-and-heuristics`](skills_UIUX/design-critique-and-rationale/references/ux-laws/README.md) |
