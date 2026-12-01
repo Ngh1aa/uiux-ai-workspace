@@ -7,13 +7,15 @@ Dùng ảnh hay minh hoạ, giữ đồng bộ thế nào, làm gì khi chưa c�
 ## 1. Ảnh hay minh hoạ
 
 Ảnh thật khi cần niềm tin (người, sản phẩm, nơi thật) hoặc người dùng cần thấy thứ họ sẽ nhận. Minh hoạ cho
-khái niệm trừu tượng, trạng thái rỗng, lỗi, onboarding. Không trộn hai thứ trong một khối.
+khái niệm trừu tượng, trạng thái rỗng, lỗi, onboarding; hoặc làm nhân vật chính của cả trang khi phong cách là
+minh hoạ, 3D hay hoạt hình. Trộn ảnh và minh hoạ trong một khối (ảnh cắt dán, collage) là một lựa chọn phong
+cách, cần làm có chủ ý.
 
 ## 2. Hệ minh hoạ đồng bộ
 
-Chốt sáu thông số trước khi vẽ: nét (đều 2 px đầu tròn, hoặc chỉ mảng), màu (thang thương hiệu và xám, tối đa
-3 bậc mỗi hình), hình khối (bo theo bán kính card), phối cảnh (phẳng, không trộn isometric), người (có hay không,
-tỉ lệ cố định), mức chi tiết (bằng nhau ở cùng cỡ). **Hoạ tiết và minh hoạ không bao giờ đè lên chữ** (TASTE).
+Chốt sáu thông số trước khi vẽ: nét (đều 2 px đầu tròn, hoặc chỉ mảng), màu (bảng màu của phong cách; hệ đơn giản
+thì 3 bậc mỗi hình là đủ), hình khối (bo theo bán kính card), phối cảnh (một kiểu cho cả hệ: phẳng, isometric hay 3D), người (có hay không,
+tỉ lệ cố định), mức chi tiết (bằng nhau ở cùng cỡ). Hoạ tiết và minh hoạ không làm chữ khó đọc (TASTE mục 3).
 
 ## 3. Ảnh
 

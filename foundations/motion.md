@@ -7,8 +7,9 @@ Khi nào có chuyển động, nhanh bao nhiêu, theo đường cong nào. Mẫu
 
 Mỗi chuyển động phải làm một trong bốn việc, nếu không thì bỏ: **phản hồi** (nút lún, công tắc trượt),
 **liên tục** (sheet trượt từ đáy, chi tiết mở từ dòng được chọn), **trạng thái** (tiến độ, dấu tích khi lưu),
-**chú ý** (badge mới nảy một lần). App và màn quản trị không có chuyển động trang trí. Website thương hiệu và
-landing được kể chuyện bằng chuyển động theo cuộn (mục 4).
+**chú ý** (badge mới nảy một lần). Thêm việc thứ năm khi phong cách chọn: **cá tính** (nhân vật nhún nhảy, nền
+chuyển động, chuyển cảnh vui nhộn, kể chuyện theo cuộn ở mục 4). Mặc định app và màn quản trị chỉ dùng bốn việc
+đầu; phong cách vui nhộn hay thương hiệu mạnh được dùng cả năm, miễn không làm chậm thao tác và có bản tĩnh.
 
 ## 2. Thời lượng và đường cong
 
@@ -40,7 +41,7 @@ Theo 9 trang chủ repo chọn ([`owner-picks.md`](owner-picks.md)). Hai nhịp,
 - **Nhịp thao tác:** rê chuột, nút, menu. Giữ bảng mục 2.
 
 Cuộn mượt cho chuột (R8) không tính là hiệu ứng kể chuyện; nên bật khi trang có hiệu ứng theo cuộn.
-Mỗi trang tối đa 3 loại hiệu ứng kể chuyện. Màn chờ có logo dưới 1,2 s, chỉ lần đầu trong phiên. Công thức dựng
+Mặc định mỗi trang khoảng 3 loại hiệu ứng kể chuyện; nhiều hơn khi phong cách cần, miễn trang vẫn mượt. Màn chờ có logo dưới 1,2 s, chỉ lần đầu trong phiên. Công thức dựng
 sẵn kèm bản tĩnh: [`motion-recipes/index.html`](motion-recipes/index.html).
 
 Nguồn chính: Material 3 *Motion*, Apple HIG *Motion*, MDN `prefers-reduced-motion`.

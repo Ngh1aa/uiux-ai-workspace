@@ -33,7 +33,7 @@ và cách chọn nguồn trong
 
 | Loại màn | Tham khảo | Học gì | Pattern |
 |---|---|---|---|
-| Trang chủ app | Apple HIG, *Layout* và *Tab bars*; Material 3, *Navigation bar* | Điểm nhìn ở nửa trên; tab bar tối đa 5 mục, kiểu viên theo TASTE | P01–P05, P06 |
+| Trang chủ app | Apple HIG, *Layout* và *Tab bars*; Material 3, *Navigation bar* | Điểm nhìn ở nửa trên; tab bar tối đa 5 mục | P01–P05, P06 |
 | Danh sách và tìm kiếm | Apple HIG, *Lists and tables*, *Search fields* | Dòng 44 pt trở lên, hành động vuốt có nút thay thế | P15 |
 | Thanh toán, xác nhận | Material 3, *Bottom sheets*; Apple HIG, *Sheets* | Tổng tiền luôn nhìn thấy cạnh nút chính | P13, P23 |
 

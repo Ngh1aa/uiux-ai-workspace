@@ -1,5 +1,9 @@
 # Starter kit
 
+**Starter không bắt buộc.** Nó tiết kiệm công khi phong cách của dự án gần với cấu trúc có sẵn. Phong cách khác
+xa (minh hoạ tràn trang, bố cục phá lưới, 3D, trang kể chuyện bằng cuộn) thì dựng từ trang trắng với token
+riêng; vẫn dùng được font, checker và `brand.css` làm chỗ khai màu.
+
 Bộ khung để bắt đầu thiết kế app hoặc trang web theo đúng gu trong [`TASTE.md`](../../TASTE.md),
 dựng trên token và component của design system này. Cấu trúc màn (bố cục, trạng thái, thứ bậc)
 là phần dùng lại được. Bề mặt hiện tại (nền xám, card trắng bo 12px, card nổi bật màu mực xám đen, cố ý trung

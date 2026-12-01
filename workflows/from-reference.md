@@ -37,6 +37,7 @@ phản bằng lớp phủ, nới vùng chạm mà giữ kích thước nhìn th�
 ## 4. Dựng
 
 - Tạo khung theo loại việc (`new-project --kind landing|website|mobile...`), đổi `brand.css` theo bảng ở bước 2.
+  Mẫu khác xa cấu trúc của khung thì dựng từ trang trắng; không ép mẫu vào khung.
 - Bố cục theo mẫu; nội dung theo dự án. Mẫu có phần dự án không cần thì bỏ; dự án cần phần mẫu không có thì
   dựng theo cùng ngôn ngữ thị giác của mẫu và ghi trong bàn giao.
 - Ảnh, hình minh hoạ: khung giữ chỗ đúng tỉ lệ và vị trí trong mẫu.

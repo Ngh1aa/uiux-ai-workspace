@@ -67,9 +67,9 @@ có thể hoán đổi với một dự án khác mà không ai thấy lạ, d�
 
 ## Giới hạn
 
-- Dấu ấn không được phá [`TASTE.md`](../../TASTE.md): vẫn tối đa một card nổi bật mỗi màn, không
-  thêm màu nhấn, bo góc vẫn đồng nhất (đổi bán kính là đổi cho mọi card).
-- Hoạ tiết chỉ là nền, không chứa chữ, độ đậm khoảng 10–18% để chữ trên card vẫn đạt tương phản.
+- Dấu ấn không được phá [`TASTE.md`](../../TASTE.md) (chữ đọc được, vùng chạm, nhất quán: đổi bán kính là đổi
+  cho mọi card cùng loại). Số card nổi bật, số màu nhấn, hoạ tiết nhiều hay ít là tuỳ phong cách.
+- Hoạ tiết và minh hoạ đậm nhạt tuỳ phong cách, miễn chữ đặt trên vẫn đạt tương phản.
   Chạy `taste-check` sau khi thêm.
 - Không dùng logo, nhân vật, ảnh có bản quyền hoặc giao diện sao chép của sản phẩm thật.
 - Ghi một dòng trong ghi chú dự án: vật gốc đã chọn và 3 cần gạt đã đổi.

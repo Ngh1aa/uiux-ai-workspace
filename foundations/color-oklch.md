@@ -42,7 +42,7 @@ kề; placeholder trong repo 4,5:1. Tránh đen tuyền trên trắng tuyền �
 - Chốt thứ bậc page → vùng → phần nổi; phần nổi sáng hơn vừa đủ, viền nhẹ để nhận cạnh.
 - Mọi vai trò (chữ, nền nút, focus, chọn, lỗi) có token riêng; không giảm opacity cả container.
 - Giảm C của accent khi chói; đổi L trước khi tăng độ rực.
-- Biểu đồ giữ nghĩa màu giữa hai chế độ; **nhãn đặt trực tiếp trên dữ liệu, không dùng chú giải** (TASTE).
+- Biểu đồ giữ nghĩa màu giữa hai chế độ; nhãn đặt trực tiếp trên dữ liệu khi được, chú giải khi nhiều chuỗi.
 - Không chớp nền sáng khi tải; khai báo `color-scheme` để input, select, scrollbar đúng chế độ.
 - Kiểm riêng mặc định, hover, focus, đang chọn, bị khoá và lỗi ở cả hai chế độ.
 - Không áp `filter: brightness()` cho mọi ảnh; ảnh sản phẩm và chân dung giữ màu thật.
@@ -50,9 +50,11 @@ kề; placeholder trong repo 4,5:1. Tránh đen tuyền trên trắng tuyền �
 
 ## 5. Bao nhiêu màu
 
-Một màu thương hiệu, một thang xám, các màu trạng thái chỉ khi có trạng thái thật. Một màn không quá **ba nhóm
-màu**: trung tính, thương hiệu, một màu cảnh báo. Gom trạng thái vào ba nhóm đó trước khi thêm màu mới; mỗi
-trạng thái có chữ hoặc icon đi kèm. Biểu đồ dùng nhóm `dataviz`, không mượn đỏ (đọc thành "lỗi").
+Mặc định khi phong cách chưa nói: một màu thương hiệu, một thang xám, màu trạng thái khi có trạng thái thật,
+tức khoảng ba nhóm màu mỗi màn. Phong cách nhiều màu (vui nhộn, trẻ em, lễ hội, minh hoạ, gradient) dùng bao
+nhiêu màu cũng được, với ba điều kiện: mỗi màu có vai trò đặt tên được, chữ trên mọi nền đủ tương phản, và màu
+trạng thái (lỗi, cảnh báo, thành công) vẫn phân biệt được với màu trang trí. Mỗi trạng thái có chữ hoặc icon
+đi kèm. Biểu đồ dùng nhóm `dataviz`, không mượn đỏ (đọc thành "lỗi").
 Ví dụ: [Sai/Đúng, mục I](examples/README.md).
 
 Nguồn chính: Ottosson *Oklab* (2020), CSS Color 4 `oklch()`, WCAG 2.2 tiêu chí 1.4.3 và 1.4.11.
