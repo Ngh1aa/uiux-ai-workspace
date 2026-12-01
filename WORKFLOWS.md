@@ -55,7 +55,8 @@ dựng từ token, viết chữ cho lỗi và trạng thái rỗng. Bước chi 
    **Luồng** theo [FLOW.md](FLOW.md): đường chính và ít nhất 2 nhánh lỗi/khôi phục phù hợp tác vụ.
 3. **Kiểm kê màn hình × trạng thái** trước khi vẽ.
 4. **Khung dây** (wireframe) và đi thử 5 kịch bản. Sửa lỗi trải nghiệm trước khi tô màu.
-5. **Thị giác**: áp design system và [thư viện pattern](design-system/patterns/README.md); dựng 2–3
+5. **Thị giác**: theo phong cách đã chọn (brief, mẫu, bộ gu); design system và
+   [thư viện pattern](design-system/patterns/README.md) là điểm xuất phát, không bắt buộc. Dựng 2–3
    hướng cho màn quyết định chính rồi qua **cổng duyệt hướng** (dưới đây) trước khi làm các màn còn lại.
 6. **Dựng và soát lỗi**, sửa, dựng lại. Mỗi trạng thái đã kiểm kê ở bước 3 (đang tải, rỗng,
    lỗi) được dựng và chụp cùng lúc với màn mặc định, không để tới lúc review. Bấm thử luồng theo mục *Kiểm trước khi giao* của

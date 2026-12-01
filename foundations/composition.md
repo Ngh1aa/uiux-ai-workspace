@@ -1,13 +1,14 @@
 # Bố cục và nhịp
 
 Làm sao màn trông có chủ ý, không phải các khối xếp lần lượt. Phần đo đạc ở
-[`layout-and-density.md`](layout-and-density.md); trang này lo cảm nhận.
+[`layout-and-density.md`](layout-and-density.md); trang này lo cảm nhận. Các gợi ý dưới đây là mặc định; bố cục
+đối xứng, căn giữa, dày đặc hay phá lưới đều hợp lệ khi phong cách chọn và làm có chủ ý.
 
 ## 1. Năm công cụ
 
 | Công cụ | Làm cụ thể |
 |---|---|
-| Điểm nhìn | Mỗi màn, mỗi section landing đúng một điểm nhìn |
+| Điểm nhìn | Mỗi màn, mỗi section có thứ bậc rõ: mắt biết nhìn đâu trước |
 | Cân bằng | Đối xứng cho màn trang trọng; còn lại bất đối xứng: khối nặng 7–8 cột, khối nhẹ nhưng dày thông tin 4–5 cột |
 | Nhịp | Chỉ dùng thang token (4, 8, 12, 16, 24, 32, 48); giữa section > giữa nhóm > trong nhóm |
 | Tương phản tỉ lệ | Thứ to cạnh thứ nhỏ: số 40 px cạnh nhãn 13 px. Mọi thứ cỡ trung bình là màn nhạt |
@@ -45,11 +46,11 @@ nhiều đặt trên, tra cứu đặt dưới hoặc vùng phụ.
 | Bảng giá | Ba cột bằng nhau, gói gợi ý nổi bằng viền |
 | Lời mời cuối | Dải màu thương hiệu |
 
-Đổi nhịp nền trắng, nhạt, trắng, đậm; không quá một section nền đậm ngoài dải lời mời.
+Đổi nhịp nền giữa các section để trang không đều một màu; bao nhiêu section nền đậm hay nền màu là tuỳ phong cách.
 
-## 5. Dấu hiệu bố cục "mặc định"
+## 5. Dấu hiệu bố cục làm theo quán tính
 
-Mọi section cùng chiều cao và căn giữa; mọi card cùng cỡ dù khác tầm quan trọng; ảnh luôn bên phải; không có
-chỗ nào thật to hay thật nhỏ. Thấy một dấu hiệu thì quay lại kế hoạch thị giác trong [`CRAFT.md`](../CRAFT.md).
+Chỉ là vấn đề khi không ai chọn: mọi section cùng chiều cao và căn giữa; mọi card cùng cỡ dù khác tầm quan trọng; ảnh luôn bên phải; không có
+chỗ nào thật to hay thật nhỏ. Thấy một dấu hiệu mà phong cách không yêu cầu thì quay lại kế hoạch thị giác trong [`CRAFT.md`](../CRAFT.md).
 
 Nguồn chính: Arnheim *Art and Visual Perception*, Robin Williams *The Non-Designer's Design Book*.
