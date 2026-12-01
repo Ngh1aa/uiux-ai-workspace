@@ -142,7 +142,7 @@ jobs:
         run: >-
           node skills_UIUX/ui-craft-and-visual-qa/scripts/taste-check.cjs
           design-system/starter/mobile.html design-system/starter/web.html design-system/starter/web-states.html
-          design-system/starter/landing.html
+          design-system/starter/landing.html design-system/starter/editorial.html
           --width 390 --width 768 --width 1024 --width 1280 --width 1440 --screenshot "$RUNNER_TEMP/starter-shots"
       - name: Desktop app shells pass the strict layout check
         env:
@@ -170,6 +170,7 @@ jobs:
         run: >-
           node skills_UIUX/ui-craft-and-visual-qa/scripts/taste-check.cjs
           design-system/starter/web.html design-system/starter/web-states.html design-system/starter/landing.html
+          design-system/starter/editorial.html
           --width 1280 --theme light --reflow
       - name: Trial example (gom-moc) passes the taste check
         env:
