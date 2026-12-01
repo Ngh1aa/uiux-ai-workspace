@@ -14,7 +14,7 @@ function run(body, head = '<meta name="viewport" content="width=device-width, in
   const page = path.join(dir, 'page.html');
   fs.writeFileSync(page, `<!doctype html><html${lang}><head><meta charset="utf-8">${head}</head><body>${body}</body></html>`);
   const out = path.join(dir, 'out.json');
-  const res = spawnSync(process.execPath, [SCRIPT, page, '--json', out], { encoding: 'utf8' });
+  const res = spawnSync(process.execPath, [SCRIPT, page, '--style', 'toi-gian', '--json', out], { encoding: 'utf8' });
   const data = JSON.parse(fs.readFileSync(out, 'utf8'));
   const r = data.results[0];
   return { code: res.status, errors: r.errors.map((i) => i.rule), warnings: r.warnings.map((i) => i.rule) };
@@ -91,4 +91,17 @@ test('TASTE: bắt ghi chú bản mẫu, biến mẫu và chữ dưới 12px; b�
 test('không soát thẻ nằm trong ghi chú HTML', () => {
   const r = run('<!-- Khối màu là chỗ giữ ảnh: thay bằng <img> cùng tỉ lệ. --><p>Nội dung</p>');
   assert.ok(!r.errors.includes('alt'));
+});
+
+test('không chọn bộ gu thì bỏ luật phong cách, vẫn giữ luật chất lượng', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'static-'));
+  const page = path.join(dir, 'page.html');
+  fs.writeFileSync(page, '<!doctype html><html lang="vi"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>t</title></head><body><p>Nhanh · Gọn · Rẻ</p><img src="a.png"></body></html>');
+  const out = path.join(dir, 'out.json');
+  spawnSync(process.execPath, [SCRIPT, page, '--json', out], { encoding: 'utf8' });
+  const r = JSON.parse(fs.readFileSync(out, 'utf8')).results[0];
+  assert.ok(!r.errors.some((i) => i.rule === 'dot'));
+  assert.ok(r.errors.some((i) => i.rule === 'alt'));
+  const bad = spawnSync(process.execPath, [SCRIPT, page, '--style', 'khong-co'], { encoding: 'utf8' });
+  assert.notEqual(bad.status, 0);
 });

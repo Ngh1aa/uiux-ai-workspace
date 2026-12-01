@@ -36,7 +36,7 @@ sai của một đặc điểm (rối, thiếu tương phản, thiếu vai trò)
 
 - ADN thuộc tầng "yêu cầu riêng của dự án" trong thứ tự ưu tiên của [`AGENTS.md`](../../../AGENTS.md),
   đứng trên `TASTE.md`.
-- `TASTE.md` nói "không rối màu" thì áp vào **cách dùng** pastel (ít nhóm, có vai trò), không áp vào việc
+- Bộ gu `toi-gian` nói "không rối màu" thì áp vào **cách dùng** pastel (ít nhóm, có vai trò), không áp vào việc
   có pastel hay không.
 - `CRAFT.md` cấm một mặc định nào đó mà ADN dùng chính mặc định đó (ví dụ font hệ thống) thì giữ ADN và
   xử lý phần rủi ro (font dự phòng), ghi lý do.

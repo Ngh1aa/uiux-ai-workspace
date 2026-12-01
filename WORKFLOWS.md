@@ -70,8 +70,8 @@ dựng từ token, viết chữ cho lỗi và trạng thái rỗng. Bước chi 
 - Mobile thêm: [`mobile-app-design`](skills_UIUX/mobile-app-design/SKILL.md) và dòng nền tảng ở mục 3.
 - Web, hoặc sản phẩm tài chính trên mọi nền tảng, thêm: dòng nền tảng tương ứng ở mục 3, và một playbook đúng ngành của khách trong
   [`industry-playbooks`](skills_UIUX/industry-playbooks/SKILL.md) (không có thì bỏ qua).
-- **Website và landing, bắt buộc trước bước 5:** đọc [`owner-picks`](foundations/owner-picks.md) và hỏi chủ repo
-  hai điều: có được dùng ảnh thật không, chữ và màu gần trang mẫu nào. Chưa có câu trả lời thì chưa dựng thị giác.
+- **Website và landing, trước bước 5:** hỏi có ảnh thật không và phong cách lấy từ đâu (mẫu, bộ gu); chưa có
+  câu trả lời thì chưa dựng thị giác. Có mẫu: [from-reference](workflows/from-reference.md).
 - Mẫu tài liệu: [`templates/ux/`](skills_UIUX/templates/ux/README.md).
 - Giao: luồng, bảng màn hình × trạng thái, màn đã dựng ở 2 cỡ, danh sách lỗi đã soát, ghi chú bàn giao.
 - Xong khi: đạt mục 4; phần nhìn ghi `CHƯA DUYỆT` tới khi chủ repo xem ảnh.
@@ -106,7 +106,8 @@ Bảng chọn; cách làm và lưu ý của từng track ở [workflows/tracks.m
 |---|---|
 | iOS, Android | [`ios-app-design`](skills_UIUX/mobile-app-design/references/ios/README.md), [`android-app-design`](skills_UIUX/mobile-app-design/references/android/README.md) và spec sheet của nền tảng |
 | Landing một trang | [workflows/landing-fast.md](workflows/landing-fast.md) |
-| Web marketing | [`owner-picks`](foundations/owner-picks.md), [`responsive-and-device-strategy`](skills_UIUX/responsive-and-device-strategy/SKILL.md) |
+| Theo mẫu (link, ảnh) | [workflows/from-reference.md](workflows/from-reference.md) |
+| Web marketing | [`responsive-and-device-strategy`](skills_UIUX/responsive-and-device-strategy/SKILL.md) |
 | Hệ thống website (từ hai trang) | [workflows/website-system.md](workflows/website-system.md): hỏi, sơ đồ trang, nền chung, duyệt hướng, nhân rộng, `site-check` |
 | Web app, dashboard | [`data-tables-and-enterprise-ux`](skills_UIUX/data-tables-and-enterprise-ux/SKILL.md), [`data-visualization-and-dashboard-ux`](skills_UIUX/data-visualization-and-dashboard-ux/SKILL.md) |
 | Chỉ review, audit | [rubric](skills_UIUX/design-critique-and-rationale/references/quality-bar-rubric.md), [`ux-laws-and-heuristics`](skills_UIUX/design-critique-and-rationale/references/ux-laws/README.md) |

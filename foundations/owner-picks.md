@@ -1,7 +1,8 @@
 # Website chủ repo chọn là đẹp
 
-Chủ repo gửi 9 trang này ngày 30/10/2026, kèm lý do "còn có animation nữa". Đây là chuẩn gu cho **website
-thương hiệu và landing**, đứng trên mọi tham khảo ngoài khác trong [`reference-gallery.md`](reference-gallery.md).
+Chủ repo gửi 9 trang này ngày 30/10/2026, kèm lý do "còn có animation nữa". Đây là **một bộ tham khảo**, không
+phải gu mặc định: dùng khi brief chọn hoặc chủ repo nói "theo các trang mình thích", và làm gợi ý khi chưa có
+phong cách (xem [`styles/README.md`](styles/README.md)). Mẫu chủ repo gửi cho từng dự án đứng trên file này.
 Số đo lấy từ CSS và thư viện chạy thật trên trang, đo ở 1440×900. Không chép logo, ảnh, chữ hay bố cục nguyên
 trang. Lấy nguyên tắc và con số. Bản dựng lại các chuyển động: [`motion-recipes/index.html`](motion-recipes/index.html).
 

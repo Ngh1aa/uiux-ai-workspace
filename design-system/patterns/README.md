@@ -2,7 +2,7 @@
 
 Pattern là tầng nằm giữa component và màn hình: một khối ghép sẵn từ token và component, đã có cấu trúc
 bên trong và mật độ tối thiểu. Có tầng này để màn mới không phải tự chế card từ nút và badge, và để luật
-"card nổi bật không chỉ một con số trơ trọi", "không để khoảng trắng bị động" trong [`TASTE.md`](../../TASTE.md) có sẵn cách
+"card nổi bật không chỉ một con số trơ trọi", "không để khoảng trắng bị động" trong bộ gu [`toi-gian`](../../foundations/styles/toi-gian.md) có sẵn cách
 làm đúng.
 
 - Xem: [`index.html`](index.html), 30 pattern ở cả hai chế độ màu, đổi màu theo `brand.css` của dự án.

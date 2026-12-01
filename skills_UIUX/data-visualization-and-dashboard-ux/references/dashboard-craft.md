@@ -1,7 +1,7 @@
 # Craft thị giác cho dashboard
 
 Đọc khi dựng hoặc sửa một dashboard. [`SKILL.md`](../SKILL.md) nói cái gì phải đúng; file này nói
-làm sao cho đẹp và dễ quét. Mục "Dashboard" trong [`TASTE.md`](../../../TASTE.md) đứng trên file này.
+làm sao cho đẹp và dễ quét. [`TASTE.md`](../../../TASTE.md) đứng trên file này; với bộ gu [`toi-gian`](../../../foundations/styles/toi-gian.md), mục "Dashboard" của nó cũng vậy.
 Ca thật: [Nova Home](nova-dashboard-case.md).
 
 ## 1. Thứ tự đọc

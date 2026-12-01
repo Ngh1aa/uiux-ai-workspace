@@ -2,8 +2,9 @@
 
 Mở khi gặp điều kiện nêu trong SKILL.md. Quy trình và thứ tự đọc chỉ do WORKFLOWS.md sở hữu.
 
-Các mục đã có trong [TASTE.md](../../../TASTE.md) (thanh màu bên trái card, " · ", dòng giải thích phụ,
-ghi chú bản mẫu trên màn, emoji làm icon) là lỗi, không phải "dấu hiệu cần xem xét"; TASTE thắng phần dưới.
+Các mục trong [TASTE.md](../../../TASTE.md) (chuẩn chất lượng) là lỗi, không phải "dấu hiệu cần xem xét"; TASTE
+thắng phần dưới. Luật phong cách (thanh màu trái, " · ", dòng giải thích phụ...) chỉ là lỗi khi dự án dùng bộ gu
+có các luật đó, ví dụ [`toi-gian`](../../../foundations/styles/toi-gian.md).
 
 # UI Craft & Visual QA
 

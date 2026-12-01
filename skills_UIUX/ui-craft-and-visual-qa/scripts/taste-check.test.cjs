@@ -23,7 +23,7 @@ function run(body, extraCss = '') {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'taste-'));
   fs.writeFileSync(path.join(dir, 'page.html'), `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>t</title><style>${BASE}${extraCss}</style></head><body>${body}</body></html>`);
   const out = path.join(dir, 'out.json');
-  const res = spawnSync(process.execPath, [SCRIPT, path.join(dir, 'page.html'), '--root', dir, '--width', '390', '--theme', 'light', '--json', out], { encoding: 'utf8' });
+  const res = spawnSync(process.execPath, [SCRIPT, path.join(dir, 'page.html'), '--root', dir, '--width', '390', '--theme', 'light', '--style', 'toi-gian', '--json', out], { encoding: 'utf8' });
   assert.ok(fs.existsSync(out), `không có kết quả JSON:\n${res.stdout}\n${res.stderr}`);
   const data = JSON.parse(fs.readFileSync(out, 'utf8'));
   const screens = data.results.flatMap((r) => r.screens);
@@ -203,7 +203,7 @@ function runArgs(body, args) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'taste-'));
   fs.writeFileSync(path.join(dir, 'page.html'), `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>t</title><style>${BASE}</style></head><body>${body}</body></html>`);
   const out = path.join(dir, 'out.json');
-  spawnSync(process.execPath, [SCRIPT, path.join(dir, 'page.html'), '--root', dir, '--theme', 'light', '--json', out, ...args], { encoding: 'utf8' });
+  spawnSync(process.execPath, [SCRIPT, path.join(dir, 'page.html'), '--root', dir, '--theme', 'light', '--style', 'toi-gian', '--json', out, ...args], { encoding: 'utf8' });
   return JSON.parse(fs.readFileSync(out, 'utf8'));
 }
 
@@ -238,7 +238,7 @@ function runWide(body, extra = []) {
     .wide h1 { font: 700 32px/40px system-ui; margin: 0 0 16px; } .col { width: 560px; }`;
   fs.writeFileSync(path.join(dir, 'page.html'), `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>t</title><style>${css}</style></head><body>${body}</body></html>`);
   const out = path.join(dir, 'out.json');
-  const res = spawnSync(process.execPath, [SCRIPT, path.join(dir, 'page.html'), '--root', dir, '--width', '1500', '--height', '1000', '--theme', 'light', '--no-axe', '--json', out, ...extra], { encoding: 'utf8' });
+  const res = spawnSync(process.execPath, [SCRIPT, path.join(dir, 'page.html'), '--root', dir, '--width', '1500', '--height', '1000', '--theme', 'light', '--no-axe', '--style', 'toi-gian', '--json', out, ...extra], { encoding: 'utf8' });
   const data = JSON.parse(fs.readFileSync(out, 'utf8'));
   const screens = data.results.flatMap((r) => r.screens);
   return { code: res.status, rules: (name, kind) => screens.filter((s) => s.name === name).flatMap((s) => s[kind]).map((i) => i.rule) };
@@ -444,7 +444,7 @@ test('nhận trang có query string để soát đúng màn của app nhiều m�
   fs.writeFileSync(path.join(dir, 'app.html'), `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>App</title></head><body><main><h1 id="t">x</h1></main>
     <script>document.getElementById('t').textContent = new URLSearchParams(location.search).get('screen') === 'home' ? 'Trang chủ' : 'Màn khác · lỗi';</script></body></html>`);
   const out = path.join(dir, 'out.json');
-  const res = spawnSync(process.execPath, [SCRIPT, path.join(dir, 'app.html') + '?screen=home', '--root', dir, '--width', '390', '--theme', 'light', '--no-axe', '--json', out], { encoding: 'utf8' });
+  const res = spawnSync(process.execPath, [SCRIPT, path.join(dir, 'app.html') + '?screen=home', '--root', dir, '--width', '390', '--theme', 'light', '--no-axe', '--style', 'toi-gian', '--json', out], { encoding: 'utf8' });
   assert.equal(res.status, 0, res.stdout + res.stderr);
   const rules = JSON.parse(fs.readFileSync(out, 'utf8')).results.flatMap((r) => r.screens).flatMap((s) => s.errors).map((e) => e.rule);
   assert.ok(!rules.includes('dot'), JSON.stringify(rules));
@@ -548,4 +548,17 @@ test('cảnh báo bảng cuộn ngang trên màn rộng, strict thành lỗi; b�
   assert.ok(runWide(wide, ['--layout', 'strict']).rules('Bảng rộng', 'errors').includes('table-scroll'));
   const fit = runWide(`<section data-screen="Bảng vừa" class="wide"><main><h1>Hồ sơ</h1><div class="card" style="width:600px"><div style="overflow-x:auto"><table>${cells(2)}</table></div></div></main></section>`);
   assert.ok(!fit.rules('Bảng vừa', 'warnings').includes('table-scroll'));
+});
+
+test('không chọn bộ gu thì bỏ luật phong cách (gradient, nối " · "), vẫn giữ luật chất lượng (chữ nhỏ)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'taste-style-'));
+  fs.writeFileSync(path.join(dir, 'page.html'), `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>t</title><style>${BASE}</style></head><body>
+    <section data-screen="Mọi phong cách"><div class="card" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff">Nhanh · Gọn · Rẻ</div><p style="font-size:10px;margin:0">Chữ quá nhỏ</p></section></body></html>`);
+  const out = path.join(dir, 'out.json');
+  spawnSync(process.execPath, [SCRIPT, path.join(dir, 'page.html'), '--root', dir, '--width', '390', '--theme', 'light', '--no-axe', '--json', out], { encoding: 'utf8' });
+  const screens = JSON.parse(fs.readFileSync(out, 'utf8')).results.flatMap((r) => r.screens);
+  const rules = screens.flatMap((s) => [...s.errors, ...s.warnings].map((i) => i.rule));
+  assert.ok(!rules.includes('dot'));
+  assert.ok(!rules.includes('gradient-surface'));
+  assert.ok(rules.includes('small-text'));
 });

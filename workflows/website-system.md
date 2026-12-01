@@ -2,7 +2,7 @@
 
 Mở khi việc là website từ hai trang trở lên. Cỡ việc ít nhất L theo [WORKFLOWS.md](../WORKFLOWS.md); sản phẩm
 đã có code thì thêm [`brownfield-redesign`](../skills_UIUX/brownfield-redesign/SKILL.md). Gu ở
-[TASTE.md](../TASTE.md) mục 2; đẹp hay xấu do chủ repo chấm khi xem ảnh.
+[TASTE.md](../TASTE.md) (chuẩn chất lượng); phong cách theo brief, mẫu hoặc [bộ gu](../foundations/styles/README.md); đẹp hay xấu do chủ repo chấm khi xem ảnh.
 
 Thứ tự dưới đây là bắt buộc. Lý do: lỗi đắt nhất của website nhiều trang là dựng xong mười trang rồi mới bị
 đổi hướng, và mỗi trang một kiểu header, chữ, màu.
@@ -12,7 +12,7 @@ Thứ tự dưới đây là bắt buộc. Lý do: lỗi đắt nhất của web
 Hỏi một lượt, rồi dừng chờ trả lời. Hai câu đầu chặn phần thị giác; các câu sau thiếu thì ghi giả định.
 
 1. Có được dùng ảnh thật không? Ảnh của khách, hay ảnh kho làm chỗ giữ?
-2. Chữ và màu gần trang nào trong [owner-picks](../foundations/owner-picks.md)? Chọn 1–2 trang.
+2. Phong cách lấy từ đâu: mẫu (link hoặc ảnh, theo [from-reference](from-reference.md)), một [bộ gu](../foundations/styles/README.md), hay để mình gợi ý?
 3. Website gồm những trang nào, trang nào quan trọng nhất?
 4. Nội dung thật đã có chưa (chữ, giá, địa chỉ, sản phẩm)? Brand brief đã có chưa?
 5. Bàn giao dạng nào: HTML tĩnh, Tailwind cho đội dựng, hay khác?
@@ -57,11 +57,11 @@ tiết hoặc form. Đặt ảnh ba trang cạnh nhau: cùng header, footer, lư
 
 ## 6. Nhân rộng
 
-- Mỗi trang còn lại dựng từ trang cùng loại đã duyệt, đổi nội dung. Mỗi section một hình khác theo TASTE, nhưng
+- Mỗi trang còn lại dựng từ trang cùng loại đã duyệt, đổi nội dung. Các section theo phong cách đã chọn, nhưng
   nền chung không đổi.
 - Sửa một chỗ ở nền chung thì sửa tại `site.css` hoặc header, footer gốc rồi đồng bộ mọi trang; không vá riêng
   từng trang.
-- Form, tìm kiếm, bộ lọc có đủ trạng thái (rỗng, đang tải, lỗi) và màn kết quả theo TASTE.
+- Form, tìm kiếm, bộ lọc có đủ trạng thái (rỗng, đang tải, lỗi) và màn kết quả theo TASTE mục 2.
 
 ## 7. Soát
 
@@ -75,7 +75,7 @@ chữ ở menu. Chạy riêng: `node scripts/site-check.cjs <thư mục website>
 
 Sau đó tự làm ba việc công cụ không làm thay:
 
-1. Mở ảnh từng trang, điện thoại và máy tính, đối chiếu từng dòng của TASTE.
+1. Mở ảnh từng trang, điện thoại và máy tính, đối chiếu TASTE và phong cách đã chọn.
 2. Bấm thử theo [FLOW.md](../FLOW.md): từ trang chủ tới từng trang qua menu, Back, nút chính của từng trang,
    form gửi được và có màn kết quả, một nhánh lỗi.
 3. Xem chuyển động thật trong trình duyệt và bản tĩnh khi bật giảm chuyển động.

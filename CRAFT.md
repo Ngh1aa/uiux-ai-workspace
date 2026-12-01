@@ -26,9 +26,10 @@ Một điểm táo bạo là đủ. Cả trang cùng gào thì không chỗ nào
 
 ## 2. Danh sách cấm: các mặc định làm thiết kế trông như AI làm
 
-Mỗi dòng là mặc định cần tránh. Chỉ giữ khi brief, design system của khách hoặc nền tảng yêu cầu rõ;
-ghi lý do trong phần bàn giao. Các dòng cấm của `TASTE.md` (vạch trái, " · ", dòng giải thích phụ, hoạ tiết
-đè chữ, gradient, glow, ô icon nhiều màu, overline, emoji) không có ngoại lệ ngoài brief.
+Áp khi **chưa có phong cách**: brief, mẫu tham khảo hay design system của khách không nói gì về phần nhìn.
+Đó là lúc agent dễ rơi vào các mặc định dưới đây. Khi brief hoặc mẫu chọn đúng một trong số này (gradient, hero
+căn giữa, ba thẻ icon...), làm theo brief hoặc mẫu: đó là phong cách, không phải lỗi. Ghi lựa chọn trong phần
+bàn giao. Chuẩn chất lượng trong `TASTE.md` vẫn luôn áp.
 
 **Chữ**
 - Inter, Roboto, Arial, Open Sans, Lato hay font hệ thống làm font duy nhất của trang.

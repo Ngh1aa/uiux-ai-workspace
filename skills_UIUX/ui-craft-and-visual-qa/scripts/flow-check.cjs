@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /** Soát hợp đồng luồng trong HTML nguồn, không cần trình duyệt/dependency.
- * node flow-check.cjs <page.html> [...] [--mode prototype|gallery] [--json <file>]
+ * node flow-check.cjs <page.html> [...] [--mode prototype|gallery] [--style toi-gian] [--json <file>]
+ * Luật phong cách (style-rules.cjs) chỉ chạy khi có --style.
  * Exit 0: không có lỗi chắc chắn; 1: có lỗi; 2: không chạy được.
  * Exit 0 KHÔNG chứng minh luồng PASS: hành vi runtime luôn UNKNOWN ở lớp tĩnh.
  */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const { checkStyle, keep } = require('./style-rules.cjs');
 
 // Tokenizer có trạng thái + cây cha/con, không dùng regex để suy ra đồ thị nghiệp vụ.
 // Chỉ đọc HTML nguồn: không thực thi JS, sửa HTML lỗi theo chuẩn browser, hay mở shadow DOM.
@@ -79,7 +81,7 @@ const risky = label => {
   return /^(?:xoa\b|roi (?:lop|nhom)\b|giai tan\b|chan (?:nguoi|tai khoan)\b|khoa tai khoan\b|rut tien\b|hoan tien\b|thu (?:tien|hoc phi)\b|gui (?:cho ca|hang loat)\b|nhac tat ca\b)/.test(value);
 };
 
-function checkHtml(html, { page = '<html>', mode } = {}) {
+function checkHtml(html, { page = '<html>', mode, style = '' } = {}) {
   const tree = parse(html);
   const nodes = walk(tree).filter(n => !['#document', '#text', 'script', 'style'].includes(n.tag));
   const ids = new Map(nodes.filter(n => n.attrs.id).map(n => [n.attrs.id, n]));
@@ -154,7 +156,7 @@ function checkHtml(html, { page = '<html>', mode } = {}) {
         : `Biến mẫu/ghi chú nội bộ trong text nguồn: ${ownText.slice(0, 90)}`);
     }
     // Lorem/source placeholders belong to static-check, not a second flow diagnostic.
-    // TASTE.md "Chữ": không dòng giải thích phụ (hướng dẫn thao tác, ghi chú kỳ/cập nhật/nguồn, ghi chú bản mẫu).
+    // Bộ gu toi-gian: không dòng giải thích phụ (hướng dẫn thao tác, ghi chú kỳ/cập nhật/nguồn, ghi chú bản mẫu).
     if (/\b(?:caption|hint|note)\b/.test(node.attrs.class || '') && !excluded &&
         /^(?:bấm|chạm|nhấn|chọn để)\b|^(?:cập nhật|nguồn|đơn vị)\b|minh h(?:o[aạ]|ọa)|\bdữ liệu mẫu\b|\bbản mẫu\b/i.test(text(node))) {
       issue(warnings, 'caption', node, 'Dòng giải thích phụ trên màn (TASTE.md): bỏ, hoặc đưa đơn vị vào nhãn và ghi chú bản mẫu vào phần bàn giao.');
@@ -171,19 +173,21 @@ function checkHtml(html, { page = '<html>', mode } = {}) {
   issue(unknown, 'runtime', null, gallery
     ? 'Gallery/artboard: không suy ra khả năng tương tác. Nếu bàn giao prototype, khai báo mode prototype và chạy browser scenarios.'
     : 'HTML nguồn không chứng minh luồng, Back, tổng tiền, đúng đối tượng/vai trò, khôi phục lỗi hoặc navigation động. Chạy Playwright của dự án.');
-  return { page, mode: gallery ? 'gallery' : 'prototype', static_status: errors.length ? 'FAIL' : 'PASS', flow_status: 'UNKNOWN', errors, warnings, unknown };
+  const kept = { errors: keep(errors, style), warnings: keep(warnings, style) };
+  return { page, mode: gallery ? 'gallery' : 'prototype', static_status: kept.errors.length ? 'FAIL' : 'PASS', flow_status: 'UNKNOWN', ...kept, unknown };
 }
 function main(argv) {
-  let json, mode;
+  let json, mode, style = '';
   const pages = [];
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--json') json = argv[++i];
     else if (argv[i] === '--mode') mode = argv[++i];
+    else if (argv[i] === '--style') style = checkStyle(argv[++i]);
     else if (argv[i].startsWith('-')) throw new Error(`Tùy chọn không hợp lệ: ${argv[i]}`);
     else pages.push(argv[i]);
   }
-  if (!pages.length || mode && !['prototype', 'gallery'].includes(mode)) throw new Error('Dùng: node flow-check.cjs <page.html> [...] [--mode prototype|gallery] [--json <file>]');
-  const results = pages.map(page => checkHtml(fs.readFileSync(page, 'utf8'), { page, mode }));
+  if (!pages.length || mode && !['prototype', 'gallery'].includes(mode)) throw new Error('Dùng: node flow-check.cjs <page.html> [...] [--mode prototype|gallery] [--style toi-gian] [--json <file>]');
+  const results = pages.map(page => checkHtml(fs.readFileSync(page, 'utf8'), { page, mode, style }));
   const report = { schema_version: 1, layer: 'source-static', errorCount: results.reduce((n, r) => n + r.errors.length, 0), warningCount: results.reduce((n, r) => n + r.warnings.length, 0), flow_status: 'UNKNOWN', results };
   for (const result of results) {
     process.stdout.write(`\n${result.page}: tĩnh ${result.static_status}, luồng UNKNOWN\n`);

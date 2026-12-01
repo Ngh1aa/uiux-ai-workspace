@@ -1,6 +1,6 @@
 # Quy tắc cho AI làm việc trong repo này
 
-Repo phục vụ một việc: giúp thiết kế website và app đẹp, đúng gu chủ repo. Bắt đầu ở
+Repo phục vụ một việc: giúp thiết kế website và app đẹp theo mọi phong cách chủ repo yêu cầu. Bắt đầu ở
 [`START-HERE.md`](START-HERE.md); file này chỉ ghi các quy tắc luôn áp dụng.
 
 ## 1. Làm thật, không chỉ khuyên
@@ -15,12 +15,13 @@ hai điều ở bước 1 của START-HERE trước khi dựng thị giác.
 1. Yêu cầu mới nhất của chủ repo.
 2. Yêu cầu riêng của dự án đang làm (brief, design system của dự án, và phong cách gốc (ADN) của
    sản phẩm đã có, xem [`brownfield-redesign`](skills_UIUX/brownfield-redesign/SKILL.md)).
-3. [`TASTE.md`](TASTE.md).
+3. [`TASTE.md`](TASTE.md) (chuẩn chất lượng, đúng với mọi phong cách). Phong cách đến từ tầng 1–2, hoặc một bộ gu
+   trong `foundations/styles/` khi brief chọn.
 4. Skill và quy trình trong repo này, kể cả `FLOW.md` và `CRAFT.md`.
 5. Tài liệu chính thức (Apple HIG, Material, WCAG), rồi tới nguồn tham khảo khác.
 
 Tầng dưới không được nới tầng trên. Không sửa `FLOW.md`, `CRAFT.md`, skill, rubric hay checker để một
-dòng của `TASTE.md` thành "gợi ý", "tín hiệu" hay có ngoại lệ mới; muốn đổi gu thì đề xuất sửa `TASTE.md`
+dòng của `TASTE.md` thành "gợi ý", "tín hiệu" hay có ngoại lệ mới; muốn đổi chuẩn thì đề xuất sửa `TASTE.md`
 cho chủ repo duyệt.
 
 ## 3. Nói đúng mức đã kiểm chứng

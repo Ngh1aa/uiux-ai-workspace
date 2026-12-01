@@ -13,6 +13,8 @@
  *                            web: 390, 768, 1280, 1440 px và reflow 320 px
  *                            desktop: 1024, 1280, 1440 px, cao 900, bố cục strict
  *   --strict                 coi cảnh báo bố cục là lỗi (desktop đã bật sẵn; dùng cho artboard)
+ *   --style <bộ gu>          bật luật phong cách của một bộ gu (foundations/styles/), ví dụ toi-gian.
+ *                            Không có thì chỉ soát chuẩn chất lượng của TASTE.md, đúng với mọi phong cách
  *   --brand <brand.css>      mặc định: brand.css nằm cạnh trang đầu tiên, nếu có
  *   --mode prototype|gallery chuyển cho flow-check
  *   --root <thư mục>         gốc phục vụ file cho taste-check (mặc định: thư mục hiện tại, hoặc thư
@@ -34,6 +36,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { findPython } = require('./doctor.cjs');
+const { checkStyle } = require('../skills_UIUX/ui-craft-and-visual-qa/scripts/style-rules.cjs');
 
 const REPO = path.resolve(__dirname, '..');
 const QA = path.join(REPO, 'skills_UIUX', 'ui-craft-and-visual-qa', 'scripts');
@@ -44,7 +47,7 @@ const KINDS = {
 };
 
 function parseArgs(argv) {
-  const opts = { pages: [], kind: 'app', strict: false, brand: '', mode: '', root: '', out: '', skipRender: false, quiet: false };
+  const opts = { pages: [], kind: 'app', strict: false, style: '', brand: '', mode: '', root: '', out: '', skipRender: false, quiet: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const next = () => {
@@ -54,6 +57,7 @@ function parseArgs(argv) {
     };
     if (arg === '--kind') opts.kind = next();
     else if (arg === '--strict') opts.strict = true;
+    else if (arg === '--style') opts.style = next();
     else if (arg === '--brand') opts.brand = next();
     else if (arg === '--mode') opts.mode = next();
     else if (arg === '--root') opts.root = next();
@@ -65,6 +69,7 @@ function parseArgs(argv) {
     else opts.pages.push(arg);
   }
   if (!KINDS[opts.kind]) throw new Error(`--kind phải là ${Object.keys(KINDS).join(', ')}`);
+  checkStyle(opts.style);
   if (opts.mode && !['prototype', 'gallery'].includes(opts.mode)) throw new Error('--mode phải là prototype hoặc gallery');
   return opts;
 }
@@ -140,7 +145,7 @@ function check(opts) {
   section('static-check (nguồn HTML/CSS)');
   const staticJson = path.join(out, 'static.json');
   fs.rmSync(staticJson, { force: true });
-  const staticRun = run(process.execPath, [path.join(QA, 'static-check.cjs'), ...files, '--json', staticJson], opts.quiet);
+  const staticRun = run(process.execPath, [path.join(QA, 'static-check.cjs'), ...files, ...(opts.style ? ['--style', opts.style] : []), '--json', staticJson], opts.quiet);
   const staticData = readJson(staticJson);
   layers.push({ name: 'Nguồn (static-check)', required: true, evidence: staticJson,
     status: !staticData ? 'UNKNOWN' : staticRun.status === 0 ? 'PASS' : 'FAIL',
@@ -149,7 +154,7 @@ function check(opts) {
   section('flow-check (hợp đồng luồng trong nguồn)');
   const flowJson = path.join(out, 'flow-source.json');
   fs.rmSync(flowJson, { force: true });
-  const flowRun = run(process.execPath, [path.join(QA, 'flow-check.cjs'), ...files, ...(opts.mode ? ['--mode', opts.mode] : []), '--json', flowJson], opts.quiet);
+  const flowRun = run(process.execPath, [path.join(QA, 'flow-check.cjs'), ...files, ...(opts.mode ? ['--mode', opts.mode] : []), ...(opts.style ? ['--style', opts.style] : []), '--json', flowJson], opts.quiet);
   const flowData = readJson(flowJson);
   layers.push({ name: 'Luồng trong nguồn (flow-check)', required: true, evidence: flowJson,
     status: !flowData ? 'UNKNOWN' : flowRun.status === 0 ? 'PASS' : 'FAIL',
@@ -164,7 +169,7 @@ function check(opts) {
     section(`taste-check (render, loại ${opts.kind})`);
     const started = Date.now();
     const renderRun = run(process.execPath, [path.join(QA, 'taste-check.cjs'), ...opts.pages, '--root', root,
-      ...renderArgs(opts.kind, opts.strict), '--screenshot', out, '--json', renderJson], opts.quiet);
+      ...renderArgs(opts.kind, opts.strict), ...(opts.style ? ['--style', opts.style] : []), '--screenshot', out, '--json', renderJson], opts.quiet);
     const renderData = readJson(renderJson);
     // Ảnh của lượt này, không lấy ảnh cũ còn sót trong thư mục làm bằng chứng.
     shots = fs.readdirSync(out).filter((name) => /\.(png|jpe?g)$/i.test(name) && fs.statSync(path.join(out, name)).mtimeMs >= started - 1000).sort();
@@ -220,7 +225,7 @@ function check(opts) {
       note: 'công cụ này không bấm luồng; ghi PASS/FAIL sau khi chạy kịch bản trình duyệt' });
   }
 
-  const report = { schema_version: 1, kind: opts.kind, pages: opts.pages, root, out, verdict: verdict(layers), layers,
+  const report = { schema_version: 1, kind: opts.kind, style: opts.style || 'chuẩn chất lượng', pages: opts.pages, root, out, verdict: verdict(layers), layers,
     screenshots: shots, checked_at: new Date().toISOString() };
   fs.writeFileSync(path.join(out, 'design-check.json'), `${JSON.stringify(report, null, 2)}\n`);
   return report;

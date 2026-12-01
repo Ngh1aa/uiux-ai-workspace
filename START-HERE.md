@@ -5,9 +5,10 @@ Repo giúp thiết kế website/app đúng tác vụ, thương hiệu và chất
 
 1. Đọc yêu cầu và [AGENTS.md](AGENTS.md). Dùng [brand brief](BRAND-BRIEF.template.md) hiện có;
    thiếu thì ghi giả định, chỉ hỏi khi chặn công việc. Design system khách hàng có ưu tiên.
-   **Website, landing:** hỏi trước có ảnh thật không, chữ và màu gần trang nào trong [owner-picks](foundations/owner-picks.md).
+   **Website, landing:** hỏi trước có ảnh thật không và phong cách lấy từ đâu (mẫu, [bộ gu](foundations/styles/README.md)).
+   Có mẫu: [from-reference](workflows/from-reference.md).
    Một trang: [landing-fast](workflows/landing-fast.md); nhiều trang: [website-system](workflows/website-system.md).
-2. Chọn cỡ và track trong WORKFLOWS. Đọc TASTE; từ S thêm CRAFT; từ M thêm FLOW theo bảng đọc ở đó.
+2. Chọn cỡ và track trong WORKFLOWS. Đọc TASTE (chuẩn chất lượng); từ S thêm CRAFT; từ M thêm FLOW.
 3. Chỉ mở skill và reference theo điều kiện. Nội dung thật và bối cảnh người dùng có trước bố cục.
 4. Dựng tại nguồn, tái dùng component/token đang có. Qua cổng hướng trước khi nhân rộng.
 5. Soát source, render và hành vi riêng. Mở ảnh mobile/desktop sáng/tối, sửa rồi kiểm lại.
