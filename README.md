@@ -2,7 +2,7 @@
 
 [![Checks](https://github.com/Ngh1aa/uiux-ai-workspace/actions/workflows/checks.yml/badge.svg)](https://github.com/Ngh1aa/uiux-ai-workspace/actions/workflows/checks.yml)
 
-Bộ não thiết kế cá nhân để Claude thiết kế website và app đẹp hơn, đúng gu hơn ngay từ bản đầu.
+Bộ não thiết kế để Claude thiết kế website và app theo mọi phong cách, đúng chuẩn chất lượng ngay từ bản đầu.
 Đẹp hay xấu do chủ repo chấm khi xem ảnh; công cụ trong repo chỉ bắt lỗi giao diện và luồng.
 
 Cách dùng: trong chat, bảo Claude *"dùng repo uiux-ai-workspace để thiết kế …"*. Claude clone repo,
@@ -27,8 +27,9 @@ mà vẫn gặp `Filename too long`, bật long paths: `git config --global core
 |---|---|
 | [`START-HERE.md`](START-HERE.md) | Cửa vào duy nhất: 6 bước Claude làm theo, bắt đầu từ brand brief |
 | [`BRAND-BRIEF.template.md`](BRAND-BRIEF.template.md) | Brand brief cho từng khách hàng |
-| [`TASTE.md`](TASTE.md) | Gu thiết kế và các lỗi không được lặp lại; đứng trên mọi tài liệu khác của repo |
-| [`TASTE-LOG.md`](TASTE-LOG.md) | Nhật ký lỗi có thật, nguồn để cập nhật gu |
+| [`TASTE.md`](TASTE.md) | Chuẩn chất lượng đúng với mọi phong cách; đứng trên mọi tài liệu khác của repo |
+| [`foundations/styles/`](foundations/styles/README.md) | Bộ gu tuỳ chọn (ví dụ `toi-gian`), chỉ dùng khi brief chọn |
+| [`TASTE-LOG.md`](TASTE-LOG.md) | Nhật ký lỗi có thật, nguồn để cập nhật chuẩn và bộ gu |
 | [`CRAFT.md`](CRAFT.md) | Kế hoạch thị giác, danh sách cấm kiểu AI generic, số liệu cốt lõi, ảnh và icon |
 | [`foundations/`](foundations/README.md) | Kiến thức nền: bố cục và mật độ, Gestalt, chữ tiếng Việt, màu OKLCH, chuyển động, ảnh, tham khảo theo loại màn |
 | [`GLOSSARY.md`](GLOSSARY.md) | Bảng thuật ngữ và quy tắc viết tiếng Việt |

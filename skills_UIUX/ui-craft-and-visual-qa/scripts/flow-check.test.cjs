@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { checkHtml, parse } = require('./flow-check.cjs');
-const check = (html, opts) => checkHtml(html, opts);
+const check = (html, opts) => checkHtml(html, { style: 'toi-gian', ...opts });
 const has = (result, rule, level = 'warnings') => result[level].some(item => item.rule === rule);
 
 test('dead-link: placeholder/missing fragment fail only when absence is certain', () => {
@@ -117,4 +117,12 @@ test('CLI persists UTF-8 JSON and human statuses; exit zero remains flow UNKNOWN
     fs.writeFileSync(page, '<a href="#">Đặt lịch</a>');
     assert.equal(spawnSync(process.execPath, [path.join(__dirname, 'flow-check.cjs'), page]).status, 1);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('không chọn bộ gu thì bỏ luật phong cách, vẫn giữ luật chất lượng', () => {
+  const html = '<main><a href="#">Đặt lịch</a><button data-primary>Lưu toàn bộ hồ sơ học sinh</button></main>';
+  const plain = checkHtml(html);
+  assert.ok(!has(plain, 'label-long'));
+  assert.ok(has(plain, 'dead-link', 'errors'));
+  assert.ok(has(checkHtml(html, { style: 'toi-gian' }), 'label-long'));
 });

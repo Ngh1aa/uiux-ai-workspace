@@ -4,7 +4,7 @@ Chuẩn hành vi cho công việc từ cỡ M; thứ tự đọc do [WORKFLOWS.m
 Soát ảnh và kiểm luồng là hai bằng chứng riêng.
 
 File này nói **cách kiểm** luồng. Quy tắc về luồng, xác nhận, kết quả và câu chữ nằm ở
-[TASTE.md](TASTE.md) mục "Luồng và hành động", "Màn kết quả" và "Chữ"; TASTE thắng khi hai file khác nhau.
+[TASTE.md](TASTE.md) mục 2 "Luồng và hành động" và 3 "Chữ đọc được"; TASTE thắng khi hai file khác nhau.
 Không thêm ngoại lệ ở đây để nới một dòng của TASTE.
 
 ## Hành động, đối tượng và đường vào
@@ -17,7 +17,7 @@ Không thêm ngoại lệ ở đây để nới một dòng của TASTE.
 
 ## Hậu quả, kết quả và tính nhất quán
 
-Luật nằm ở TASTE ("Luồng và hành động", "Màn kết quả", "Chữ"); ở đây chỉ thêm điều TASTE không nói:
+Luật nằm ở TASTE mục 2 và 3; ở đây chỉ thêm điều TASTE không nói:
 
 - Sheet xác nhận hiện đúng đối tượng, số tiền hoặc phạm vi.
 - Lỗi có phản hồi cụ thể và đường khôi phục; giữ dữ liệu hợp lệ. Không báo thành công khi tác vụ thất bại.

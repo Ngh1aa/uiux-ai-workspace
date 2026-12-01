@@ -40,8 +40,8 @@ Ví dụ: [Sai/Đúng, mục C](examples/README.md).
 
 - Chữ hoa toàn bộ chỉ cho nhãn 2–3 từ, giãn +0,04 em. Không dùng nhãn IN HOA nhỏ phía trên mọi tiêu đề.
 - Không dùng nghiêng giả; nhấn bằng độ đậm.
-- Số: "1.204", "4,8". Tiền: "890.000 ₫" hoặc "đ", một kiểu cho cả sản phẩm. Ngày luôn có ngày tháng, không tự thêm thứ; danh sách Lịch sử chỉ dd/mm
-  ("Thứ Sáu 24/10"); danh sách lịch sử chỉ "dd/mm" bên trái. Cột số và số đổi theo thời gian dùng
+- Số: "1.204", "4,8". Tiền: "890.000 ₫" hoặc "đ", một kiểu cho cả sản phẩm. Ngày luôn có ngày tháng
+  ("Thứ Sáu 24/10" hoặc "24/10"). Cột số và số đổi theo thời gian dùng
   `tabular-nums`.
 
 ## 5. Chuỗi kiểm font

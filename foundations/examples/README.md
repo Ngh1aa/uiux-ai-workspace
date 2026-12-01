@@ -14,10 +14,10 @@ Màn bên "Sai" cố tình vi phạm, nên trang này không chạy qua `taste-c
 | B | Gần nhau thì là một nhóm | [gestalt-and-hierarchy](../gestalt-and-hierarchy.md) |
 | C | Chữ tiếng Việt cần khoảng dòng | [typography-vietnamese](../typography-vietnamese.md) |
 | D | Khoảng trắng bị động; card danh sách sát đệm | [layout-and-density](../layout-and-density.md) |
-| E | Không dòng giải thích phụ | TASTE "Chữ" |
-| F | Trạng thái bằng chữ, không bằng thanh màu trái | TASTE "Card" |
-| G | Thanh điều hướng dạng viên | [illustration-and-imagery](../illustration-and-imagery.md), TASTE |
-| H | Màn kết quả dùng chung một khuôn | TASTE "Luồng và hành động" |
+| E | Không dòng giải thích phụ | bộ gu `toi-gian` |
+| F | Trạng thái bằng chữ, không bằng thanh màu trái | TASTE mục 4, bộ gu `toi-gian` |
+| G | Thanh điều hướng dạng viên | [illustration-and-imagery](../illustration-and-imagery.md), bộ gu `toi-gian` |
+| H | Màn kết quả dùng chung một khuôn | bộ gu `toi-gian` |
 | I | Ba nhóm màu là đủ | [color-oklch](../color-oklch.md) |
 
 ## A. Một điểm nhìn

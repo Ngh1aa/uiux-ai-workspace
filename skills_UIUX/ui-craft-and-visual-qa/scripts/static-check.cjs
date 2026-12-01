@@ -29,6 +29,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const { checkStyle, keep } = require('./style-rules.cjs');
 
 const DOT = /\S\s[·•]\s\S/;
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
@@ -59,7 +60,7 @@ function localCss(html, file, pageOnly = false) {
   return parts.join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 }
 
-function check(file) {
+function check(file, style = '') {
   // Ghi chú HTML (<!-- ... -->) không hiện trên màn: bỏ trước khi soát, để chữ "<img>" trong ghi chú không bị báo.
   const html = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, ' ');
   const errors = [];
@@ -144,14 +145,16 @@ function check(file) {
   if (/outline\s*:\s*(none|0)\b/i.test(css) && !/:focus-visible/.test(css)) warn('focus', 'bỏ outline mà không có kiểu :focus-visible thay thế');
 
   const dedupe = (list) => [...new Map(list.map((i) => [i.rule + i.message, i])).values()];
-  return { page: file, errors: dedupe(errors), warnings: dedupe(warnings) };
+  return { page: file, errors: keep(dedupe(errors), style), warnings: keep(dedupe(warnings), style) };
 }
 
 function main(argv) {
   const pages = [];
   let json = '';
+  let style = '';
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--json') json = argv[++i] || '';
+    else if (argv[i] === '--style') style = checkStyle(argv[++i] || '');
     else if (argv[i] === '-h' || argv[i] === '--help') pages.length = 0, (argv.length = 0);
     else pages.push(argv[i]);
   }
@@ -166,7 +169,7 @@ function main(argv) {
       process.stderr.write(`static-check: không có file ${page}\n`);
       return 2;
     }
-    const r = check(page);
+    const r = check(page, style);
     results.push(r);
     errorCount += r.errors.length;
     process.stdout.write(`\n${page}: ${r.errors.length ? 'LỖI' : r.warnings.length ? 'CẢNH BÁO' : 'ĐẠT'}\n`);

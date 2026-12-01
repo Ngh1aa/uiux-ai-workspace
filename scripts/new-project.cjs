@@ -101,6 +101,7 @@ Một file cho cả dự án: điền dần khi làm, giao kèm khi xong. Quy tr
 - Yêu cầu:
 - Cỡ việc (XS, S, M, L, XL) và track:
 - Nền tảng: ${kinds.join(', ')}
+- Phong cách lấy từ: (brief, mẫu tham khảo theo workflows/from-reference.md, hay bộ gu trong foundations/styles/)
 - Giả định đã dùng:
 
 ${kinds.includes('website') ? `## 1b. Website: hỏi trước và sơ đồ trang

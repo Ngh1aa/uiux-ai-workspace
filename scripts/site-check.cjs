@@ -16,7 +16,7 @@
  *   css-mismatch      trang thiếu một file CSS mà mọi trang khác đều nạp (nền chung bị tách)
  *
  * Cảnh báo:
- *   title-label       tên trang (h1 hoặc <title>) không chứa đúng chữ của mục menu trỏ tới nó (TASTE mục 2)
+ *   title-label       tên trang (h1 hoặc <title>) không chứa đúng chữ của mục menu trỏ tới nó (TASTE mục 5)
  *   no-current        menu không đánh dấu trang đang xem bằng aria-current="page"
  *   page-font         trang tự khai font-family trong <style>, dễ lệch "một họ chữ" của cả website
  */

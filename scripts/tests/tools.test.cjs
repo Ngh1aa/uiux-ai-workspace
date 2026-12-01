@@ -272,3 +272,16 @@ test('new-project: loại website tạo index.html và mục sơ đồ trang', (
   assert.match(notes, /website-system\.md/);
   assert.doesNotMatch(project.designNotes(['mobile']), /website-system\.md/);
 });
+
+test('design-check: mặc định soát chuẩn chất lượng; --style lạ thì dừng', (t) => {
+  const dir = tmp(t);
+  project.create(dir, ['mobile']);
+  runGate([path.join(dir, 'mobile.html'), '--skip-render', '--quiet']);
+  const report = JSON.parse(fs.readFileSync(path.join(dir, 'qa/design-check.json'), 'utf8'));
+  assert.equal(report.style, 'chuẩn chất lượng');
+  const bad = runGate([path.join(dir, 'mobile.html'), '--skip-render', '--style', 'khong-co']);
+  assert.equal(bad.status, 2);
+  assert.match(bad.stderr, /--style/);
+  runGate([path.join(dir, 'mobile.html'), '--skip-render', '--quiet', '--style', 'toi-gian']);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'qa/design-check.json'), 'utf8')).style, 'toi-gian');
+});

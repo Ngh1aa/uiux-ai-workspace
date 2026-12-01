@@ -4,12 +4,17 @@
 
 Chạy từ gốc repo; tất cả chỉ cần Node.
 
+Mặc định mọi checker chỉ soát **chuẩn chất lượng** của `TASTE.md`, đúng với mọi phong cách. Luật phong cách
+(gradient, nhiều màu, " · ", dòng phụ dưới tiêu đề, nhãn nút quá 3 từ...) liệt kê ở [`style-rules.cjs`](style-rules.cjs),
+chỉ chạy khi thêm `--style toi-gian` (bộ gu trong `foundations/styles/`).
+
 | Lệnh | Việc |
 |---|---|
 | `node scripts/doctor.cjs` | Kiểm Node, Python, Playwright, Chromium, axe-core, git và in lệnh Python chạy được trên máy này. `--install` cài Playwright, Chromium, axe-core vào thư mục công cụ ngoài repo (`UIUX_TOOLS`, mặc định `~/.uiux-tools`); các checker tự tìm ở đó |
 | `node scripts/new-project.cjs <thư mục> --kind mobile|web|landing|landing-saas|website|desktop|ios|android` | Tạo khung dự án: trang starter, `brand.css`, design system chép vào `ds/`, `BRAND-BRIEF.md` và `DESIGN-NOTES.md` (kế hoạch thị giác, màn × trạng thái, cổng duyệt hướng, mẫu ghi luồng) |
-| `node scripts/design-check.cjs <trang.html> [--kind app|web|desktop]` | Chạy `static-check`, `flow-check`, `taste-check` (đúng cỡ màn của loại sản phẩm, có chụp ảnh) và `check-brand` khi có `brand.css` cạnh trang; ghi `qa/design-check.json`. Loại `web` từ hai trang chạy thêm `site-check` |
+| `node scripts/design-check.cjs <trang.html> [--kind app|web|desktop] [--style toi-gian]` | Chạy `static-check`, `flow-check`, `taste-check` (đúng cỡ màn của loại sản phẩm, có chụp ảnh) và `check-brand` khi có `brand.css` cạnh trang; ghi `qa/design-check.json`. Loại `web` từ hai trang chạy thêm `site-check` |
 | `node scripts/landing-flow.cjs <trang.html>` | Bấm thử thật bằng Playwright: menu trong header, Back, mỗi `form[data-flow-form]` (khoá khi trống, lỗi đúng trường, `[data-result]` khi đúng), chữ không bị che khi bật giảm chuyển động, tràn ngang, lỗi JavaScript. `design-check --kind web` tự chạy lệnh này |
+| `python3 scripts/ref-palette.py <ảnh mẫu>` | Bảng màu từ ảnh mẫu kèm vai trò gợi ý (nền, chữ, nhấn); `--compare <ảnh bản dựng> --out <ảnh.png>` ghép hai ảnh cạnh nhau để chủ repo so. Cần Pillow |
 | `node scripts/site-check.cjs <thư mục website>` | Soát liên trang, không cần trình duyệt: liên kết gãy, trang không có đường vào, menu và footer lệch giữa các trang, trang thiếu CSS chung, tên trang khác chữ ở menu |
 
 `design-check` kết luận `FAIL` (có lỗi), `UNKNOWN` (lớp render hoặc brand chưa chạy được) hoặc `CHECKER_PASS`.
@@ -75,7 +80,7 @@ Không cần đánh dấu gì thêm: script tự nhận canvas, SVG có đườn
 - **Cảnh báo bố cục** (thành lỗi với `--layout strict`): `panel-void` panel trong lưới trống đáy vì hàng kéo
   giãn; `panel-orphan` panel lẻ ở hàng cuối.
 
-Luật card và dấu hiệu "AI hoá", theo mục Card của [`TASTE.md`](../../../TASTE.md). Card là khối có nền, viền hoặc
+Luật card và dấu hiệu "AI hoá", theo bộ gu [`toi-gian`](../../../foundations/styles/toi-gian.md); phần lớn là luật phong cách, chỉ chạy với `--style toi-gian` (danh sách ở [`style-rules.cjs`](style-rules.cjs)). Card là khối có nền, viền hoặc
 bóng, bo ≥ 8 px, cao ≥ 72 px, không phải nút, nav, figure hay landmark.
 
 - **Lỗi:** `card-padding` padding bốn cạnh lệch nhau quá 2 px (padding 0 để khối con lo lề thì bỏ qua);

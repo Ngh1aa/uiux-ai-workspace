@@ -90,6 +90,7 @@
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const { checkStyle, keep } = require('./style-rules.cjs');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.cjs': 'text/javascript',
@@ -98,7 +99,7 @@ const TYPES = {
 };
 
 function parseArgs(argv) {
-  const opts = { pages: [], root: process.cwd(), widths: [], height: 844, theme: 'both', screenshot: '', json: '', format: 'png', name: '', reflow: false, axe: true, layout: 'warn' };
+  const opts = { pages: [], root: process.cwd(), widths: [], height: 844, theme: 'both', screenshot: '', json: '', format: 'png', name: '', reflow: false, axe: true, layout: 'warn', style: '' };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const next = () => {
@@ -111,6 +112,7 @@ function parseArgs(argv) {
     else if (arg === '--reflow') opts.reflow = true;
     else if (arg === '--no-axe') opts.axe = false;
     else if (arg === '--layout') opts.layout = next();
+    else if (arg === '--style') opts.style = next();
     else if (arg === '--height') opts.height = Number(next());
     else if (arg === '--theme') opts.theme = next();
     else if (arg === '--locale') opts.locale = next();
@@ -126,6 +128,7 @@ function parseArgs(argv) {
   if (opts.widths.some((w) => !Number.isFinite(w) || w < 200)) throw new Error('--width phải là số ≥ 200');
   if (!['png', 'jpeg'].includes(opts.format)) throw new Error('--format phải là png hoặc jpeg');
   if (!['warn', 'strict'].includes(opts.layout)) throw new Error('--layout phải là warn hoặc strict');
+  checkStyle(opts.style);
   if (!['light', 'dark', 'both'].includes(opts.theme)) throw new Error('--theme phải là light, dark hoặc both');
   if (opts.locale) {
     try { new Intl.Locale(opts.locale); } catch { throw new Error('--locale phải là BCP 47 hợp lệ, ví dụ vi-VN'); }
@@ -265,7 +268,7 @@ async function main() {
           tab.on('response', (res) => { if (res.status() >= 400) failedRequests.push(`${res.url()} (HTTP ${res.status()})`); });
           await tab.goto(url, { waitUntil: 'networkidle' });
           await tab.evaluate(() => document.fonts && document.fonts.ready);
-          let screens = await tab.evaluate(auditSource);
+          let screens = (await tab.evaluate(auditSource)).map((sc) => ({ ...sc, errors: keep(sc.errors, opts.style), warnings: keep(sc.warnings, opts.style) }));
           if (opts.layout === 'strict') {
             const LAYOUT = ['void', 'coverage', 'flat-scale', 'thin-highlight', 'panel-void', 'panel-orphan', 'card-inset', 'card-wide', 'table-scroll'];
             screens = screens.map((sc) => ({

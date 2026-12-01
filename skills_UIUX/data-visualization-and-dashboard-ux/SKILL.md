@@ -5,7 +5,7 @@ description: Dashboard và biểu đồ. Dùng theo tác vụ được chọn tr
 
 # Dashboard và biểu đồ
 
-Chọn cỡ/track theo [WORKFLOWS.md](../../WORKFLOWS.md). Mục "Dashboard" trong TASTE.md đứng trên file này.
+Chọn cỡ/track theo [WORKFLOWS.md](../../WORKFLOWS.md). TASTE.md đứng trên file này; khi dự án dùng bộ gu `toi-gian`, mục "Dashboard" của bộ gu đó cũng vậy.
 
 1. Xếp panel theo việc cần xử lý: cảnh báo, quá hạn ở đầu (mobile cũng vậy), số tham khảo sau.
 2. Mỗi panel trả lời một câu hỏi và dẫn một hành động; tiêu đề nói câu trả lời khi được.

@@ -1,20 +1,20 @@
 ---
 name: uiux-workspace
-description: Thiết kế, thiết kế lại, cải thiện, soát hoặc review UI/UX cho website, landing page, web app, dashboard và app iOS/Android theo gu và quy trình của repo uiux-ai-workspace. Dùng khi người dùng nhờ thiết kế giao diện, dựng màn hình hay prototype, làm design system, redesign sản phẩm đã có code, hoặc nhắc tới "repo uiux".
+description: Thiết kế, thiết kế lại, cải thiện, soát hoặc review UI/UX cho website, landing page, web app, dashboard và app iOS/Android theo mọi phong cách, với chuẩn chất lượng và quy trình của repo uiux-ai-workspace. Dùng khi người dùng nhờ thiết kế giao diện, dựng màn hình hay prototype, làm design system, redesign sản phẩm đã có code, hoặc nhắc tới "repo uiux".
 ---
 
 <!-- uiux-workspace: sinh bởi scripts/link-claude-code.cjs; sửa ở integrations/claude-code/SKILL.template.md rồi chạy lại -->
 
 # Thiết kế UI/UX bằng uiux-ai-workspace
 
-Repo nằm ở `{{REPO}}`. Không làm theo trí nhớ về repo: đọc file hiện tại, vì gu và quy trình được cập nhật thường xuyên.
+Repo nằm ở `{{REPO}}`. Không làm theo trí nhớ về repo: đọc file hiện tại, vì chuẩn và quy trình được cập nhật thường xuyên.
 
 1. Đọc `{{REPO}}/START-HERE.md` và `{{REPO}}/AGENTS.md`, rồi làm đúng thứ tự trong đó. `WORKFLOWS.md` quyết định
    cỡ việc và những file cần mở; không đọc cả thư viện skill.
 2. Trước khi dựng, chạy `node {{REPO}}/scripts/doctor.cjs`. Thiếu công cụ thì sửa theo lời nó in, hoặc ghi
    `UNKNOWN` cho phần không soát được.
-   Website và landing: hỏi người dùng hai điều trước khi dựng (có dùng ảnh thật không, chữ và màu gần trang nào
-   trong `{{REPO}}/foundations/owner-picks.md`). Landing một trang theo `{{REPO}}/workflows/landing-fast.md`; website nhiều trang theo
+   Website và landing: hỏi người dùng trước khi dựng có ảnh thật không và phong cách lấy từ đâu. Có mẫu (link,
+   ảnh) thì theo `{{REPO}}/workflows/from-reference.md`. Landing một trang theo `{{REPO}}/workflows/landing-fast.md`; website nhiều trang theo
    `{{REPO}}/workflows/website-system.md`.
 3. Dự án mới: `node {{REPO}}/scripts/new-project.cjs <thư mục dự án> --kind <loại>`. Dự án đã có code hoặc đã có
    design system riêng thì theo AGENTS mục 2 và mục 6, không chép starter đè lên.
