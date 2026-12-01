@@ -3,6 +3,7 @@
 [![Checks](https://github.com/Ngh1aa/uiux-ai-workspace/actions/workflows/checks.yml/badge.svg)](https://github.com/Ngh1aa/uiux-ai-workspace/actions/workflows/checks.yml)
 
 Bộ não thiết kế cá nhân để Claude thiết kế website và app đẹp hơn, đúng gu hơn ngay từ bản đầu.
+Đẹp hay xấu do chủ repo chấm khi xem ảnh; công cụ trong repo chỉ bắt lỗi giao diện và luồng.
 
 Cách dùng: trong chat, bảo Claude *"dùng repo uiux-ai-workspace để thiết kế …"*. Claude clone repo,
 đọc [`START-HERE.md`](START-HERE.md) rồi làm theo.
@@ -31,11 +32,11 @@ mà vẫn gặp `Filename too long`, bật long paths: `git config --global core
 | [`CRAFT.md`](CRAFT.md) | Kế hoạch thị giác, danh sách cấm kiểu AI generic, số liệu cốt lõi, ảnh và icon |
 | [`foundations/`](foundations/README.md) | Kiến thức nền: bố cục và mật độ, Gestalt, chữ tiếng Việt, màu OKLCH, chuyển động, ảnh, tham khảo theo loại màn |
 | [`GLOSSARY.md`](GLOSSARY.md) | Bảng thuật ngữ và quy tắc viết tiếng Việt |
-| [`WORKFLOWS.md`](WORKFLOWS.md) | Quy trình theo cỡ việc, từ sửa nhỏ tới sản phẩm mới |
+| [`WORKFLOWS.md`](WORKFLOWS.md) | Quy trình theo cỡ việc, từ sửa nhỏ tới sản phẩm mới; website nhiều trang theo [`workflows/website-system.md`](workflows/website-system.md) |
 | [`skills_UIUX/`](skills_UIUX/README.md) | Các skill UI/UX và script soát trang đã dựng |
 | [`design-system/`](design-system/README.md) | Design system có test: token DTCG, 25 component, 30 pattern, font tiếng Việt, ví dụ app, `check-brand.py`, `oklch-scale.py` |
-| [`benchmarks/`](benchmarks/README.md) | Bộ đề chuẩn (6 đề) và [kết quả các lần chạy](benchmarks/REPORT.md) |
-| `scripts/doctor.cjs`, `new-project.cjs`, `design-check.cjs` | Kiểm máy, tạo khung dự án, chạy mọi checker bằng một lệnh ([README công cụ QA](skills_UIUX/ui-craft-and-visual-qa/scripts/README.md#ba-lệnh-ở-gốc-repo)) |
+| [`benchmarks/`](benchmarks/README.md) | Bộ đề chuẩn, chỉ đo lỗi UX và luồng và [kết quả các lần chạy](benchmarks/REPORT.md) |
+| `scripts/doctor.cjs`, `new-project.cjs`, `design-check.cjs`, `site-check.cjs` | Kiểm máy, tạo khung dự án, chạy mọi checker bằng một lệnh, soát liên trang cho website nhiều trang ([README công cụ QA](skills_UIUX/ui-craft-and-visual-qa/scripts/README.md#ba-lệnh-ở-gốc-repo)) |
 
 ## Dùng với Claude Code trên máy
 

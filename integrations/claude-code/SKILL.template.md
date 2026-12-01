@@ -13,10 +13,12 @@ Repo nằm ở `{{REPO}}`. Không làm theo trí nhớ về repo: đọc file hi
    cỡ việc và những file cần mở; không đọc cả thư viện skill.
 2. Trước khi dựng, chạy `node {{REPO}}/scripts/doctor.cjs`. Thiếu công cụ thì sửa theo lời nó in, hoặc ghi
    `UNKNOWN` cho phần không soát được.
+   Website và landing: hỏi người dùng hai điều trước khi dựng (có dùng ảnh thật không, chữ và màu gần trang nào
+   trong `{{REPO}}/foundations/owner-picks.md`). Website nhiều trang theo `{{REPO}}/workflows/website-system.md`.
 3. Dự án mới: `node {{REPO}}/scripts/new-project.cjs <thư mục dự án> --kind <loại>`. Dự án đã có code hoặc đã có
    design system riêng thì theo AGENTS mục 2 và mục 6, không chép starter đè lên.
 4. Trước khi giao: `node {{REPO}}/scripts/design-check.cjs <trang.html>`, mở từng ảnh ra nhìn, bấm thử luồng,
-   rồi mới kết luận. `CHECKER_PASS` chưa phải Đạt.
+   rồi mới báo kết quả soát lỗi. `CHECKER_PASS` chưa phải Đạt; đẹp hay xấu do người dùng chấm khi xem ảnh.
 
 Thứ tự ưu tiên khi mâu thuẫn: yêu cầu mới nhất của người dùng, yêu cầu riêng của dự án, `TASTE.md`, rồi tới
 skill và quy trình. Không thấy thư mục repo thì nói rõ với người dùng và nhờ chạy lại

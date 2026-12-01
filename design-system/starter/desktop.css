@@ -24,7 +24,7 @@
 
 .dk-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .dk-top { display: flex; align-items: center; gap: var(--ds-space-400); flex: none; height: 64px; padding: 0 var(--ds-space-800); border-bottom: var(--ds-border-width-100) solid var(--ds-border-subtle); }
-.dk-crumb { flex: 1; min-width: 0; margin: 0; color: var(--ds-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--ds-type-body-sm-font-size); }
+.dk-crumb { flex: 1; min-width: 0; margin: 0; color: var(--ds-text-secondary); overflow-wrap: anywhere; font-size: var(--ds-type-body-sm-font-size); }
 .dk-crumb strong { color: var(--ds-text-primary); font-weight: var(--ds-font-weight-semibold); }
 .dk-search { display: flex; align-items: center; gap: var(--ds-space-200); width: 280px; height: 44px; padding: 0 var(--ds-space-400); border-radius: var(--ds-shape-pill); background: var(--ds-surface-sunken); color: var(--ds-text-secondary); font-size: var(--ds-type-body-sm-font-size); }
 .dk-avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--ds-shape-pill); background: var(--ds-surface-brand-subtle); color: var(--ds-text-brand); font: var(--ds-font-weight-bold) var(--ds-type-label-md-font-size)/1 var(--ds-font-family-sans); }
@@ -102,7 +102,7 @@
 .dk-list li { display: flex; align-items: center; gap: var(--ds-space-300); min-height: 56px; }
 .dk-list li + li { border-top: var(--ds-border-width-100) solid var(--ds-border-subtle); }
 .dk-list__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.dk-list__title { font-weight: var(--ds-font-weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dk-list__title { font-weight: var(--ds-font-weight-semibold); overflow-wrap: anywhere; text-wrap: pretty; }
 .dk-chip { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--ds-space-400); border: var(--ds-border-width-100) solid var(--ds-border-subtle); border-radius: var(--ds-shape-pill); background: var(--ds-surface-raised); color: var(--ds-text-primary); white-space: nowrap; font: var(--ds-font-weight-medium) var(--ds-type-label-md-font-size)/1 var(--ds-font-family-sans); }
 .dk-chip[aria-pressed="true"] { border-color: transparent; background: var(--ds-action-primary-bg); color: var(--ds-action-primary-text); }
 .dk-filters { display: flex; flex-wrap: wrap; gap: var(--ds-space-200); align-items: center; }

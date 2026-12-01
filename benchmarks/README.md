@@ -27,6 +27,18 @@ kể cả trên Windows có `core.autocrlf`, vì các file được ràng bằng
 | [04 Web app phòng khám, ba vai trò](briefs/04-multi-role.md) | Web app desktop 4 màn | L |
 | [05 App sổ liên lạc iOS và Android](briefs/05-native.md) | App native 4 màn × 2 nền tảng | L |
 | [06 Dashboard phân tích chuỗi trà sữa](briefs/06-analytics-dashboard.md) | Trang phân tích có bộ lọc, drill-down | M |
+| [07 Website xưởng gỗ nội thất](briefs/07-website-system.md) | Website 5 trang, chỉ đo lỗi UX | L |
+
+## Bộ đề chỉ đo lỗi UX (từ 01/12/2026)
+
+Chủ repo quyết định: **đẹp hay xấu do chủ repo chấm khi xem ảnh**, không do bộ đề. Từ ngày này:
+
+- Lần chạy mới đo bằng số lỗi: lỗi soát (`static-check`, `taste-check`, `site-check`), luồng (`flow-check` và
+  kịch bản bấm thật) và hard fail của rubric. Không còn kết luận "Đạt" cho phần nhìn; phần nhìn ghi `CHƯA DUYỆT`.
+- Điểm 1–5 và cột TB, Thấp nhất, Ngưỡng trong [`REPORT.md`](REPORT.md) là dữ liệu lịch sử của các lần chạy
+  trước, giữ nguyên để truy vết. Không dùng chúng để nói một thiết kế đẹp. `report.py` và định dạng
+  `scores.json` chưa đổi theo quyết định này; lần chạy mới đầu tiên cần cập nhật chúng trước.
+- Dòng "Ngưỡng rubric" trong đề 01–06 là lịch sử (đề không được sửa); đề từ 07 ghi cách đo bằng lỗi.
 
 ## Quy tắc
 

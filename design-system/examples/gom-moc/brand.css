@@ -1,5 +1,5 @@
 /* Lớp thương hiệu: Lò Gốm Mộc (khách hàng giả định). Điền từ BRAND-BRIEF.md.
- * Men ngọc đậm trên nền xám tro; tiêu đề Lora; nút bo tròn hẳn; card bo 20 px.
+ * Men ngọc đậm trên nền xám tro; một họ chữ Be Vietnam Pro; nút bo tròn hẳn; card bo 20 px.
  * Soát: python3 design-system/scripts/check-brand.py design-system/examples/gom-moc/brand.css
  */
 
@@ -63,7 +63,7 @@
 
   /* Dấu ấn riêng (xem SIGNATURE.md): chữ tiêu đề và hoạ tiết card nổi bật.
      Để trống thì dùng mặc định: chữ thân và một vòng tròn mờ. */
-  --app-font-display: "Lora", Georgia, "Times New Roman", serif;
+  --app-font-display: var(--ds-font-family-sans); /* một họ chữ mỗi trang (TASTE) */
   /* Vòng bàn xoay: các vòng tròn đồng tâm mờ trên card nổi bật */
   --app-hero-motif: repeating-radial-gradient(circle, transparent 0 13px, color-mix(in srgb, var(--ds-text-on-brand-strong) 14%, transparent) 13px 14px);
   /* Vòng gốm nằm gọn ở góc trên phải, phía trên dòng tiêu đề: không đè chữ (TASTE). */

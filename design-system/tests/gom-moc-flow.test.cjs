@@ -29,7 +29,8 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) {
       assert.equal(await page.locator('[data-step="-1"]').getAttribute('aria-disabled'), 'true');
       await page.locator('[data-step="-1"]').click({ force: true });
       assert.equal(await page.locator('[data-people]').innerText(), '1');
-      assert.match(await page.locator('[data-pay]').innerText(), /Giữ 1 chỗ, 450\.000\s₫/);
+      assert.equal(await page.locator('[data-pay]').innerText(), 'Giữ chỗ');
+      assert.match(await page.locator('[data-total]').innerText(), /450\.000\s₫/);
       await page.locator('[data-pay]').click();
       await page.locator('[data-confirm-action]').click();
       assert.equal(await page.locator('[data-confirm-title]').innerText(), 'Đã giữ 1 chỗ');
@@ -42,7 +43,8 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) {
       assert.equal(await page.locator('input[type="checkbox"]').isChecked(), false);
       await page.locator('[data-pay]').click();
       await page.locator('[data-confirm-action]').click();
-      await page.locator('[data-edit-booking]').click();
+      // Màn kết quả không có nút Sửa (TASTE): sửa bằng cách quay lại màn chi tiết.
+      await page.goBack();
       await page.locator('[data-step="1"]').click();
       await page.locator('[data-pay]').click();
       await page.locator('[data-confirm-action]').click();
@@ -105,7 +107,8 @@ for (const width of [390, 1280]) for (const colorScheme of ['light', 'dark']) {
       assert.match(await page.locator('[data-session-date]').innerText(), /14\/11/);
       assert.equal(await page.locator('[data-unavailable]').isVisible(), true);
       assert.equal(await page.locator('[data-pay]').getAttribute('aria-disabled'), 'true');
-      assert.match(await page.locator('#booking-reason').innerText(), /đã kín/);
+      assert.match(await page.locator('[data-unavailable]').innerText(), /đã kín/);
+      assert.equal(await page.locator('[data-pay]').innerText(), 'Giữ chỗ');
       // Deliberately bypass Playwright's disabled guard to test the application's guard too.
       await page.locator('[data-pay]').click({ force: true });
       assert.equal(await page.locator('#booking-review').isVisible(), false);

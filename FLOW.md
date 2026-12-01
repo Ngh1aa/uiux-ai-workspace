@@ -4,7 +4,7 @@ Chuẩn hành vi cho công việc từ cỡ M; thứ tự đọc do [WORKFLOWS.m
 Soát ảnh và kiểm luồng là hai bằng chứng riêng.
 
 File này nói **cách kiểm** luồng. Quy tắc về luồng, xác nhận, kết quả và câu chữ nằm ở
-[TASTE.md](TASTE.md) mục "Luồng và hành động" và "Chữ trên màn"; TASTE thắng khi hai file khác nhau.
+[TASTE.md](TASTE.md) mục "Luồng và hành động", "Màn kết quả" và "Chữ"; TASTE thắng khi hai file khác nhau.
 Không thêm ngoại lệ ở đây để nới một dòng của TASTE.
 
 ## Hành động, đối tượng và đường vào
@@ -15,17 +15,15 @@ Không thêm ngoại lệ ở đây để nới một dòng của TASTE.
 - Mỗi màn cần giải thích được đường vào. Màn khởi đầu, deep link, xác thực và trạng thái hệ thống có thể không có đường vào nội bộ.
 - Back trở về ngữ cảnh vừa rời, giữ lựa chọn và bản nháp phù hợp; không làm rơi sang vai trò khác. Điều hướng theo tác vụ và nền tảng.
 
-## Hậu quả, xác nhận và kết quả
+## Hậu quả, kết quả và tính nhất quán
 
-- Hành động không hoàn tác được hoặc liên quan tiền theo danh sách trong TASTE: sheet xác nhận có Hủy, hiện đúng đối tượng, số tiền hoặc phạm vi, rồi màn kết quả.
-- Hành động chính khác (Lưu, Gửi, Tạo, Duyệt): màn kết quả hoặc thẻ trạng thái; màn quay về hiện số liệu đã cập nhật.
+Luật nằm ở TASTE ("Luồng và hành động", "Màn kết quả", "Chữ"); ở đây chỉ thêm điều TASTE không nói:
+
+- Sheet xác nhận hiện đúng đối tượng, số tiền hoặc phạm vi.
 - Lỗi có phản hồi cụ thể và đường khôi phục; giữ dữ liệu hợp lệ. Không báo thành công khi tác vụ thất bại.
-- Nút khoá có lý do liên quan, đọc được và gắn với control; trạng thái loading tránh gửi lặp.
-
-## Nội dung và tính nhất quán
-
-- Chọn, tóm tắt, xác nhận và kết quả khớp đối tượng, vai trò, số lượng, tổng tiền, ngày, trạng thái **trong một lượt thao tác**. Lệch tên hay số giữa các màn mẫu không liên quan đến lượt thao tác đó thì bỏ qua (xem TASTE "Khi soát bản mẫu").
-- Câu chữ theo TASTE: nhãn nút tối đa 3 từ, ngày kèm thứ hoặc ngày tháng, không dòng giải thích phụ, không ghi chú bản mẫu trên màn.
+  Trạng thái loading tránh gửi lặp.
+- Chọn, tóm tắt, xác nhận và kết quả khớp đối tượng, vai trò, số lượng, tổng tiền, ngày, trạng thái **trong một
+  lượt thao tác**.
 - Cùng loại dòng hoặc card có affordance giống nhau. Dòng khoá và tiêu đề nhóm khác loại nên có thể khác.
 
 ## Kiểm trước khi giao

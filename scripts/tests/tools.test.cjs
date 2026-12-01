@@ -56,7 +56,7 @@ test('new-project: mọi loại tạo trang mà CSS đều nằm trong thư mụ
   const dir = tmp(t);
   const kinds = Object.keys(project.KINDS);
   const result = project.create(dir, kinds);
-  assert.deepEqual(result.pages, kinds.map((kind) => `${kind}.html`));
+  assert.deepEqual(result.pages, kinds.map((kind) => project.KINDS[kind].out || `${kind}.html`));
   for (const page of result.pages) {
     const html = fs.readFileSync(path.join(dir, page), 'utf8');
     const hrefs = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
@@ -179,4 +179,84 @@ test('link-claude-code: skill trỏ tới file có thật, không ghi đè hay x
   assert.equal(claude.remove(dir), file);
   assert.equal(fs.existsSync(path.dirname(file)), false);
   assert.equal(claude.remove(dir), '');
+});
+
+const site = require('../site-check.cjs');
+
+function sitePages(dir, pages) {
+  const shell = (nav, body, foot = '<a href="lien-he.html">Liên hệ</a>') => `<!doctype html><html lang="vi"><head><title>${body.title}</title><link rel="stylesheet" href="site.css"></head><body>
+    <header><nav>${nav}</nav></header><main><h1>${body.h1}</h1>${body.extra || ''}</main><footer>${foot}</footer></body></html>`;
+  for (const [name, html] of Object.entries(pages(shell))) fs.writeFileSync(path.join(dir, name), html);
+  return dir;
+}
+const NAV = '<a href="index.html">Trang chủ</a><a href="lop-hoc.html">Lớp học</a><a href="lien-he.html">Liên hệ</a>';
+const rules = (report, key = 'errors') => report[key].map((item) => `${item.rule}@${item.page}`);
+
+test('site-check: website đồng nhất, mọi liên kết tới trang thật thì không lỗi', (t) => {
+  const dir = sitePages(tmp(t), (shell) => ({
+    'index.html': shell(NAV.replace('href="index.html"', 'href="index.html" aria-current="page"'), { title: 'Đất Nung', h1: 'Ba tiếng, một khối đất' }),
+    'lop-hoc.html': shell(NAV.replace('href="lop-hoc.html"', 'href="lop-hoc.html" aria-current="page"'), { title: 'Lớp học', h1: 'Lớp học', extra: '<section id="gia">Giá</section>' }),
+    'lien-he.html': shell(NAV.replace('href="lien-he.html"', 'href="lien-he.html" aria-current="page"'), { title: 'Liên hệ', h1: 'Liên hệ', extra: '<a href="lop-hoc.html#gia">Xem giá</a>' }),
+  }));
+  const report = site.check(site.collect([dir]));
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.warnings, []);
+  assert.equal(report.home, 'index.html');
+});
+
+test('site-check: bắt liên kết gãy, trang mồ côi, menu giữ chỗ và menu lệch giữa các trang', (t) => {
+  const dir = sitePages(tmp(t), (shell) => ({
+    'index.html': shell(NAV, { title: 'Đất Nung', h1: 'Đất Nung', extra: '<a href="gia.html">Giá</a><a href="lop-hoc.html#khong-co">Lịch</a>' }),
+    'lop-hoc.html': shell('<a href="index.html">Trang chủ</a><a href="lop-hoc.html">Ba lớp</a><a href="#">Liên hệ</a>', { title: 'Ba lớp', h1: 'Ba lớp' }),
+    'lien-he.html': shell(NAV, { title: 'Liên hệ', h1: 'Liên hệ' }, '<a href="index.html">Trang chủ</a>'),
+    'tuyen-dung.html': shell(NAV, { title: 'Tuyển dụng', h1: 'Tuyển dụng' }),
+  }));
+  const report = site.check(site.collect([dir]));
+  const got = rules(report);
+  assert.ok(got.includes('link-broken@index.html'));
+  assert.equal(got.filter((rule) => rule === 'link-broken@index.html').length, 2);
+  assert.ok(got.includes('orphan-page@tuyen-dung.html'));
+  assert.ok(got.includes('nav-placeholder@lop-hoc.html'));
+  assert.ok(got.includes('nav-mismatch@lop-hoc.html'));
+  assert.ok(got.includes('footer-mismatch@lien-he.html'));
+  assert.ok(rules(report, 'warnings').includes('title-label@lop-hoc.html'));
+  assert.ok(rules(report, 'warnings').includes('no-current@index.html'));
+});
+
+test('site-check: trang thiếu header, thiếu CSS chung hoặc tự khai font bị báo; một trang thì từ chối', (t) => {
+  const dir = sitePages(tmp(t), (shell) => ({
+    'index.html': shell(NAV, { title: 'Đất Nung', h1: 'Đất Nung' }),
+    'lop-hoc.html': shell(NAV, { title: 'Lớp học', h1: 'Lớp học' }).replace('<link rel="stylesheet" href="site.css">', '<style>h1{font-family:"Lora",serif}</style>'),
+    'lien-he.html': shell(NAV, { title: 'Liên hệ', h1: 'Liên hệ' }).replace(/<header>[\s\S]*<\/header>/, ''),
+  }));
+  const report = site.check(site.collect([dir]));
+  assert.ok(rules(report).includes('css-mismatch@lop-hoc.html'));
+  assert.ok(rules(report).includes('shell-missing@lien-he.html'));
+  assert.ok(rules(report, 'warnings').includes('page-font@lop-hoc.html'));
+  assert.throws(() => site.check([path.join(dir, 'index.html')]), /ít nhất hai trang/);
+});
+
+test('design-check: loại web từ hai trang có thêm lớp liên trang', (t) => {
+  const dir = sitePages(tmp(t), (shell) => ({
+    'index.html': shell(NAV, { title: 'Đất Nung', h1: 'Đất Nung' }),
+    'lop-hoc.html': shell(NAV, { title: 'Lớp học', h1: 'Lớp học' }),
+    'lien-he.html': shell('<a href="index.html">Trang chủ</a>', { title: 'Liên hệ', h1: 'Liên hệ' }),
+  }));
+  fs.writeFileSync(path.join(dir, 'site.css'), 'body{margin:0}');
+  const res = spawnSync(process.execPath, [path.join(ROOT, 'scripts/design-check.cjs'), ...['index.html', 'lop-hoc.html', 'lien-he.html'].map((name) => path.join(dir, name)), '--kind', 'web', '--skip-render', '--quiet'], { encoding: 'utf8' });
+  const report = JSON.parse(fs.readFileSync(path.join(dir, 'qa/design-check.json'), 'utf8'));
+  const layer = report.layers.find((item) => item.name.startsWith('Liên trang'));
+  assert.equal(layer.status, 'FAIL', res.stdout + res.stderr);
+  assert.equal(report.verdict, 'FAIL');
+});
+
+test('new-project: loại website tạo index.html và mục sơ đồ trang', (t) => {
+  const dir = path.join(tmp(t), 'web');
+  const result = project.create(dir, ['website']);
+  assert.deepEqual(result.pages, ['index.html']);
+  assert.ok(fs.existsSync(path.join(dir, 'index.html')));
+  const notes = fs.readFileSync(path.join(dir, 'DESIGN-NOTES.md'), 'utf8');
+  assert.match(notes, /Sơ đồ trang|sơ đồ trang/);
+  assert.match(notes, /website-system\.md/);
+  assert.doesNotMatch(project.designNotes(['mobile']), /website-system\.md/);
 });

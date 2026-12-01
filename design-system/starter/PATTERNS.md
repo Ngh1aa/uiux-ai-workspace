@@ -100,7 +100,7 @@ Mẫu chạy được: [`web-states.html`](web-states.html).
 - **Lỗi:** dòng đỏ nói khối nào không tải được, một câu nói các khối khác vẫn dùng được, nút
   "Thử lại".
 - **Rỗng vì đã xong:** báo tích cực ("Không còn yêu cầu chờ duyệt"), không bắt làm gì.
-- Giờ cập nhật chung của trang đặt ở góc trên.
+- Không dòng ghi giờ cập nhật; dữ liệu cũ quá hạn thì thành chip trạng thái.
 
 ## App native: iOS và Android
 
@@ -135,7 +135,7 @@ Mẫu chạy được: [`desktop.html`](desktop.html). Cách chia vùng chi ti�
 - Rail icon 72 px hoặc sidebar, topbar 64 px có breadcrumb, nội dung trên lưới 12 cột.
 - Không để một cột hẹp giữa khung rộng: form 8 + cột phụ 4, bảng 8 + chi tiết 4, cài đặt 3 + 9.
 - Các panel cùng hàng cao bằng nhau và giãn hết chiều cao còn lại; nội dung phủ phần lớn panel.
-- Card nổi bật đủ 3 tầng: nhãn, số chính, ngữ cảnh (tiến độ, so sánh), cộng dải số phụ nếu có.
+- Card nổi bật không chỉ một con số trơ trọi: nhãn, số chính và phần đi kèm lấy từ brief; không tự thêm.
 - Soát bằng `--layout strict` ở 1024, 1280 và 1440.
 
 ## Web: trang quản trị

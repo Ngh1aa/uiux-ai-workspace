@@ -1,0 +1,86 @@
+# Hệ thống website (từ hai trang)
+
+Mở khi việc là website từ hai trang trở lên. Cỡ việc ít nhất L theo [WORKFLOWS.md](../WORKFLOWS.md); sản phẩm
+đã có code thì thêm [`brownfield-redesign`](../skills_UIUX/brownfield-redesign/SKILL.md). Gu ở
+[TASTE.md](../TASTE.md) mục 2; đẹp hay xấu do chủ repo chấm khi xem ảnh.
+
+Thứ tự dưới đây là bắt buộc. Lý do: lỗi đắt nhất của website nhiều trang là dựng xong mười trang rồi mới bị
+đổi hướng, và mỗi trang một kiểu header, chữ, màu.
+
+## 1. Hỏi trước khi làm
+
+Hỏi một lượt, rồi dừng chờ trả lời. Hai câu đầu chặn phần thị giác; các câu sau thiếu thì ghi giả định.
+
+1. Có được dùng ảnh thật không? Ảnh của khách, hay ảnh kho làm chỗ giữ?
+2. Chữ và màu gần trang nào trong [owner-picks](../foundations/owner-picks.md)? Chọn 1–2 trang.
+3. Website gồm những trang nào, trang nào quan trọng nhất?
+4. Nội dung thật đã có chưa (chữ, giá, địa chỉ, sản phẩm)? Brand brief đã có chưa?
+5. Bàn giao dạng nào: HTML tĩnh, Tailwind cho đội dựng, hay khác?
+
+## 2. Sơ đồ trang và nội dung
+
+- Lập bảng trang trong ghi chú dự án: trang, file, **nhãn ở menu**, việc chính của khách, loại trang (trang chủ,
+  danh sách, chi tiết, giới thiệu, liên hệ hoặc form, bài viết), đường vào. Chỉ có các trang brief yêu cầu;
+  không tự thêm trang.
+- Chốt menu header và footer một lần: nhãn, thứ tự, đích. Tên trang và tiêu đề section dùng đúng chữ ở menu.
+- Nội dung thật cho từng trang có trước bố cục. Cần sâu hơn thì mở
+  [`information-architecture`](../skills_UIUX/information-architecture/SKILL.md) và playbook đúng ngành trong
+  [`industry-playbooks`](../skills_UIUX/industry-playbooks/SKILL.md).
+
+## 3. Nền chung, một nguồn
+
+Mọi trang nạp cùng một bộ CSS chung và dùng cùng một header, footer:
+
+- `brand.css` (màu, bo góc, họ chữ theo brand brief) và một `site.css` cho lưới, header, footer, nhịp section,
+  nút, khối dùng lại. Họ chữ khai **một lần** ở đây; trang không tự khai font trong `<style>`.
+- Header và footer viết một lần rồi chép y nguyên sang mọi trang (hoặc dùng partial của công cụ dựng). Menu
+  đánh dấu trang đang xem bằng `aria-current="page"`.
+- Khối riêng của một trang nằm ở CSS của trang đó, vẫn dùng token chung. Không gán cứng màu.
+
+Dự án mới: `node scripts/new-project.cjs <thư mục> --kind website` tạo `index.html`, `brand.css`, `ds/` và ghi
+chú dự án có sẵn bảng sơ đồ trang.
+
+## 4. Trang chủ trước, qua cổng duyệt hướng
+
+1. Điền khối kế hoạch thị giác của [CRAFT.md](../CRAFT.md), ghi tên trang mẫu đã chọn ở bước 1 và ý tưởng của
+   ngành sẽ thành tương tác hoặc hình khối (chữ ký thị giác).
+2. Dựng 2–3 hướng cho **trang chủ**, cùng nội dung thật, khác nhau về cấu trúc và thứ bậc, không chỉ khác màu.
+   Chuyển động lấy từ [motion-recipes](../foundations/motion-recipes/index.html), tối đa 3 công thức mỗi trang.
+3. Chụp 390 và 1440 px, gửi chủ repo chọn theo [cổng duyệt hướng](../WORKFLOWS.md#cổng-duyệt-hướng-m-l-xl).
+   **Dừng** các trang còn lại cho tới khi có câu trả lời.
+
+## 5. Thử trên ba trang khác bản chất
+
+Hướng được chọn dựng tiếp trên ba loại trang khác nhau, ví dụ trang chủ, một trang danh sách, một trang chi
+tiết hoặc form. Đặt ảnh ba trang cạnh nhau: cùng header, footer, lưới, họ chữ, bảng màu, kiểu nút. Chạy
+`site-check` ngay ở bước này. Gửi chủ repo xem lần hai trước khi nhân rộng.
+
+## 6. Nhân rộng
+
+- Mỗi trang còn lại dựng từ trang cùng loại đã duyệt, đổi nội dung. Mỗi section một hình khác theo TASTE, nhưng
+  nền chung không đổi.
+- Sửa một chỗ ở nền chung thì sửa tại `site.css` hoặc header, footer gốc rồi đồng bộ mọi trang; không vá riêng
+  từng trang.
+- Form, tìm kiếm, bộ lọc có đủ trạng thái (rỗng, đang tải, lỗi) và màn kết quả theo TASTE.
+
+## 7. Soát
+
+```sh
+node scripts/design-check.cjs <mọi trang .html> --kind web
+```
+
+Lệnh soát từng trang ở 390, 768, 1280, 1440 px và reflow 320 px, rồi chạy `site-check` cho cả website: liên
+kết gãy, trang không có đường vào, menu và footer lệch giữa các trang, trang thiếu CSS chung, tên trang khác
+chữ ở menu. Chạy riêng: `node scripts/site-check.cjs <thư mục website>`.
+
+Sau đó tự làm ba việc công cụ không làm thay:
+
+1. Mở ảnh từng trang, điện thoại và máy tính, đối chiếu từng dòng của TASTE.
+2. Bấm thử theo [FLOW.md](../FLOW.md): từ trang chủ tới từng trang qua menu, Back, nút chính của từng trang,
+   form gửi được và có màn kết quả, một nhánh lỗi.
+3. Xem chuyển động thật trong trình duyệt và bản tĩnh khi bật giảm chuyển động.
+
+## 8. Giao
+
+Gửi chủ repo: ảnh mọi trang ở hai cỡ, link bản bấm được, danh sách lỗi đã soát và phần chưa kiểm
+(`UNKNOWN`). Phần nhìn ghi `CHƯA DUYỆT`; không tự kết luận đẹp. Bàn giao cho đội dựng theo dạng đã chốt ở bước 1.

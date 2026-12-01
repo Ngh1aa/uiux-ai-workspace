@@ -38,7 +38,6 @@
   <symbol id="ds-i-calendar-plus" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5"/></symbol>
   <symbol id="ds-i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/></symbol>
   <symbol id="ds-i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
-  <symbol id="ds-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M12 11v5M12 8v.01"/></symbol>
   <symbol id="ds-i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z"/></symbol>
   <symbol id="ds-i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </svg>
@@ -46,8 +45,7 @@
 <main class="app-gallery" data-flow-mode="prototype" data-role="customer">
   <header class="app-gallery__intro ds-stack ds-stack--sm">
     <h1 class="ds-text-title-lg">Lò Gốm Mộc: giữ chỗ trên điện thoại</h1>
-    <p class="ds-text-body-md ds-text-secondary">Luồng minh họa cho khách học gốm: chọn buổi, kiểm tra và nhận phiếu. Không thu tiền, không gửi tin nhắn; dữ liệu và địa điểm là giả định.</p>
-    <div class="ds-cluster">
+        <div class="ds-cluster">
       <button class="ds-button ds-button--sm" type="button" data-theme-toggle><svg class="ds-icon ds-icon--sm" aria-hidden="true"><use href="#ds-i-moon"/></svg>Đổi sáng tối</button>
     </div>
   </header>
@@ -71,7 +69,6 @@
             <li><a class="ds-list-item" href="#chi-tiet" data-session="full"><span class="gm-day"><span class="gm-day__n">14</span><span class="gm-day__w">Thứ 7</span></span><span class="ds-list-item__body"><span class="app-line ds-text-label-lg">Bát ăn cơm đầu tiên</span><span class="app-meta gm-session-meta"><time datetime="2026-11-14T14:00">14/11, 14:00</time><span>Người mới</span></span></span><span class="gm-tag">Đã kín</span></a></li>
             <li><a class="ds-list-item" href="#chi-tiet" data-session="plate"><span class="gm-day"><span class="gm-day__n">15</span><span class="gm-day__w">CN</span></span><span class="ds-list-item__body"><span class="app-line ds-text-label-lg">Đĩa men rạn</span><span class="app-meta gm-session-meta"><time datetime="2026-11-15T09:00">15/11, 09:00</time><span>Đã học hai buổi</span></span></span><span class="gm-tag">Còn 6</span></a></li>
           </ul>
-          <p class="app-note"><svg class="ds-icon ds-icon--sm" aria-hidden="true"><use href="#ds-i-info"/></svg>Buổi đã kín: mở để xem trạng thái và chọn buổi khác.</p>
         </div>
       </div>
     </div>
@@ -87,7 +84,7 @@
       </header>
       <div class="app-screen">
         <form class="app-body app-body--footer" onsubmit="return false">
-          <div class="ds-card ds-card--flat" data-unavailable hidden><p role="status">Buổi này đã kín. Lựa chọn hiện tại được giữ để bạn xem lại.</p><button class="ds-button ds-button--secondary" type="button" data-recover>Chọn buổi còn chỗ</button></div>
+          <div class="ds-card ds-card--flat" data-unavailable hidden><p role="status">Buổi này đã kín.</p><button class="ds-button ds-button--secondary" type="button" data-recover>Chọn buổi còn chỗ</button></div>
           <div class="app-panel">
             <div class="app-panel__section">
               <h2 class="gm-hero-title" data-session-title>Bát ăn cơm đầu tiên</h2>
@@ -100,12 +97,12 @@
             <div class="ds-split">
               <span id="people-label" class="ds-text-label-lg">Số người</span>
               <div class="gm-stepper" role="group" aria-labelledby="people-label">
-                <button class="app-round" type="button" aria-label="Bớt một người" data-step="-1" aria-describedby="people-hint"><svg class="ds-icon" aria-hidden="true"><use href="#app-i-minus"/></svg></button>
+                <button class="app-round" type="button" aria-label="Bớt một người" data-step="-1"><svg class="ds-icon" aria-hidden="true"><use href="#app-i-minus"/></svg></button>
                 <output aria-live="polite" data-people>2</output>
-                <button class="app-round" type="button" aria-label="Thêm một người" data-step="1" aria-disabled="true" aria-describedby="people-hint"><svg class="ds-icon" aria-hidden="true"><use href="#ds-i-plus"/></svg></button>
+                <button class="app-round" type="button" aria-label="Thêm một người" data-step="1" aria-disabled="true"><svg class="ds-icon" aria-hidden="true"><use href="#ds-i-plus"/></svg></button>
               </div>
             </div>
-            <p class="ds-field__hint" id="people-hint" data-people-hint>Buổi này chỉ còn 2 chỗ.</p>
+            <div class="app-kv"><span class="app-kv__label">Tổng tiền</span><span class="app-kv__value ds-tabular" data-total>900.000 ₫</span></div>
           </div>
           <fieldset class="ds-fieldset ds-card ds-card--flat">
             <legend>Bạn đã từng làm gốm chưa?</legend>
@@ -115,7 +112,7 @@
           <label class="ds-check"><input type="checkbox" checked><span class="ds-check__box" aria-hidden="true"><svg class="ds-icon"><use href="#ds-i-check"/></svg></span><span>Gửi bát về nhà sau khi nung, miễn phí nội&nbsp;thành</span></label>
         </form>
       </div>
-      <div class="app-footer"><a class="ds-button ds-button--primary ds-button--block" href="#booking-review" data-pay data-primary aria-describedby="booking-reason">Giữ 2 chỗ, 900.000 ₫</a><p class="app-footer__note" id="booking-reason" data-reason>Kiểm tra buổi và số người trước khi giữ chỗ; chưa thanh toán.</p></div>
+      <div class="app-footer"><a class="ds-button ds-button--primary ds-button--block" href="#booking-review" data-pay data-primary>Giữ chỗ</a></div>
     </div>
   </section>
 
@@ -128,10 +125,9 @@
           <div class="ds-stack ds-stack--sm" style="align-items:flex-start; padding-top: var(--ds-space-600)">
             <span class="gm-done"><svg class="ds-icon ds-icon--lg" aria-hidden="true"><use href="#ds-i-check"/></svg></span>
             <h1 class="gm-title" data-confirm-title>Đã giữ 2 chỗ</h1>
-            <p class="ds-text-body-md ds-text-secondary" style="margin:0">Phiếu minh họa cho khách 0912 000 000. Chưa gửi tin nhắn hoặc thu tiền.</p>
           </div>
           <div class="gm-ticket">
-            <span class="ds-text-body-sm ds-text-secondary">Mã phiếu, đọc khi đến xưởng</span>
+            <span class="ds-text-body-sm ds-text-secondary">Mã phiếu</span>
             <p class="gm-ticket__code">MOC-0711</p>
             <div class="app-kv"><span class="app-kv__label">Buổi</span><span class="app-kv__value" data-confirm-session>Thứ Bảy 7/11, 14:00</span></div>
             <div class="app-kv"><span class="app-kv__label">Lớp</span><span class="app-kv__value" data-confirm-name>Bát ăn cơm đầu tiên</span></div>
@@ -147,7 +143,6 @@
             </ol>
           </section>
           <div class="ds-cluster">
-            <a class="ds-button ds-button--tertiary" href="#chi-tiet" data-edit-booking>Sửa số người</a>
             <button class="ds-button ds-button--secondary" type="button" data-calendar><svg class="ds-icon" aria-hidden="true"><use href="#ds-i-calendar-plus"/></svg>Thêm vào lịch</button>
             <a class="ds-button ds-button--tertiary" href="#chon-buoi">Về lịch lớp</a>
             <p class="ds-text-body-sm ds-text-secondary" role="status" data-calendar-status></p>
@@ -158,10 +153,9 @@
   </section>
 </main>
 <dialog id="booking-review" aria-labelledby="review-title" data-confirm style="max-width:min(90vw,420px);box-sizing:border-box;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-400);padding:var(--ds-space-500);background:var(--ds-surface-raised);color:var(--ds-text-primary)">
-  <h2 id="review-title" class="ds-text-title-md">Kiểm tra giữ chỗ</h2>
+  <h2 id="review-title" class="ds-text-title-md">Giữ chỗ</h2>
   <p data-review-summary></p>
-  <p class="ds-text-body-sm">Giữ chỗ minh họa cho khách 0912 000 000; chưa thu tiền. Bạn có thể sửa sau khi xác nhận.</p>
-  <div class="ds-cluster"><button class="ds-button ds-button--secondary" type="button" data-review-back>Quay lại sửa</button><a class="ds-button ds-button--primary" href="#phieu" data-confirm-action>Xác nhận giữ chỗ</a></div>
+  <div class="ds-cluster"><button class="ds-button ds-button--secondary" type="button" data-review-back>Hủy</button><a class="ds-button ds-button--primary" href="#phieu" data-confirm-action>Giữ chỗ</a></div>
 </dialog>
 <script>
 // Fixture duy nhất cho danh sách, chi tiết, review, kết quả và lịch tải xuống.
@@ -189,10 +183,8 @@ function updateSelection() {
   document.querySelector('[data-unavailable]').hidden = selected.seats > 0;
   document.querySelector('[data-step="-1"]').setAttribute('aria-disabled', String(count <= 1 || !selected.seats));
   document.querySelector('[data-step="1"]').setAttribute('aria-disabled', String(count >= selected.seats));
-  setText('[data-people-hint]', selected.seats ? `Chọn từ 1 đến ${selected.seats} người; buổi này còn ${selected.seats} chỗ.` : 'Buổi này đã kín. Chọn buổi còn chỗ để tiếp tục.');
+  setText('[data-total]', formatTotal(count));
   pay.setAttribute('aria-disabled', String(!selected.seats));
-  pay.textContent = selected.seats ? `Giữ ${count} chỗ, ${formatTotal(count)}` : 'Buổi đã kín';
-  setText('#booking-reason', selected.seats ? 'Kiểm tra buổi và số người trước khi giữ chỗ; chưa thanh toán.' : 'Không thể giữ chỗ vì buổi này đã kín. Chọn buổi khác ở phía trên.');
 }
 function selectSession(key) {
   if (!sessions[key]) return;
@@ -238,7 +230,7 @@ document.addEventListener('click', event => {
     link.download = `lich-gom-${confirmedSessionKey}.ics`;
     link.click();
     URL.revokeObjectURL(link.href);
-    setText('[data-calendar-status]', 'Đã tạo tệp lịch minh họa .ics. Mở tệp để thêm vào lịch của bạn.');
+    setText('[data-calendar-status]', 'Đã tạo tệp lịch.');
   }
   if (event.target.closest('[data-theme-toggle]')) {
     const root = document.documentElement;

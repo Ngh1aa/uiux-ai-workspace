@@ -16,7 +16,7 @@ Màu theo vai trò:      nền <hex>, bề mặt <hex>, chữ <hex>, thương hi
 Hình khối:             bo góc <px>; viền hay bóng; độ dày nét
 Bố cục màn chính:      <phác ASCII 5–10 dòng: khối nào ở đâu, thứ tự đọc>
 Lưới và mật độ:        <số cột ở 390/1280; mật độ thoáng|vừa|gọn; khối nào lấp phần còn lại của khung>
-Card nổi bật:          <3 tầng: nhãn; thông tin chính; ngữ cảnh (so sánh, tiến độ, hạn)>
+Card nổi bật:          <nội dung lấy từ brief: nhãn, thông tin chính và phần đi kèm nếu brief có; không tự thêm>
 Một điểm táo bạo:      <chỗ duy nhất dồn sự chú ý: một con số lớn, một hoạ tiết, một chuyển động>
 Ba điểm khác starter:  1. <...> 2. <...> 3. <...>
 Đã đối chiếu mục 2:    <liệt kê mặc định nào gần chạm và đã đổi thế nào>

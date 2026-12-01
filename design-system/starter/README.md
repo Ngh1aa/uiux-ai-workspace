@@ -2,8 +2,8 @@
 
 Bộ khung để bắt đầu thiết kế app hoặc trang web theo đúng gu trong [`TASTE.md`](../../TASTE.md),
 dựng trên token và component của design system này. Cấu trúc màn (bố cục, trạng thái, thứ bậc)
-là phần dùng lại được. Bề mặt hiện tại (nền xám lạnh, card trắng bo 24px, card navy nổi bật, lấy từ
-một dự án app giáo vụ) chỉ là **chỗ giữ chỗ**: dự án khách hàng thay bằng thương hiệu trong brand
+là phần dùng lại được. Bề mặt hiện tại (nền xám, card trắng bo 12px, card nổi bật màu mực xám đen, cố ý trung
+tính) chỉ là **chỗ giữ chỗ**: dự án khách hàng thay bằng thương hiệu trong brand
 brief ([`BRAND-BRIEF.template.md`](../../BRAND-BRIEF.template.md)).
 
 | File | Là gì |
@@ -23,7 +23,7 @@ brief ([`BRAND-BRIEF.template.md`](../../BRAND-BRIEF.template.md)).
 
 ## Bắt đầu một dự án
 
-Cách nhanh: `node scripts/new-project.cjs <thư mục dự án> --kind mobile|web|landing|desktop|ios|android` làm
+Cách nhanh: `node scripts/new-project.cjs <thư mục dự án> --kind mobile|web|landing|website|desktop|ios|android` làm
 bước 1 và phần chép của bước 2 (design system vào `ds/`, đường dẫn CSS đã đổi), kèm brand brief và ghi chú
 giao để điền. Làm tay thì theo các bước dưới.
 

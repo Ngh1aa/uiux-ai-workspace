@@ -125,9 +125,8 @@ function checkHtml(html, { page = '<html>', mode } = {}) {
       issue(unknown, 'no-result', node, 'Cần bấm xác nhận và kiểm tra phản hồi, dữ liệu cùng đường khôi phục.');
     }
     if ((has(node, 'disabled') || node.attrs['aria-disabled'] === 'true') && (has(node, 'data-primary') || /(?:^|\s)(?:primary|ds-button--primary)(?:\s|$)/.test(node.attrs.class || ''))) {
-      const described = (node.attrs['aria-describedby'] || '').split(/\s+/).filter(Boolean).map(key => ids.get(key));
       const nearReason = node.parent?.children.some(n => has(n, 'data-reason') && text(n));
-      if (!described.some(n => n && text(n)) && !nearReason) issue(warnings, 'disabled-no-reason', node, 'Nút chính bị khóa: chưa thấy lý do liên kết trong nguồn; kiểm khả năng nhìn/đọc được trên render.');
+      if (nearReason) issue(warnings, 'disabled-reason', node, 'Nút chính bị khóa kèm dòng lý do; TASTE: khoá nút, không dòng cảnh báo hay lý do phía trên.');
     }
     if (node.tag === 'button' && label.split(/\s+/).length > 3 && !has(node, 'data-label-context')) {
       issue(warnings, 'label-long', node, `Nhãn “${label}” dài hơn khuyến nghị 3 từ; giữ đầy đủ đối tượng khi cần hiểu hậu quả.`);
@@ -155,7 +154,7 @@ function checkHtml(html, { page = '<html>', mode } = {}) {
         : `Biến mẫu/ghi chú nội bộ trong text nguồn: ${ownText.slice(0, 90)}`);
     }
     // Lorem/source placeholders belong to static-check, not a second flow diagnostic.
-    // TASTE.md "Chữ trên màn": không dòng giải thích phụ (hướng dẫn thao tác, ghi chú kỳ/cập nhật/nguồn, ghi chú bản mẫu).
+    // TASTE.md "Chữ": không dòng giải thích phụ (hướng dẫn thao tác, ghi chú kỳ/cập nhật/nguồn, ghi chú bản mẫu).
     if (/\b(?:caption|hint|note)\b/.test(node.attrs.class || '') && !excluded &&
         /^(?:bấm|chạm|nhấn|chọn để)\b|^(?:cập nhật|nguồn|đơn vị)\b|minh h(?:o[aạ]|ọa)|\bdữ liệu mẫu\b|\bbản mẫu\b/i.test(text(node))) {
       issue(warnings, 'caption', node, 'Dòng giải thích phụ trên màn (TASTE.md): bỏ, hoặc đưa đơn vị vào nhãn và ghi chú bản mẫu vào phần bàn giao.');

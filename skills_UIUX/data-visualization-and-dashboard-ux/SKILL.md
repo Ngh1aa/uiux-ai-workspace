@@ -12,7 +12,7 @@ Chọn cỡ/track theo [WORKFLOWS.md](../../WORKFLOWS.md). Mục "Dashboard" tro
 3. Chọn biểu đồ theo tác vụ ([bảng chọn](references/practice-detail.md)). Donut tối đa 3 phần;
    một con số % dùng thanh ngang; cột có giá trị đọc được; nhãn trực tiếp, không chú giải ô màu.
 4. Màu trạng thái chỉ cho trạng thái; dữ liệu dùng token `dataviz`. Mỗi biểu đồ nhấn một điểm.
-5. Đơn vị và kỳ trong tiêu đề hoặc chip, khớp trục. Giờ cập nhật một chỗ ở panel chính.
+5. Đơn vị và kỳ trong tiêu đề hoặc chip, khớp trục. Không dòng ghi giờ cập nhật; dữ liệu cũ quá hạn thành chip trạng thái.
 6. Trạng thái tải, rỗng, cũ, lỗi theo từng panel; một panel lỗi không làm trống cả trang.
 7. Lưới cân: không panel lẻ, không panel trống đáy. Mobile: tối đa 4 panel đầy đủ, còn lại thành dòng tóm tắt.
 

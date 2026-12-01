@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Cổng soát một lệnh: chạy static-check, flow-check, taste-check và check-brand với đúng cỡ màn
- * của loại sản phẩm, rồi ghi kết luận từng lớp là PASS, FAIL hoặc UNKNOWN.
+ * của loại sản phẩm, rồi ghi kết luận từng lớp là PASS, FAIL hoặc UNKNOWN. Loại web từ hai trang trở lên
+ * chạy thêm site-check (liên kết, menu, footer, CSS chung giữa các trang).
  *
  * Dùng:
  *   node scripts/design-check.cjs <trang.html> [...] [tuỳ chọn]
@@ -25,7 +26,7 @@
  *   CHECKER_PASS  các lớp tự động không còn lỗi. Thoát 0.
  *
  * CHECKER_PASS chưa phải "Đạt". Còn ba việc lệnh này không làm thay: mở từng ảnh ra nhìn và đối chiếu
- * TASTE.md, bấm thử luồng theo FLOW.md (lớp hành vi ở đây luôn UNKNOWN), chấm rubric theo cỡ việc.
+ * TASTE.md, bấm thử luồng theo FLOW.md (lớp hành vi ở đây luôn UNKNOWN), và chủ repo xem ảnh để chấm phần nhìn.
  */
 'use strict';
 const fs = require('node:fs');
@@ -189,6 +190,17 @@ function check(opts) {
     throw new Error(`không có file ${opts.brand}`);
   }
 
+  if (opts.kind === 'web' && new Set(files).size >= 2) {
+    section('site-check (liên trang)');
+    const siteJson = path.join(out, 'site.json');
+    fs.rmSync(siteJson, { force: true });
+    const siteRun = run(process.execPath, [path.join(REPO, 'scripts', 'site-check.cjs'), ...new Set(files), '--json', siteJson], opts.quiet);
+    const siteData = readJson(siteJson);
+    layers.push({ name: 'Liên trang (site-check)', required: true, evidence: siteJson,
+      status: !siteData ? 'UNKNOWN' : siteRun.status === 0 ? 'PASS' : 'FAIL',
+      errors: siteData ? siteData.errorCount : null, warnings: siteData ? siteData.warningCount : null });
+  }
+
   layers.push({ name: 'Hành vi (bấm thử theo FLOW.md)', required: false, status: 'UNKNOWN', errors: null, warnings: null,
     note: 'công cụ này không bấm luồng; ghi PASS/FAIL sau khi chạy kịch bản trình duyệt' });
 
@@ -215,7 +227,7 @@ function print(report) {
     process.stdout.write('Checker không còn lỗi. Chưa phải "Đạt", còn:\n');
     process.stdout.write(`  1. Mở ${report.screenshots.length} ảnh trong ${rel(report.out)} và đối chiếu TASTE.md; từng cảnh báo đã sửa hoặc có lý do giữ.\n`);
     process.stdout.write('  2. Bấm thử luồng theo FLOW.md, ghi PASS/FAIL/UNKNOWN từng điều.\n');
-    process.stdout.write('  3. Chấm rubric theo cỡ việc; M trở lên có duyệt độc lập.\n');
+    process.stdout.write('  3. Phần nhìn ghi CHƯA DUYỆT tới khi chủ repo xem ảnh; không tự chấm đẹp.\n');
   }
 }
 

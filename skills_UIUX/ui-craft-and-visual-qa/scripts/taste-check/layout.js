@@ -146,7 +146,7 @@ const layoutRules = {
       const bottom = rects.length ? Math.max(...rects.map((r) => r.bottom)) : cr.top;
       const fill = innerH > 0 ? (bottom - top) / innerH : 1;
       if (texts.length < 3 || levels.size < 2) {
-        warnings.push({ rule: 'thin-highlight', message: `Card nổi bật chỉ có ${texts.length} dòng chữ ở ${levels.size} cỡ: ${describe(card)}. Thêm tầng ngữ cảnh (so sánh, tiến độ, hạn) theo patterns/` });
+        warnings.push({ rule: 'thin-highlight', message: `Card nổi bật chỉ có ${texts.length} dòng chữ ở ${levels.size} cỡ: ${describe(card)}. Xem lại bố cục card theo patterns/; nội dung lấy từ brief, không tự thêm` });
       } else if (fill < 0.5 && cr.height > 160) {
         warnings.push({ rule: 'thin-highlight', message: `Nội dung chỉ phủ ${Math.round(fill * 100)}% chiều cao card nổi bật: ${describe(card)}` });
       }

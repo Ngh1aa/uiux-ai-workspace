@@ -75,7 +75,7 @@
 .mx-rows { margin: 0; padding: 0; list-style: none; border-radius: var(--ds-shape-card); background: var(--ds-surface-raised); border: var(--ds-border-width-100) solid var(--ds-border-subtle); }
 .mx-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--ds-spacing-inline-md); min-height: 64px; padding: var(--ds-space-300) var(--ds-spacing-inset-md); }
 .mx-row + .mx-row { border-top: var(--ds-border-width-100) solid var(--ds-border-subtle); }
-.mx-row__title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-row__title { display: block; overflow-wrap: anywhere; text-wrap: pretty; }
 .mx-row__amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mx-tile { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--ds-shape-control); background: var(--ds-surface-sunken); color: var(--ds-text-secondary); }
 .mx-tile--brand { background: var(--ds-surface-brand-subtle); color: var(--ds-text-brand); }

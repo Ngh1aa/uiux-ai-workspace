@@ -16,7 +16,7 @@ Mục có mã luật trong ngoặc là checker bắt được; mục còn lại 
 - [ ] Mỗi delta có dấu, cơ sở so sánh và kỳ ("+4,1% so với quý 3 năm trước"); với chỉ số mà tăng là
       xấu (chi tiêu, lỗi), màu không báo "tốt".
 - [ ] Đơn vị và kỳ nằm trong tiêu đề hoặc chip, và khớp khoảng mà biểu đồ vẽ.
-- [ ] Giờ cập nhật hiện một chỗ ở panel chính; dữ liệu quá hạn làm cập nhật thì thành chip trạng thái.
+- [ ] Không dòng ghi giờ cập nhật; dữ liệu quá hạn làm cập nhật thì thành chip trạng thái.
 
 ## Biểu đồ
 
