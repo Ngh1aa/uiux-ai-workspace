@@ -3,8 +3,8 @@
  * Nạp SAU generated/tokens.css. Chỉ ghi đè token ngữ nghĩa (surface, text, action, shape...),
  * không đụng component. Đổi thương hiệu cho dự án mới = sửa file này, không sửa app.css.
  *
- * Giá trị dưới đây chỉ là CHỖ GIỮ CHỖ (navy, xám lạnh, bo 24px, lấy từ một dự án cũ), không phải
- * gu mặc định. Dự án khách hàng: chép file này vào thư mục dự án, điền lại theo brand brief
+ * Giá trị dưới đây chỉ là CHỖ GIỮ CHỖ trung tính (mực xám đen, nền xám, bo 12px), cố ý không mang
+ * thương hiệu nào để không kéo dự án mới về một màu có sẵn; không phải gu mặc định. Dự án khách hàng: chép file này vào thư mục dự án, điền lại theo brand brief
  * (BRAND-BRIEF.template.md ở gốc repo), sửa cả khối sáng lẫn hai khối tối giống hệt nhau, rồi soát:
  *
  *   python3 design-system/scripts/check-brand.py <thư-mục-dự-án>/brand.css
@@ -12,14 +12,14 @@
 
 :root {
   /* Màu thương hiệu */
-  --brand-900: #121c40;
-  --brand-800: #182757;
-  --brand-700: #1e3069;
-  --brand-600: #253a7e;
-  --brand-100: #e1e7f6;
-  --brand-50: #eef1f9;
+  --brand-900: #0d0d0f;
+  --brand-800: #17181c;
+  --brand-700: #23252b;
+  --brand-600: #2e3138;
+  --brand-100: #e6e7eb;
+  --brand-50: #f1f2f4;
 
-  /* Nền và chữ (xám lạnh hợp với navy) */
+  /* Nền và chữ */
   --ds-surface-page: #f4f5f9;
   --ds-surface-raised: #ffffff;
   --ds-surface-sunken: #e9ebf2;
@@ -58,10 +58,10 @@
   --ds-border-focus: var(--brand-600);
 
   /* Hình khối: một bán kính cho mọi card, nền phẳng không bóng */
-  --ds-shape-card: 24px;
-  --ds-card-radius: 24px;
-  --ds-shape-control: 16px;
-  --ds-shape-sheet: 28px;
+  --ds-shape-card: 12px;
+  --ds-card-radius: 12px;
+  --ds-shape-control: 8px;
+  --ds-shape-sheet: 16px;
   --ds-card-border: transparent;
   --ds-elevation-raised: none;
 
@@ -76,12 +76,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --brand-strong-dark: #2d4592;
-    --brand-tint-dark: #aab9ee;
+    --brand-strong-dark: #3a3d46;
+    --brand-tint-dark: #e4e5ea;
     --ds-surface-page: #111318;
     --ds-surface-raised: #1b1e26;
     --ds-surface-sunken: #252935;
-    --ds-surface-brand-subtle: #1d2643;
+    --ds-surface-brand-subtle: #22242b;
     --ds-surface-brand-strong: var(--brand-strong-dark);
     --ds-text-primary: #f1f2f6;
     --ds-text-secondary: #b3b7c3;
@@ -91,19 +91,19 @@
     --ds-border-subtle: #2c303c;
     --ds-border-control: #8a8fa0;
     --ds-action-primary-bg: var(--brand-tint-dark);
-    --ds-action-primary-bg-hover: #bcc8f2;
-    --ds-action-primary-bg-pressed: #cdd6f5;
-    --ds-action-primary-text: #101a3d;
+    --ds-action-primary-bg-hover: #eef0f3;
+    --ds-action-primary-bg-pressed: #f6f7f9;
+    --ds-action-primary-text: #17181c;
     --ds-action-secondary-bg: #1b1e26;
     --ds-action-secondary-bg-hover: #252935;
     --ds-action-secondary-bg-pressed: #2c303c;
     --ds-action-secondary-text: #f1f2f6;
     --ds-action-secondary-border: #6c7182;
-    --ds-action-tertiary-bg-hover: #1d2643;
-    --ds-action-tertiary-bg-pressed: #263459;
+    --ds-action-tertiary-bg-hover: #22242b;
+    --ds-action-tertiary-bg-pressed: #2c2f38;
     --ds-action-tertiary-text: var(--brand-tint-dark);
-    --ds-action-selected-bg: #263459;
-    --ds-action-selected-text: #dde4fb;
+    --ds-action-selected-bg: #2c2f38;
+    --ds-action-selected-text: #eceef3;
     --ds-action-selected-indicator: var(--brand-tint-dark);
     --ds-border-focus: var(--brand-tint-dark);
     --ds-action-disabled-bg: #252935;
@@ -116,12 +116,12 @@
 }
 
 :root[data-theme="dark"] {
-  --brand-strong-dark: #2d4592;
-  --brand-tint-dark: #aab9ee;
+  --brand-strong-dark: #3a3d46;
+  --brand-tint-dark: #e4e5ea;
   --ds-surface-page: #111318;
   --ds-surface-raised: #1b1e26;
   --ds-surface-sunken: #252935;
-  --ds-surface-brand-subtle: #1d2643;
+  --ds-surface-brand-subtle: #22242b;
   --ds-surface-brand-strong: var(--brand-strong-dark);
   --ds-text-primary: #f1f2f6;
   --ds-text-secondary: #b3b7c3;
@@ -131,19 +131,19 @@
   --ds-border-subtle: #2c303c;
   --ds-border-control: #8a8fa0;
   --ds-action-primary-bg: var(--brand-tint-dark);
-  --ds-action-primary-bg-hover: #bcc8f2;
-  --ds-action-primary-bg-pressed: #cdd6f5;
-  --ds-action-primary-text: #101a3d;
+  --ds-action-primary-bg-hover: #eef0f3;
+  --ds-action-primary-bg-pressed: #f6f7f9;
+  --ds-action-primary-text: #17181c;
   --ds-action-secondary-bg: #1b1e26;
   --ds-action-secondary-bg-hover: #252935;
   --ds-action-secondary-bg-pressed: #2c303c;
   --ds-action-secondary-text: #f1f2f6;
   --ds-action-secondary-border: #6c7182;
-  --ds-action-tertiary-bg-hover: #1d2643;
-  --ds-action-tertiary-bg-pressed: #263459;
+  --ds-action-tertiary-bg-hover: #22242b;
+  --ds-action-tertiary-bg-pressed: #2c2f38;
   --ds-action-tertiary-text: var(--brand-tint-dark);
-  --ds-action-selected-bg: #263459;
-  --ds-action-selected-text: #dde4fb;
+  --ds-action-selected-bg: #2c2f38;
+  --ds-action-selected-text: #eceef3;
   --ds-action-selected-indicator: var(--brand-tint-dark);
   --ds-border-focus: var(--brand-tint-dark);
   --ds-action-disabled-bg: #252935;

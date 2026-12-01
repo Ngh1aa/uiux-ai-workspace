@@ -225,6 +225,7 @@ function main(argv) {
     `  ${result.files.join(', ')}, ds/`,
     '',
     'Việc tiếp theo:',
+    ...(opts.kinds.includes('website') ? [`  0. Website: hỏi và lập sơ đồ trang theo ${script('workflows/website-system.md')} (mục 1b của DESIGN-NOTES.md).`] : []),
     '  1. Điền BRAND-BRIEF.md, rồi brand.css theo brief (giá trị hiện tại chỉ là chỗ giữ chỗ).',
     '  2. Điền kế hoạch thị giác trong DESIGN-NOTES.md trước khi dựng.',
     `  3. Thêm hoặc bớt icon xong: ${python} ${script('design-system/starter/inline-icons.py')} ${pages}`,
