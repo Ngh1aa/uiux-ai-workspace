@@ -2,17 +2,18 @@
 
 ## Ba lệnh ở gốc repo
 
-Chạy từ gốc repo; cả ba chỉ cần Node.
+Chạy từ gốc repo; tất cả chỉ cần Node.
 
 | Lệnh | Việc |
 |---|---|
 | `node scripts/doctor.cjs` | Kiểm Node, Python, Playwright, Chromium, axe-core, git và in lệnh Python chạy được trên máy này. `--install` cài Playwright, Chromium, axe-core vào thư mục công cụ ngoài repo (`UIUX_TOOLS`, mặc định `~/.uiux-tools`); các checker tự tìm ở đó |
-| `node scripts/new-project.cjs <thư mục> --kind mobile|web|landing|desktop|ios|android` | Tạo khung dự án: trang starter, `brand.css`, design system chép vào `ds/`, `BRAND-BRIEF.md` và `DESIGN-NOTES.md` (kế hoạch thị giác, màn × trạng thái, cổng duyệt hướng, mẫu ghi luồng) |
-| `node scripts/design-check.cjs <trang.html> [--kind app|web|desktop]` | Chạy `static-check`, `flow-check`, `taste-check` (đúng cỡ màn của loại sản phẩm, có chụp ảnh) và `check-brand` khi có `brand.css` cạnh trang; ghi `qa/design-check.json` |
+| `node scripts/new-project.cjs <thư mục> --kind mobile|web|landing|website|desktop|ios|android` | Tạo khung dự án: trang starter, `brand.css`, design system chép vào `ds/`, `BRAND-BRIEF.md` và `DESIGN-NOTES.md` (kế hoạch thị giác, màn × trạng thái, cổng duyệt hướng, mẫu ghi luồng) |
+| `node scripts/design-check.cjs <trang.html> [--kind app|web|desktop]` | Chạy `static-check`, `flow-check`, `taste-check` (đúng cỡ màn của loại sản phẩm, có chụp ảnh) và `check-brand` khi có `brand.css` cạnh trang; ghi `qa/design-check.json`. Loại `web` từ hai trang chạy thêm `site-check` |
+| `node scripts/site-check.cjs <thư mục website>` | Soát liên trang, không cần trình duyệt: liên kết gãy, trang không có đường vào, menu và footer lệch giữa các trang, trang thiếu CSS chung, tên trang khác chữ ở menu |
 
 `design-check` kết luận `FAIL` (có lỗi), `UNKNOWN` (lớp render hoặc brand chưa chạy được) hoặc `CHECKER_PASS`.
 `CHECKER_PASS` chưa phải "Đạt": lớp hành vi luôn `UNKNOWN` ở lệnh này, và vẫn phải mở ảnh, bấm thử luồng
-theo [`FLOW.md`](../../../FLOW.md), chấm rubric. Các mục dưới đây mô tả từng checker khi cần chạy riêng.
+theo [`FLOW.md`](../../../FLOW.md); phần nhìn do chủ repo chấm khi xem ảnh. Các mục dưới đây mô tả từng checker khi cần chạy riêng.
 
 Tài liệu ghi `python3`; máy nào lệnh đó bị chặn hoặc không có (thường gặp trên Windows) thì dùng lệnh
 `doctor` in ra, ví dụ `py -3 -X utf8 <script.py>`, hoặc đặt `UIUX_PYTHON`.

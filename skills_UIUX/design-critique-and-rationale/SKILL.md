@@ -8,7 +8,7 @@ description: Phản biện theo mục tiêu, bằng chứng, đánh đổi và q
 1. Nhắc lại việc chính và ràng buộc của brief.
 2. Nêu điều nhìn thấy, vị trí, hậu quả, phương án sửa và cách kiểm lại.
 3. Xét đúng thứ tự: mục tiêu → [luồng](../../FLOW.md) → hierarchy → nội dung → tương tác → craft.
-4. Dùng [rubric](references/quality-bar-rubric.md); hard fail chặn trước điểm trung bình.
+4. Dùng phần hard fail của [rubric](references/quality-bar-rubric.md). Không chấm điểm 1–5 cho phần nhìn: đẹp hay xấu do chủ repo chấm khi xem ảnh.
 5. Với quyết định lớn, ghi đánh đổi và dấu hiệu cho thấy mình chọn sai vào [mẫu rationale](../templates/ux/design-rationale.md).
 6. Review độc lập chỉ nhận ảnh, brief, rubric qua [review packet](references/independent-review.md).
 

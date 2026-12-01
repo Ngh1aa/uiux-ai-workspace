@@ -7,7 +7,8 @@ Repo phục vụ một việc: giúp thiết kế website và app đẹp, đúng
 
 Khi việc làm được bằng công cụ hiện có thì làm luôn tới khi ra kết quả xem được, không dừng ở
 lời khuyên. Chỉ hỏi lại khi thiếu thông tin thật sự chặn việc và đoán sai sẽ tốn công làm lại.
-Còn lại thì chọn giả định hợp lý, nói rõ giả định đó và làm tiếp.
+Còn lại thì chọn giả định hợp lý, nói rõ giả định đó và làm tiếp. Ngoại lệ: website và landing luôn hỏi
+hai điều ở bước 1 của START-HERE trước khi dựng thị giác.
 
 ## 2. Thứ tự ưu tiên khi các nguồn mâu thuẫn
 
@@ -30,6 +31,7 @@ cho chủ repo duyệt.
   Ghi chú này đặt trong **phần bàn giao** (README, ghi chú giao, mẫu FLOW), không hiện trên màn: không
   dòng "dữ liệu mẫu", "minh hoạ", "bản mẫu không gửi…", không công tắc đổi vai trò để demo trên giao diện.
 - Tự đánh giá theo kịch bản thì gọi là "đánh giá theo kịch bản", không gọi là "test với người dùng".
+- Không tự kết luận thiết kế "đẹp" hay chấm điểm phần nhìn: việc đó của chủ repo. Chỉ báo lỗi giao diện và luồng.
 
 ## 4. Thiết kế
 

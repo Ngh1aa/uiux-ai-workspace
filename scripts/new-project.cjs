@@ -6,7 +6,9 @@
  * Dùng:
  *   node scripts/new-project.cjs <thư mục dự án> --kind <loại> [--kind <loại> ...] [--force]
  *
- * Loại: mobile, web, landing, desktop, ios, android (xem design-system/starter/README.md).
+ * Loại: mobile, web, landing, website, desktop, ios, android (xem design-system/starter/README.md).
+ * website: trang chủ index.html từ khung landing, kèm mục "Sơ đồ trang" trong ghi chú giao; các trang còn
+ * lại dựng từ trang chủ sau khi hướng được duyệt (workflows/website-system.md), không chép sẵn.
  *
  * Ghi vào thư mục dự án:
  *   <loại>.html                 trang starter, đường dẫn CSS đã đổi sang ds/
@@ -32,6 +34,7 @@ const KINDS = {
   mobile: { page: 'mobile.html', css: [] },
   web: { page: 'web.html', css: [] },
   landing: { page: 'landing.html', css: [] },
+  website: { page: 'landing.html', css: [], out: 'index.html' },
   desktop: { page: 'desktop.html', css: ['desktop.css'] },
   ios: { page: 'mobile-ios.html', css: ['native.css'] },
   android: { page: 'mobile-android.html', css: ['native.css'] },
@@ -97,7 +100,22 @@ Một file cho cả dự án: điền dần khi làm, giao kèm khi xong. Quy tr
 - Nền tảng: ${kinds.join(', ')}
 - Giả định đã dùng:
 
-## 2. Kế hoạch thị giác
+${kinds.includes('website') ? `## 1b. Website: hỏi trước và sơ đồ trang
+
+Theo \`${repo}/workflows/website-system.md\`. Chưa có hai câu trả lời đầu thì chưa dựng thị giác.
+
+- Được dùng ảnh thật không:
+- Chữ và màu gần trang mẫu nào (owner-picks):
+- Cách bàn giao (HTML tĩnh, Tailwind, khác):
+
+| Trang | File | Nhãn ở menu | Việc chính của khách | Loại trang | Đường vào |
+|---|---|---|---|---|---|
+| Trang chủ | index.html | | | | |
+
+- Nền chung (một nguồn cho mọi trang): header, footer, lưới, họ chữ, bảng màu trong \`site.css\` và \`brand.css\`.
+- \`site-check\`: (dán dòng kết luận)
+
+` : ''}## 2. Kế hoạch thị giác
 
 Điền trước khi dựng, theo CRAFT.md mục 1.
 
@@ -123,7 +141,8 @@ ${textBlock('CRAFT.md')}
 - \`design-check\`: (dán dòng kết luận và đường dẫn qa/design-check.json)
 - Cảnh báo giữ lại, kèm lý do:
 - Ảnh đã mở (cỡ màn, sáng và tối):
-- Rubric: tự chấm / duyệt độc lập:
+- Hard fail còn lại:
+- Phần nhìn: \`CHƯA DUYỆT\` (chủ repo chấm khi xem ảnh)
 
 ## 6. Luồng
 
@@ -162,7 +181,7 @@ function create(dir, kinds, { force = false } = {}) {
   const files = new Map();
   for (const kind of kinds) {
     const spec = KINDS[kind];
-    files.set(`${kind}.html`, rewritePage(fs.readFileSync(path.join(STARTER, spec.page), 'utf8')));
+    files.set(spec.out || `${kind}.html`, rewritePage(fs.readFileSync(path.join(STARTER, spec.page), 'utf8')));
     for (const css of ['brand.css', 'app.css', ...spec.css]) files.set(css, fs.readFileSync(path.join(STARTER, css)));
   }
   files.set('BRAND-BRIEF.md', absoluteLinks(fs.readFileSync(path.join(REPO, 'BRAND-BRIEF.template.md'), 'utf8'), REPO));
@@ -182,7 +201,7 @@ function create(dir, kinds, { force = false } = {}) {
     repo: REPO.split(path.sep).join('/'),
     commit: repoCommit(),
   }, null, 2)}\n`);
-  return { target, pages: kinds.map((kind) => `${kind}.html`), files: [...files.keys()] };
+  return { target, pages: kinds.map((kind) => KINDS[kind].out || `${kind}.html`), files: [...files.keys()] };
 }
 
 function main(argv) {

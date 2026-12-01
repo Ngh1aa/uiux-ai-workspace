@@ -23,7 +23,7 @@ brief ([`BRAND-BRIEF.template.md`](../../BRAND-BRIEF.template.md)).
 
 ## Bắt đầu một dự án
 
-Cách nhanh: `node scripts/new-project.cjs <thư mục dự án> --kind mobile|web|landing|desktop|ios|android` làm
+Cách nhanh: `node scripts/new-project.cjs <thư mục dự án> --kind mobile|web|landing|website|desktop|ios|android` làm
 bước 1 và phần chép của bước 2 (design system vào `ds/`, đường dẫn CSS đã đổi), kèm brand brief và ghi chú
 giao để điền. Làm tay thì theo các bước dưới.
 

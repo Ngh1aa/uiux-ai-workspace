@@ -10,7 +10,7 @@ Mở khi việc được xếp cỡ XS hoặc S theo [WORKFLOWS.md](../WORKFLOWS
 
 - Skill: [`ui-craft-and-visual-qa`](../skills_UIUX/ui-craft-and-visual-qa/SKILL.md)
 - Giao: ảnh trước/sau + một dòng lý do.
-- Ngưỡng: không có hard-fail nào trong rubric.
+- Xong khi: không có hard fail nào trong rubric.
 
 ### S — Component / trạng thái
 
@@ -24,4 +24,4 @@ Mở khi việc được xếp cỡ XS hoặc S theo [WORKFLOWS.md](../WORKFLOWS
   [`ux-writing-and-microcopy`](../skills_UIUX/ux-writing-and-microcopy/SKILL.md)
 - Tham chiếu có điều kiện: [craft standards](../skills_UIUX/ui-craft-and-visual-qa/references/craft-standards.md)
 - Giao: bảng trạng thái đã dựng và đặc tả component (cấu trúc, biến thể, trợ năng).
-- Ngưỡng: các chiều liên quan ≥ 3/5, không hard-fail.
+- Xong khi: không hard fail, checker không còn lỗi.
