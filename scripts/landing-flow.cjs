@@ -8,9 +8,11 @@
  *
  * Kịch bản, chạy ở từng cỡ màn:
  *   nav        mỗi liên kết trong <header> dẫn tới đúng chỗ: #id có thật và cuộn tới, trang khác có thật
- *   back       sau khi bấm menu, Back của trình duyệt về đúng vị trí trước
+ *   back       sau khi bấm menu, Back của trình duyệt về đúng vị trí trước (#id cùng trang, hoặc trang
+ *              trước khi menu chỉ dẫn sang trang khác)
  *   form       mỗi <form data-flow-form>: nút gửi khoá khi trống; gửi giá trị sai thì hiện lỗi đúng trường,
- *              giữ chữ đã nhập; gửi giá trị đúng thì hiện [data-result]; nút trong kết quả đưa form về
+ *              giữ chữ đã nhập; gửi giá trị đúng thì hiện [data-result]; nút trong kết quả đưa form về,
+ *              hoặc liên kết trong kết quả dẫn tới trang có thật
  *   reduce     bật giảm chuyển động thì mọi tiêu đề và đoạn chữ hiện ngay, không bị che
  *   overflow   không tràn ngang
  *   errors     không có lỗi JavaScript
@@ -126,7 +128,23 @@ async function runPage(browser, base, page, width) {
     }
   }
   add('nav', navIssues.length ? 'FAIL' : 'PASS', navIssues.join('; '));
-  if (!backChecked) add('back', 'UNKNOWN', 'không có liên kết #id trong header để thử');
+  // Website nhiều trang: menu dẫn sang trang khác thì thử Back qua trang đó.
+  if (!backChecked) {
+    const here = await tab.evaluate(() => location.pathname);
+    const other = links.find((l) => !/^(?:[a-z]+:|\/\/|#)/i.test(l.href) && l.href !== ''
+      && new URL(l.href, tab.url()).pathname !== here
+      && fs.existsSync(path.resolve(path.dirname(path.resolve(base.root, page)), l.href.split('#')[0].split('?')[0])));
+    const target = other && tab.locator(`header a[href="${other.href}"]:visible`).first();
+    if (target && await target.count()) {
+      await Promise.all([tab.waitForLoadState('load'), target.click()]);
+      await tab.waitForTimeout(200);
+      await tab.goBack({ waitUntil: 'load' });
+      const after = await tab.evaluate(() => location.pathname);
+      add('back', after === here ? 'PASS' : 'FAIL', after === here ? '' : `Back về "${after}" thay vì "${here}"`);
+      backChecked = true;
+    }
+  }
+  if (!backChecked) add('back', 'UNKNOWN', 'không có liên kết trong header để thử');
 
   // form
   const forms = await tab.locator('form[data-flow-form]').count();
@@ -174,7 +192,12 @@ async function runPage(browser, base, page, width) {
       if (!(await result.count())) issues.push('gửi đúng mà không hiện [data-result]');
       else {
         const back = result.locator('button, a[href]').first();
-        if (await back.count()) {
+        const href = (await back.count()) ? await back.getAttribute('href') : null;
+        if (href && !href.startsWith('#') && !/^(?:[a-z]+:|\/\/)/i.test(href)) {
+          // Kết quả dẫn sang trang khác (ví dụ "Xem lớp khác"): chỉ cần trang đích có thật.
+          const file = path.resolve(path.dirname(path.resolve(base.root, page)), href.split('#')[0].split('?')[0]);
+          if (!fs.existsSync(file)) issues.push(`liên kết trong kết quả trỏ tới ${href} không có`);
+        } else if (await back.count()) {
           await back.click();
           await tab.waitForTimeout(200);
           if (!(await form.isVisible())) issues.push('nút trong kết quả không đưa form về');

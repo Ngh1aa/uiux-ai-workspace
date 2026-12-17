@@ -55,3 +55,29 @@ test('landing-flow: bắt chữ còn bị che khi bật giảm chuyển động'
   const report = await flow.check([page], [390]);
   assert.deepEqual(failed(report), ['reduce']);
 });
+
+test('landing-flow: website nhiều trang thử Back qua trang khác; kết quả dẫn sang trang có thật thì PASS', async (t) => {
+  const dir = fs.mkdtempSync(path.join(ROOT, 'scripts', 'tests', 'fixtures', 'tmp-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const shell = (body) => `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>t</title></head><body>
+<header><a href="index.html">Trang chủ</a> <a href="dat-cho.html">Đặt chỗ</a></header><main>${body}</main></body></html>`;
+  fs.writeFileSync(path.join(dir, 'index.html'), shell('<h1>Trang chủ</h1>'));
+  fs.writeFileSync(path.join(dir, 'dat-cho.html'), shell(`<h1>Đặt chỗ</h1>
+<form data-flow-form="dat-cho" novalidate><label for="e">Email</label><input id="e" type="email" aria-describedby="e-err">
+<p id="e-err" role="alert" hidden>Email chưa đúng</p><button type="submit" disabled>Giữ chỗ</button></form>
+<div data-result hidden><p>Đã giữ chỗ</p><a href="KET-QUA">Xem lớp khác</a></div>
+<script>
+const f = document.querySelector('form'), i = f.querySelector('input'), b = f.querySelector('button'), r = document.querySelector('[data-result]');
+i.addEventListener('input', () => { b.disabled = !i.value; i.removeAttribute('aria-invalid'); f.querySelector('p').hidden = true; });
+f.addEventListener('submit', (e) => { e.preventDefault();
+  if (!/@.+\\./.test(i.value)) { i.setAttribute('aria-invalid', 'true'); f.querySelector('p').hidden = false; return; }
+  f.hidden = true; r.hidden = false; });
+</script>`).replace('KET-QUA', 'index.html'));
+  const ok = await flow.check([path.join(dir, 'index.html'), path.join(dir, 'dat-cho.html')], [390]);
+  assert.equal(ok.status, 'PASS', JSON.stringify(ok.results.filter((r) => r.status !== 'PASS')));
+  assert.ok(ok.results.filter((r) => r.name === 'back').every((r) => r.status === 'PASS'));
+
+  fs.writeFileSync(path.join(dir, 'dat-cho.html'), fs.readFileSync(path.join(dir, 'dat-cho.html'), 'utf8').replace('<a href="index.html">Xem lớp khác', '<a href="lop-hoc.html">Xem lớp khác'));
+  const broken = await flow.check([path.join(dir, 'dat-cho.html')], [390]);
+  assert.match(broken.results.find((r) => r.name === 'form dat-cho').note, /lop-hoc\.html không có/);
+});

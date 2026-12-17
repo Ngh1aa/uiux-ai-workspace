@@ -26,6 +26,8 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ed-page); color: var(--ed-ink); font: 400 16px/1.6 var(--ed-font); }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+/* Chữ tiêu đề theo dấu ấn riêng (--app-font-display trong brand.css, xem SIGNATURE.md); để trống thì dùng chữ thân. */
+.display, .title, .statement, .group__name { font-family: var(--app-font-display, var(--ed-font)); }
 ul { padding: 0; list-style: none; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ed-ink); outline-offset: 3px; }
@@ -106,6 +108,10 @@ a { color: inherit; }
 .news > .title { grid-column: 1 / span 5; }
 .news__form, .result { grid-column: 7 / span 6; }
 .news__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+/* Form nhiều trường (đặt chỗ, liên hệ): xếp dọc. Ô không co giãn theo chiều dọc, tránh flex-basis 260px biến thành chiều cao. */
+.news__form--stack { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.news__form--stack .field { flex: none; }
+.field select { width: 100%; min-height: 52px; border: 0; border-bottom: 1px solid var(--ed-ink); border-radius: 0; background: transparent; color: var(--ed-ink); font: 400 18px/1.4 var(--ed-font); }
 .field { flex: 1 1 260px; display: grid; gap: 6px; }
 .field label { font-size: 14px; }
 .field input { width: 100%; min-height: 52px; padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--ed-ink); border-radius: 0; background: transparent; color: var(--ed-ink); font: 400 18px/1.4 var(--ed-font); }

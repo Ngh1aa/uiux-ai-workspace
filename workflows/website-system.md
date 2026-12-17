@@ -32,13 +32,17 @@ Hỏi một lượt, rồi dừng chờ trả lời. Hai câu đầu chặn ph�
 Mọi trang nạp cùng một bộ CSS chung và dùng cùng một header, footer:
 
 - `brand.css` (màu, bo góc, họ chữ theo brand brief) và một `site.css` cho lưới, header, footer, nhịp section,
-  nút, khối dùng lại. Họ chữ khai **một lần** ở đây; trang không tự khai font trong `<style>`.
+  nút, khối dùng lại. Khung từ `new-project --kind website` đặt tên file này là `editorial.css`: giữ tên đó
+  hoặc đổi thành `site.css`, miễn mọi trang nạp cùng một file. Họ chữ khai **một lần** ở đây; trang không tự khai font trong `<style>`.
 - Header và footer viết một lần rồi chép y nguyên sang mọi trang (hoặc dùng partial của công cụ dựng). Menu
   đánh dấu trang đang xem bằng `aria-current="page"`.
 - Khối riêng của một trang nằm ở CSS của trang đó, vẫn dùng token chung. Không gán cứng màu.
 
 Dự án mới: `node scripts/new-project.cjs <thư mục> --kind website` tạo `index.html`, `brand.css`, `ds/` và ghi
-chú dự án có sẵn bảng sơ đồ trang.
+chú dự án có sẵn bảng sơ đồ trang. Menu của khung trỏ tới `#section` của một trang: đổi sang file trang
+(`lop-hoc.html`...) theo bảng sơ đồ trang, và thay mọi chữ `[trong ngoặc vuông]` (static-check báo `starter-left`
+khi còn sót). Form của khung (`editorial.js`) chịu được nhiều trường: `[data-result-<name>]` hiện giá trị ô cùng
+`name`, và liên kết `?<name>=<giá trị>` chọn sẵn ô đó, để nút "Đặt chỗ" của từng mục mở đúng mục.
 
 ## 4. Trang chủ trước, qua cổng duyệt hướng
 
