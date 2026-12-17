@@ -3,7 +3,8 @@
  * Cổng soát một lệnh: chạy static-check, flow-check, taste-check và check-brand với đúng cỡ màn
  * của loại sản phẩm, rồi ghi kết luận từng lớp là PASS, FAIL hoặc UNKNOWN. Loại web từ hai trang trở lên
  * chạy thêm site-check (liên kết, menu, footer, CSS chung giữa các trang). Loại web còn bấm thử thật bằng
- * landing-flow (menu, Back, form có data-flow-form, giảm chuyển động); không có Playwright thì lớp này UNKNOWN.
+ * landing-flow (menu, Back, form có data-flow-form, giảm chuyển động); loại app và desktop bấm thử bằng app-flow
+ * (mỗi nút và liên kết có tác dụng, bước xác nhận, đường vào từng màn, Back). Không có Playwright thì lớp này UNKNOWN.
  *
  * Dùng:
  *   node scripts/design-check.cjs <trang.html> [...] [tuỳ chọn]
@@ -29,7 +30,8 @@
  *   CHECKER_PASS  các lớp tự động không còn lỗi. Thoát 0.
  *
  * CHECKER_PASS chưa phải "Đạt". Còn ba việc lệnh này không làm thay: mở từng ảnh ra nhìn và đối chiếu
- * TASTE.md, bấm thử luồng theo FLOW.md (lớp hành vi ở đây luôn UNKNOWN), và chủ repo xem ảnh để chấm phần nhìn.
+ * TASTE.md, bấm thử luồng riêng của sản phẩm theo FLOW.md (lớp hành vi ở đây chỉ bấm luồng chung), và chủ repo
+ * xem ảnh để chấm phần nhìn.
  */
 'use strict';
 const fs = require('node:fs');
@@ -105,8 +107,8 @@ function defaultRoot(files, cwd = process.cwd()) {
 }
 
 /**
- * Kết luận chung từ các lớp. Lớp hành vi luôn UNKNOWN ở công cụ này nên không tính vào đây;
- * nó được in riêng để không ai đọc CHECKER_PASS thành "luồng đã đạt".
+ * Kết luận chung từ các lớp bắt buộc. Lớp hành vi chỉ bắt buộc khi landing-flow hoặc app-flow chạy được;
+ * không chạy được (thiếu Playwright, --skip-render, trang gallery) thì in UNKNOWN riêng, không nâng kết luận.
  */
 function verdict(layers) {
   const required = layers.filter((layer) => layer.required);
@@ -209,7 +211,18 @@ function check(opts) {
       errors: siteData ? siteData.errorCount : null, warnings: siteData ? siteData.warningCount : null });
   }
 
-  if (opts.kind === 'web' && !opts.skipRender) {
+  if (opts.kind !== 'web' && !opts.skipRender) {
+    section('app-flow (bấm thử trong trình duyệt)');
+    const appJson = path.join(out, 'app-flow.json');
+    fs.rmSync(appJson, { force: true });
+    const res = run(process.execPath, [path.join(REPO, 'scripts', 'app-flow.cjs'), ...new Set(files), '--width', opts.kind === 'desktop' ? '1280' : '390', '--json', appJson], opts.quiet);
+    const data = readJson(appJson);
+    const ran = data && data.status !== 'UNKNOWN';
+    layers.push({ name: 'Hành vi (app-flow)', required: !!ran, evidence: appJson,
+      status: !data ? 'UNKNOWN' : data.status,
+      errors: data ? data.results.filter((r) => r.status === 'FAIL').length : null, warnings: data ? data.results.filter((r) => r.status === 'UNKNOWN').length : null,
+      note: !data ? `không chạy được (mã ${res.status})` : !ran ? data.note : 'mỗi nút và liên kết bấm có tác dụng, bước xác nhận, đường vào từng màn, Back; nghiệp vụ (tổng tiền, đúng đối tượng) vẫn bấm theo FLOW.md' });
+  } else if (opts.kind === 'web' && !opts.skipRender) {
     section('landing-flow (bấm thử trong trình duyệt)');
     const flowJson2 = path.join(out, 'landing-flow.json');
     fs.rmSync(flowJson2, { force: true });
@@ -247,7 +260,7 @@ function print(report) {
   if (report.verdict === 'CHECKER_PASS') {
     process.stdout.write('Checker không còn lỗi. Chưa phải "Đạt", còn:\n');
     process.stdout.write(`  1. Mở ${report.screenshots.length} ảnh trong ${rel(report.out)} và đối chiếu TASTE.md; từng cảnh báo đã sửa hoặc có lý do giữ.\n`);
-    process.stdout.write(report.layers.some((l) => l.name.startsWith('Hành vi (landing-flow)') && l.status === 'PASS')
+    process.stdout.write(report.layers.some((l) => /^Hành vi \((?:landing|app)-flow\)/.test(l.name) && l.status === 'PASS')
       ? '  2. Luồng chung đã bấm thử; luồng riêng của sản phẩm (giỏ hàng, đặt lịch...) vẫn bấm theo FLOW.md.\n'
       : '  2. Bấm thử luồng theo FLOW.md, ghi PASS/FAIL/UNKNOWN từng điều.\n');
     process.stdout.write('  3. Phần nhìn ghi CHƯA DUYỆT tới khi chủ repo xem ảnh; không tự chấm đẹp.\n');

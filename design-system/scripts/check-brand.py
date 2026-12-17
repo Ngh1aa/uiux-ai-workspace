@@ -13,6 +13,9 @@ LỖI (thoát với mã 1):
   - khối tối trong @media (prefers-color-scheme: dark) và khối :root[data-theme="dark"]
     khai báo khác nhau (chép lệch hai lần)
   - giá trị không đọc được thành màu, hoặc var() trỏ tới token không có
+  - file còn nguyên màu giữ chỗ của starter (mọi --brand-* trùng design-system/starter/brand.css):
+    chưa điền theo brand brief. Thương hiệu chọn đúng bảng xám đó thì ghi chú trong file:
+    /* brand: giữ trung tính có chủ ý */
 CẢNH BÁO:
   - ghi đè một token --ds-* không có trong design system (có thể gõ nhầm tên)
   - viền nút phụ dưới 3:1 so với nền trang (trên card thì là lỗi, theo contrast-pairs.json)
@@ -117,6 +120,15 @@ def check(path: Path) -> tuple[list[str], list[str]]:
             if a.get(name) != b.get(name):
                 errors.append(f"khối tối lệch nhau ở {name}: @media = {a.get(name, '(không có)')}, "
                               f"data-theme = {b.get(name, '(không có)')}")
+
+    starter = ROOT / "starter" / "brand.css"
+    text = path.read_text(encoding="utf-8")
+    if starter.is_file() and path.resolve() != starter.resolve() and "brand: giữ trung tính có chủ ý" not in text:
+        ours = {k: v.strip().lower() for k, v in brand["light"].items() if k.startswith("--brand-")}
+        theirs = {k: v.strip().lower() for k, v in blocks(starter.read_text(encoding="utf-8"))["light"].items() if k.startswith("--brand-")}
+        if ours and ours == theirs:
+            errors.append("brand.css còn nguyên màu giữ chỗ của starter: điền --brand-* và nền, chữ theo brand brief "
+                          "(thương hiệu chọn đúng bảng xám này thì thêm ghi chú /* brand: giữ trung tính có chủ ý */)")
 
     known = set(base["light"]) | set(base["dark_media"])
     for name in sorted(set(brand["light"]) | set(brand["dark_media"]) | set(brand["dark_attr"])):

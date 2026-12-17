@@ -54,6 +54,13 @@ giao để điền. Làm tay thì theo các bước dưới.
    Màn desktop và artboard canvas thêm `--width 1440 --height 900 --layout strict`.
    Sửa hết lỗi, xem lại từng cảnh báo, rồi **mở ảnh chụp ra nhìn**.
 
+6. Nối luồng. Các màn trong starter là artboard đặt cạnh nhau: liên kết để `href="#"` và nhiều nút chưa làm gì.
+   Prototype giao đi phải bấm được: mỗi liên kết trỏ tới `#id` của màn thật, mỗi nút có tác dụng, việc không
+   hoàn tác có bước xác nhận có Hủy. `node scripts/design-check.cjs <trang.html> --kind app` chạy
+   [`app-flow`](../../scripts/app-flow.cjs) và báo FAIL khi còn nút chết, `href="#"`, màn không có đường vào, hoặc
+   `brand.css` còn nguyên màu giữ chỗ. Chỉ giao artboard minh hoạ thì khai `data-flow-mode="gallery"` trên
+   `<main>` và ghi phạm vi trong phần bàn giao; lớp hành vi khi đó là `UNKNOWN`, không phải PASS.
+
 ## Giới hạn
 
 - Đây là bản mẫu HTML/CSS để thiết kế và làm prototype, không phải code app native.
