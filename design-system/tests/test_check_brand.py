@@ -44,6 +44,8 @@ def test_dark_blocks_must_match(tmp_path):
 def test_unknown_token_is_a_warning(tmp_path):
     css = STARTER.read_text(encoding="utf-8").replace(
         "/* Màu thương hiệu */", "/* Màu thương hiệu */\n  --ds-text-primay: #000000;", 1)
+    # Bản chép của starter: đổi một màu thương hiệu để không bị tính là còn nguyên chỗ giữ chỗ.
+    css = css.replace("--brand-600: #2e3138;", "--brand-600: #2e3139;", 1)
     result = check(write(tmp_path, css))
     assert result.returncode == 0, result.stdout
     assert "--ds-text-primay" in result.stdout
@@ -52,3 +54,14 @@ def test_unknown_token_is_a_warning(tmp_path):
 def test_minimal_brand_file_inherits_system(tmp_path):
     result = check(write(tmp_path, ":root { --ds-shape-card: 12px; }\n"))
     assert result.returncode == 0, result.stdout
+
+
+def test_untouched_starter_copy_fails_unless_declared_intentional(tmp_path):
+    css = STARTER.read_text(encoding="utf-8")
+    result = check(write(tmp_path, css))
+    assert result.returncode == 1, result.stdout
+    assert "còn nguyên màu giữ chỗ" in result.stdout
+    kept = check(write(tmp_path, css + "\n/* brand: giữ trung tính có chủ ý */\n"))
+    assert kept.returncode == 0, kept.stdout
+    changed = check(write(tmp_path, css.replace("--brand-600: #2e3138;", "--brand-600: #2e3139;", 1)))
+    assert "còn nguyên màu giữ chỗ" not in changed.stdout

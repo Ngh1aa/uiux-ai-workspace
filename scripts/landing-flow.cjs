@@ -355,7 +355,7 @@ async function main(argv) {
   return { PASS: 0, FAIL: 1, UNKNOWN: 2 }[report.status];
 }
 
-module.exports = { parseArgs, check };
+module.exports = { parseArgs, check, serve, loadPlaywright };
 if (require.main === module) {
   main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (err) => {
     process.stderr.write(`landing-flow: ${err.message}\n`);

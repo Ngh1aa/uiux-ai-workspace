@@ -14,13 +14,14 @@ chỉ chạy khi thêm `--style toi-gian` (bộ gu trong `foundations/styles/`).
 | `node scripts/new-project.cjs <thư mục> --kind mobile|web|landing|landing-saas|website|desktop|ios|android` | Tạo khung dự án: trang starter, `brand.css`, design system chép vào `ds/`, `BRAND-BRIEF.md` và `DESIGN-NOTES.md` (kế hoạch thị giác, màn × trạng thái, cổng duyệt hướng, mẫu ghi luồng) |
 | `node scripts/design-check.cjs <trang.html> [--kind app|web|desktop] [--style toi-gian]` | Chạy `static-check`, `flow-check`, `taste-check` (đúng cỡ màn của loại sản phẩm, có chụp ảnh) và `check-brand` khi có `brand.css` cạnh trang; ghi `qa/design-check.json`. Loại `web` từ hai trang chạy thêm `site-check` |
 | `node scripts/landing-flow.cjs <trang.html>` | Bấm thử thật bằng Playwright: menu trong header, Back, mỗi `form[data-flow-form]` (khoá khi trống, lỗi đúng trường, `[data-result]` khi đúng, Back về form nút không khoá khi ô còn chữ, kết quả nêu đúng mục đã chọn trong `<select>`, không gửi lặp được), liên kết `href="#"` trong nội dung, nút bấm không có tác dụng, form chưa khai `data-flow-form` (`UNKNOWN`), chữ không bị che khi bật giảm chuyển động, tràn ngang, lỗi JavaScript. `design-check --kind web` tự chạy lệnh này |
+| `node scripts/app-flow.cjs <trang.html>` | Bấm thử prototype app bằng Playwright, từng điều khiển một: nút và liên kết bấm phải có tác dụng, không `href="#"`, việc không hoàn tác hoặc liên quan tiền có bước xác nhận có Hủy, mỗi `[data-screen]` có đường vào, Back về đúng màn, không lỗi JavaScript. Trang khai `data-flow-mode="gallery"` thì `UNKNOWN`. `design-check --kind app|desktop` tự chạy lệnh này |
 | `node scripts/ref-extract.cjs <link \| trang.html> --out qa/ref` | Đo trang mẫu bằng trình duyệt: chữ, màu, hình khối, bố cục từng section, chuyển động, và chỗ mẫu phạm chuẩn chất lượng. Ghi `ref.md` để dán vào ghi chú thiết kế, `ref.json` và ảnh chụp. Chạy lại trên bản dựng để so số đo. Cần Playwright |
 | `python3 scripts/ref-palette.py <ảnh mẫu>` | Bảng màu từ ảnh mẫu kèm vai trò gợi ý (nền, chữ, nhấn); `--compare <ảnh bản dựng> --out <ảnh.png>` ghép hai ảnh cạnh nhau để chủ repo so. Cần Pillow |
 | `node scripts/site-check.cjs <thư mục website>` | Soát liên trang, không cần trình duyệt: liên kết gãy, trang không có đường vào, menu và footer lệch giữa các trang, trang thiếu CSS chung, tên trang khác chữ ở menu |
 
 `design-check` kết luận `FAIL` (có lỗi), `UNKNOWN` (lớp render hoặc brand chưa chạy được) hoặc `CHECKER_PASS`.
-`CHECKER_PASS` chưa phải "Đạt": lớp hành vi luôn `UNKNOWN` ở lệnh này, và vẫn phải mở ảnh, bấm thử luồng
-theo [`FLOW.md`](../../../FLOW.md); phần nhìn do chủ repo chấm khi xem ảnh. Các mục dưới đây mô tả từng checker khi cần chạy riêng.
+`CHECKER_PASS` chưa phải "Đạt": lớp hành vi (`landing-flow` cho web, `app-flow` cho app và desktop) chỉ bấm luồng
+chung, nên vẫn phải mở ảnh và bấm thử luồng riêng của sản phẩm theo [`FLOW.md`](../../../FLOW.md); phần nhìn do chủ repo chấm khi xem ảnh. Các mục dưới đây mô tả từng checker khi cần chạy riêng.
 
 Tài liệu ghi `python3`; máy nào lệnh đó bị chặn hoặc không có (thường gặp trên Windows) thì dùng lệnh
 `doctor` in ra, ví dụ `py -3 -X utf8 <script.py>`, hoặc đặt `UIUX_PYTHON`.

@@ -114,6 +114,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/tools/node_modules
         run: node --test scripts/tests/landing-flow.test.cjs
+      - name: App flow script (dead controls, confirm step, screen entry, Back)
+        env:
+          NODE_PATH: ${{ runner.temp }}/tools/node_modules
+        run: node --test scripts/tests/app-flow.test.cjs
       - name: Reference extractor (type, colour, layout, motion, quality fixes)
         env:
           NODE_PATH: ${{ runner.temp }}/tools/node_modules
