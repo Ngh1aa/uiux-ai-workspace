@@ -36,6 +36,7 @@ design-system/
 ├── examples/appointment-app/   three task-led mobile screens built only from the system
 ├── examples/money-app/         v0.2 finance reference: sheet, progress, skeleton, segmented filter
 ├── examples/gom-moc/           trial run of the client process: brief, brand.css, landing page, app screens
+├── examples/lo-men-tro/        one website brief built as two structurally different directions
 ├── starter/                    starter kit: placeholder brand layer, 8 mobile + 2 web screens, 6 desktop app shells, landing skeleton
 ├── contrast-pairs.json         79 declared foreground/background pairs, checked in both modes
 ├── scripts/                    build.py, validate.py, oklch-scale.py, check-brand.py, capture-example.cjs (Python stdlib, Node for browser checks)

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang chủ · Lò Men Tro</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="ban-xoay.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="top">
+  <a class="logo" href="#main">Lò Men Tro</a>
+  <nav class="menu" aria-label="Điều hướng chính">
+    <a href="#xuong">Xưởng</a>
+    <a href="#lop">Lớp học</a>
+    <a href="#dat-cho">Đặt chỗ</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 class="hero__title" id="hero-title">
+      <span class="ln" data-rise><span>Nặn một</span></span>
+      <span class="ln" data-rise><span>chiếc bát,</span></span>
+      <span class="ln ln--accent" data-rise><span>tráng men tro</span></span>
+      <span class="ln" data-rise><span>của riêng bạn</span></span>
+    </h1>
+    <div class="wheel" aria-hidden="true">
+      <div class="wheel__rings"></div>
+      <svg class="wheel__text" viewBox="0 0 400 400" data-spin="-0.05">
+        <defs><path id="vong" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
+        <text><textPath href="#vong" textLength="1085">Lò Men Tro &#8226; Lớp gốm cuối tuần &#8226; Ba Đình, Hà Nội &#8226; Sáu người một lớp &#8226;</textPath></text>
+      </svg>
+    </div>
+    <img class="wheel__img" data-spin="0.04" src="img/b9947bfa672b8742.jpg" alt="Hai bàn tay vuốt một chiếc bình trên bàn xoay" width="768" height="1024">
+    <div class="hero__foot">
+      <p class="hero__lead">Lớp gốm cuối tuần cho người chưa từng chạm vào đất. Bạn tự nặn, tự tráng men, hai tuần sau quay lại nhận bát.</p>
+      <a class="btn" href="#dat-cho">Đặt chỗ lớp gần nhất</a>
+    </div>
+  </section>
+
+  <section class="facts" id="xuong" aria-labelledby="xuong-title">
+    <h2 class="facts__title" id="xuong-title" data-reveal>Xưởng nhỏ, lò nhỏ</h2>
+    <p class="facts__text" data-reveal>Một thợ gốm đi cùng bạn từ lúc nhào đất tới lúc ra lò. Bát của bạn được nung cùng mẻ với bát của xưởng.</p>
+    <dl class="facts__nums">
+      <div data-reveal><dt>6</dt><dd>người mỗi lớp</dd></div>
+      <div data-reveal><dt>2</dt><dd>giờ cho buổi đầu</dd></div>
+      <div data-reveal><dt>14</dt><dd>ngày chờ ra lò</dd></div>
+    </dl>
+    <img class="facts__img" src="img/0c9b2fa4f623f229.jpg" alt="Kệ xưởng xếp bình, ấm và cốc chờ nung" width="1024" height="681" loading="lazy" data-reveal>
+  </section>
+
+  <section class="classes" id="lop" aria-labelledby="lop-title">
+    <h2 class="classes__title" id="lop-title" data-reveal>Lớp học</h2>
+    <ol class="rows">
+      <li><div class="row" data-reveal>
+        <span class="row__n" aria-hidden="true">01</span>
+        <span class="row__name">Nhập môn bàn xoay</span>
+        <span class="row__note">Ba buổi tối, làm xong hai chiếc bát và tráng men tro.</span>
+        <span class="row__price">1.200.000&nbsp;₫</span>
+        <img class="row__img" src="img/b9947bfa672b8742.jpg" alt="" width="768" height="1024" loading="lazy">
+      </div></li>
+      <li><div class="row" data-reveal>
+        <span class="row__n" aria-hidden="true">02</span>
+        <span class="row__name">Tráng men tro</span>
+        <span class="row__note">Một buổi chiều, tự pha men tro rồi tráng lên cốc đã nung sơ.</span>
+        <span class="row__price">450.000&nbsp;₫</span>
+        <img class="row__img" src="img/60c5d71f33765ee3.jpg" alt="" width="1024" height="686" loading="lazy">
+      </div></li>
+      <li><div class="row" data-reveal>
+        <span class="row__n" aria-hidden="true">03</span>
+        <span class="row__name">Nặn tay cho người mới</span>
+        <span class="row__note">Hai giờ, không cần bàn xoay, mang về một chiếc cốc.</span>
+        <span class="row__price">350.000&nbsp;₫</span>
+        <img class="row__img" src="img/170287ceb23a4533.jpg" alt="" width="1024" height="682" loading="lazy" style="object-position:70% 50%">
+      </div></li>
+      <li><div class="row" data-reveal>
+        <span class="row__n" aria-hidden="true">04</span>
+        <span class="row__name">Buổi đôi cuối tuần</span>
+        <span class="row__note">Hai người một bàn xoay, có trà và bánh.</span>
+        <span class="row__price">800.000&nbsp;₫</span>
+        <img class="row__img" src="img/553144e7947c8314.jpg" alt="" width="1024" height="768" loading="lazy">
+      </div></li>
+    </ol>
+  </section>
+
+  <section class="call" id="dat-cho" aria-labelledby="call-title">
+    <h2 class="call__title" id="call-title" data-reveal>Đất đã nhào sẵn, chỉ thiếu tay bạn</h2>
+    <a class="disc" href="tel:0912345678"><span>Gọi đặt chỗ</span></a>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav class="menu" aria-label="Điều hướng cuối trang">
+    <a href="#xuong">Xưởng</a>
+    <a href="#lop">Lớp học</a>
+    <a href="#dat-cho">Đặt chỗ</a>
+  </nav>
+  <address class="foot__addr">Ngõ 12 Phan Huy Ích, Ba Đình, Hà Nội<br><a href="tel:0912345678">0912 345 678</a></address>
+  <p class="foot__mark" aria-hidden="true">Lò Men Tro</p>
+</footer>
+<script src="motion.js"></script>
+</body>
+</html>
