@@ -20,6 +20,7 @@
  *   node scripts/find-photos.cjs "<nhãn hoặc câu tìm>" ... --out <dự án>/img/chon --brand <dự án>/brand.css
  *                                [--n 48] [--more] [--source unsplash|openimages]
  *                                [--orientation portrait|landscape]   (chỉ nguồn unsplash)
+ *                                [--theme light|dark]   (chấm ảnh theo bảng sáng hay bảng tối của brand.css)
  *   node scripts/find-photos.cjs --keep <id,id,...> --out <dự án>/img/chon
  *
  * Bước 1 tải tối đa --n ảnh vào --out, ghi:
@@ -50,7 +51,7 @@ const CLASSES = 'v7/oidv7-class-descriptions.csv';
 const SUBSETS = ['validation', 'test'];
 
 function parseArgs(argv) {
-  const opts = { labels: [], out: '', n: 48, more: false, keep: null, list: null, brand: '', source: '', orientation: '', cache: path.join(os.tmpdir(), 'find-photos-cache') };
+  const opts = { labels: [], out: '', n: 48, more: false, keep: null, list: null, brand: '', source: '', orientation: '', theme: 'light', cache: path.join(os.tmpdir(), 'find-photos-cache') };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--out') opts.out = argv[++i];
@@ -62,6 +63,7 @@ function parseArgs(argv) {
     else if (a === '--brand') opts.brand = argv[++i];
     else if (a === '--source') opts.source = argv[++i];
     else if (a === '--orientation') opts.orientation = argv[++i];
+    else if (a === '--theme') opts.theme = argv[++i] === 'dark' ? 'dark' : 'light';
     else opts.labels.push(a);
   }
   return opts;
@@ -185,10 +187,13 @@ const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360
 const warmth = (h, s) => Math.cos(((h - 40) * Math.PI) / 180) * Math.min(1, s * 2.5);
 
 /** Đọc màu nền trang và màu nhấn từ brand.css (khối :root đầu tiên, theo các var() lồng nhau). */
-function brandColors(css) {
-  const root = (String(css).match(/:root\s*\{([\s\S]*?)\}/) || [])[1] || '';
+function brandColors(css, theme = 'light') {
+  const src = String(css).replace(/\/\*[\s\S]*?\*\//g, '');
   const vars = new Map();
-  for (const m of root.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) vars.set(m[1], m[2].trim());
+  const read = (body) => { for (const m of String(body || '').matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) vars.set(m[1], m[2].trim()); };
+  read((src.match(/:root\s*\{([^}]*)\}/) || [])[1]);
+  // Bảng tối: khối :root[data-theme="dark"], không có thì khối :root trong @media (prefers-color-scheme: dark); ghi đè lên bảng sáng.
+  if (theme === 'dark') read((src.match(/:root\[data-theme=["']?dark["']?\]\s*\{([^}]*)\}/) || src.match(/prefers-color-scheme:\s*dark\s*\)\s*\{\s*:root[^{]*\{([^}]*)\}/) || [])[1]);
   const resolve = (name, depth = 0) => {
     const v = vars.get(name);
     if (!v || depth > 6) return null;
@@ -345,7 +350,8 @@ async function main(argv) {
       const left = r.hotlinked.filter((id) => pings[id]);
       if (!left.length) fs.rmSync(pingFile, { force: true });
       else fs.writeFileSync(pingFile, JSON.stringify(Object.fromEntries(left.map((id) => [id, pings[id]])), null, 2));
-      if (sent < todo.length || todo.length < r.hotlinked.length) pingFailed = true;
+      // Chỉ tính ảnh còn nợ trong file; ảnh đã báo ở lần chạy trước không còn trong file nên không làm lệnh lỗi.
+      if (left.length) pingFailed = true;
       if (pingFailed) console.error(`Chưa báo lượt chọn cho ${left.length} ảnh Unsplash (${key ? 'API không nhận hoặc thiếu ' + PINGS : 'thiếu UNSPLASH_ACCESS_KEY'}). Đặt khoá rồi chạy lại đúng lệnh --keep này trước khi dùng ảnh.`);
     }
     if (r.hotlinked.length) console.log(`${r.hotlinked.length} ảnh Unsplash: đã xoá bản xem thử; trong trang dùng link ở cột "Dùng trong src" của CREDITS.md và ghi tên tác giả.`);
@@ -357,7 +363,7 @@ async function main(argv) {
   if (!['unsplash', 'openimages'].includes(source)) { console.error('--source nhận unsplash hoặc openimages'); return 2; }
   let brand = null;
   if (opts.brand) {
-    try { brand = brandColors(fs.readFileSync(opts.brand, 'utf8')); } catch { /* báo ở dưới */ }
+    try { brand = brandColors(fs.readFileSync(opts.brand, 'utf8'), opts.theme); } catch { /* báo ở dưới */ }
     if (!brand) { console.error(`Không đọc được màu nền và màu nhấn từ ${opts.brand}`); return 2; }
   }
   if (source === 'unsplash' && !key) {

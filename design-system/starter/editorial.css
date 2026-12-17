@@ -126,7 +126,7 @@ img[data-img] { display: block; width: 100%; height: auto; object-fit: cover; ba
 .field { flex: 1 1 260px; display: grid; gap: 6px; }
 .field label { font-size: 14px; }
 .field input { width: 100%; min-height: 52px; padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--ed-ink); border-radius: 0; background: transparent; color: var(--ed-ink); font: 400 18px/1.4 var(--ed-font); }
-.field input:focus-visible { outline: 0; border-bottom: 2px solid var(--ed-accent); padding-bottom: 1px; }
+.field input:focus-visible { outline: 0; border-bottom: 2px solid var(--ds-border-focus, var(--ed-accent)); padding-bottom: 1px; }
 .field input[aria-invalid="true"] { border-bottom-color: var(--ed-error); }
 .field__error { font-size: 14px; color: var(--ed-error); }
 .result { display: grid; gap: 20px; justify-items: start; }
