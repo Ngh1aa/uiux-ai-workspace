@@ -16,12 +16,14 @@ trọng (như bỏ qua playbook ngành). Mười một bước dưới đây là
    có màn kết quả và chuyển động có bản tĩnh. Chỉ giữ phần brief yêu cầu. Khung không bắt buộc: phong cách khác
    xa bố cục của khung thì dựng từ trang trắng, vẫn giữ `data-flow-form` và `[data-result]` để bấm thử được.
 4. **Ghi năm dòng vào `DESIGN-NOTES.md`** trước khi dựng: nguồn phong cách (mẫu hoặc bộ gu), một ý tưởng của ngành thành hình
-   khối hoặc chuyển động, họ chữ, màu (nền, chữ, một màu nhấn), bo góc.
+   khối hoặc chuyển động, họ chữ, màu (nền, chữ, **một màu nhấn dùng chung cho cả trang**: nút chính, liên kết, focus đều lấy từ một
+   token, không mỗi chỗ một màu), bo góc.
 5. **Đổi `brand.css`** theo năm dòng đó, rồi chạy `python3 design-system/scripts/check-brand.py brand.css`.
 6. **Đặt ảnh thật vào mọi khung ảnh** trước khi chụp cho chủ repo. Trang toàn khung xám qua được checker nhưng
    không chấm được phần nhìn: ảnh quyết định phần lớn vẻ đẹp ([owner-picks](../foundations/owner-picks.md) mục 6).
-   Ảnh của khách trước; chưa có thì `node scripts/find-photos.cjs <nhãn tiếng Anh> --out <dự án>/img/chon`, **mở
-   `contact.png` ra xem**, chọn một bộ cùng ánh sáng và tông, `--keep` các ảnh đó, giao kèm `CREDITS.md`
+   Ảnh của khách trước; chưa có thì `node scripts/find-photos.cjs "<câu tìm>" --out <dự án>/img/chon --brand <dự án>/brand.css`
+   (ảnh miễn phí từ Unsplash hoặc Open Images, xếp theo mức hợp design system của dự án), **mở `contact.png` ra
+   xem**, chọn một bộ cùng ánh sáng, hợp bảng màu, giữ màu ảnh, `--keep` các ảnh đó, giao kèm `CREDITS.md`
    ([cách chọn](../foundations/illustration-and-imagery.md)). Chỉ để khung giữ chỗ khi chủ repo nói không dùng ảnh.
 7. **Hai hướng cho phần đầu trang** khi tự đề xuất phong cách: giữ nguyên phần dưới, đổi hero. Hai hướng phải
    khác cấu trúc, không chỉ khác màu. Làm sát một mẫu thì một hướng theo mẫu là đủ.

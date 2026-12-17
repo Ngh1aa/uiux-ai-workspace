@@ -4,8 +4,8 @@ Mở khi màn có ảnh hoặc cần thêm icon. Tách từ [`CRAFT.md`](../CRAF
 
 **Ảnh, theo thứ tự ưu tiên**
 1. Ảnh khách cung cấp. Hỏi trong brand brief (mục 8).
-2. Ảnh stock có giấy phép dùng thương mại (Unsplash, Pexels; máy dựng bị chặn hai trang này thì
-   `node scripts/find-photos.cjs`, ảnh Open Images CC BY 2.0). Ghi nguồn và tên tác giả trong ghi
+2. Ảnh stock miễn phí có giấy phép dùng thương mại, tìm bằng `node scripts/find-photos.cjs "<câu tìm>" --out <dự án>/img/chon --brand <dự án>/brand.css`
+   (Unsplash khi có `UNSPLASH_ACCESS_KEY`, không thì Open Images CC BY 2.0); ảnh xếp theo mức hợp design system. Ghi nguồn và tên tác giả trong ghi
    chú giao (`CREDITS.md`); không dùng ảnh có người nhận diện được trong ngữ cảnh nhạy cảm. Cách chọn một bộ ảnh
    cùng tông: [ảnh, minh hoạ và icon](illustration-and-imagery.md) mục 4.
 3. Khung giữ chỗ: khối màu bề mặt, đúng tỉ lệ ảnh thật; ảnh còn thiếu ghi trong phần bàn giao. Chỉ dùng khi chủ

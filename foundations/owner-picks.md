@@ -81,5 +81,5 @@ Chủ repo khen chuyển động, chê chữ, ảnh và màu. Rút ra:
 - **Hỏi hướng trước, dựng sau.** Bốn vòng đầu dựng theo phán đoán của agent rồi bị bỏ; một câu hỏi chọn trang mẫu ở
   đầu (§5 bước 0) đã tránh được việc đó.
 - **Kỹ thuật khi máy dựng không ra được mạng:** font tự host lấy từ npm (`@fontsource/<tên>`, chỉ subset
-  `latin` + `vietnamese` và các độ đậm dùng tới); ảnh lấy bằng `node scripts/find-photos.cjs` (Open Images, CC BY 2.0, tải được từ máy dựng), hoặc
-  ảnh Unsplash tải bằng một workflow GitHub Actions tạm commit vào nhánh rồi xoá workflow. Trang artifact không tải được ảnh từ host ngoài, nên ảnh phải nằm cùng trang.
+  `latin` + `vietnamese` và các độ đậm dùng tới); ảnh lấy bằng `node scripts/find-photos.cjs` (Unsplash khi có `UNSPLASH_ACCESS_KEY` và máy ra được
+  `api.unsplash.com`, `images.unsplash.com`; không thì Open Images, CC BY 2.0). Trang artifact không tải được ảnh từ host ngoài, nên ảnh phải nằm cùng trang.
