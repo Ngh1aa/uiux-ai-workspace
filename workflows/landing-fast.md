@@ -26,7 +26,10 @@ trọng (như bỏ qua playbook ngành). Mười một bước dưới đây là
    xem**, chọn một bộ cùng ánh sáng, hợp bảng màu, giữ màu ảnh, `--keep` các ảnh đó, giao kèm `CREDITS.md`
    ([cách chọn](../foundations/illustration-and-imagery.md)). Chỉ để khung giữ chỗ khi chủ repo nói không dùng ảnh.
 7. **Hai hướng cho phần đầu trang** khi tự đề xuất phong cách: giữ nguyên phần dưới, đổi hero. Hai hướng phải
-   khác cấu trúc, không chỉ khác màu. Làm sát một mẫu thì một hướng theo mẫu là đủ.
+   khác cấu trúc, không chỉ khác màu. Làm sát một mẫu thì một hướng theo mẫu là đủ. Khung đã thay chữ và ảnh
+   chưa phải một hướng: mỗi hướng qua ba phép thử ở mục website của
+   [SIGNATURE.md](../design-system/starter/SIGNATURE.md) trước khi chụp
+   ([mẫu hai hướng](../design-system/examples/lo-men-lam/README.md)).
 8. **Mỗi thứ bấm được dẫn tới chỗ thật.** Chưa có trang đích thì ghi trong ghi chú giao, không để `href="#"`.
 9. **Soát một lệnh:** `node scripts/design-check.cjs <trang.html> --kind web`. Lệnh soát nguồn, render ở bốn cỡ
    màn, thương hiệu và bấm thử thật (menu, Back, form có `data-flow-form`, giảm chuyển động).
