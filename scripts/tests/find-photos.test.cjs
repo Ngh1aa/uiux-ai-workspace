@@ -72,12 +72,20 @@ test('ảnh Unsplash dùng qua link: --keep xoá bản xem thử, giữ dòng ng
   const u = fp.fromUnsplash({ id: 'aB3-x_9', user: { name: 'Ann', links: { html: 'https://unsplash.com/@ann' } }, links: { html: 'https://unsplash.com/photos/aB3-x_9' }, urls: { raw: 'https://images.unsplash.com/photo-1?ixid=1', small: 'https://images.unsplash.com/photo-1?ixid=1&w=400' } });
   const local = { id: '0000000000000001', author: 'B', title: 'Bát', license: 'CC BY 2.0', landing: 'https://example.test/1' };
   for (const r of [u, local]) fs.writeFileSync(path.join(dir, `${r.id}.jpg`), 'x');
+  fs.writeFileSync(path.join(dir, 'hero.jpg'), 'ảnh của dự án, không do script tải');
   fs.writeFileSync(path.join(dir, 'CREDITS.md'), fp.credits([u, local]));
   const r = fp.keep(dir, ['aB3-x_9', '0000000000000001']);
   assert.deepEqual(r.kept.sort(), ['0000000000000001', 'aB3-x_9']);
   assert.deepEqual(r.hotlinked, ['aB3-x_9']);
-  assert.deepEqual(fs.readdirSync(dir).sort(), ['0000000000000001.jpg', 'CREDITS.md']);
+  assert.deepEqual(fs.readdirSync(dir).sort(), ['0000000000000001.jpg', 'CREDITS.md', 'hero.jpg']);
   assert.ok(fs.readFileSync(path.join(dir, 'CREDITS.md'), 'utf8').includes('images.unsplash.com/photo-1'));
+});
+
+test('CREDITS.md vô hiệu cú pháp Markdown trong tên tác giả; bảng ảnh có link hồ sơ tác giả', () => {
+  const u = fp.fromUnsplash({ id: 'q1', user: { name: 'Ann](https://xau.test) [x', links: { html: 'https://unsplash.com/@ann' } }, links: { html: 'https://unsplash.com/photos/q1' }, urls: { raw: 'https://images.unsplash.com/photo-2?ixid=1', small: 'https://images.unsplash.com/photo-2?w=400' } });
+  const md = fp.credits([u]);
+  assert.ok(!md.includes('](https://xau.test)'));
+  assert.match(fp.contactHtml([u]), /<a href="https:\/\/unsplash\.com\/@ann\?utm_source=uiux-ai-workspace&amp;utm_medium=referral">/);
 });
 
 test('bảng ảnh thoát ký tự HTML trong mô tả ảnh', () => {

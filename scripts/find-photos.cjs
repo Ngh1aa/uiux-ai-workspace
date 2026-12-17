@@ -106,10 +106,12 @@ function rank(hits, info, n) {
 }
 
 const escHtml = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PINGS = '.unsplash-download.json'; // id → download_location, giữ tới khi --keep báo xong
 const REFERRAL = 'utm_source=uiux-ai-workspace&utm_medium=referral';
 
 function credits(rows) {
-  const esc = (s) => String(s || '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
+  // Tên tác giả, tên ảnh là chữ của người lạ: bỏ dấu | và vô hiệu cú pháp Markdown, HTML để không chèn được link.
+  const esc = (s) => String(s || '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim().replace(/[\\`*_[\](){}<>#!~]/g, (c) => `\\${c}`);
   const lines = ['# Nguồn ảnh', '',
     'Giấy phép ghi ở từng dòng (CC BY 2.0: được dùng khi ghi tên tác giả; Unsplash License: dùng miễn phí, nên ghi tên tác giả).',
     'Ảnh kho đang giữ chỗ cho ảnh của khách. Giao file này kèm sản phẩm.',
@@ -124,7 +126,7 @@ function credits(rows) {
 }
 
 function contactHtml(rows) {
-  const cells = rows.map((r, i) => `<figure><img src="${escHtml(r.id)}.jpg" alt=""><figcaption><b>${i + 1}</b> ${escHtml(r.id)}<br>${escHtml(r.fit ? `hợp ${r.fit.score}: ${r.fit.why}` : (r.labels || []).join(', '))}${r.profile ? `<br>Ảnh: ${escHtml(r.author)}, Unsplash` : ''}</figcaption></figure>`).join('\n');
+  const cells = rows.map((r, i) => `<figure><img src="${escHtml(r.id)}.jpg" alt=""><figcaption><b>${i + 1}</b> ${escHtml(r.id)}<br>${escHtml(r.fit ? `hợp ${r.fit.score}: ${r.fit.why}` : (r.labels || []).join(', '))}${r.profile ? `<br>Ảnh: <a href="${escHtml(r.profile)}">${escHtml(r.author)}</a> trên <a href="https://unsplash.com/?${REFERRAL}">Unsplash</a>` : ''}</figcaption></figure>`).join('\n');
   return `<!doctype html><html lang="vi"><meta charset="utf-8"><title>Bảng ảnh</title>
 <style>body{margin:16px;font:12px/1.4 system-ui,sans-serif;background:#fff;color:#111}
 .g{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}figure{margin:0}
@@ -315,7 +317,8 @@ function keep(out, ids) {
   const kept = lines.filter((l) => { const m = l.match(/^\| ([\w-]+)\.jpg \|/); return !m || want.has(m[1]); });
   for (const f of fs.readdirSync(out)) {
     const m = f.match(/^([\w-]+)\.jpg$/);
-    if ((m && (!want.has(m[1]) || listed.get(m[1]))) || /^contact\.(html|png)$/.test(f)) fs.rmSync(path.join(out, f));
+    // Chỉ xoá file script đã tải (có dòng trong CREDITS.md); ảnh khác của dự án trong thư mục này giữ nguyên.
+    if ((m && listed.has(m[1]) && (!want.has(m[1]) || listed.get(m[1]))) || /^contact\.(html|png)$/.test(f)) fs.rmSync(path.join(out, f));
   }
   fs.writeFileSync(file, kept.join('\n'));
   const hotlinked = [...want].filter((id) => listed.get(id));
@@ -328,9 +331,18 @@ async function main(argv) {
     if (!opts.out) { console.error('Thiếu --out'); return 2; }
     const r = keep(opts.out, opts.keep);
     console.log(`Giữ ${r.kept.length} ảnh trong ${opts.out}; CREDITS.md đã rút gọn.${r.missing.length ? ` Không thấy: ${r.missing.join(', ')}` : ''}`);
-    const key = process.env.UNSPLASH_ACCESS_KEY || '';
-    // Unsplash yêu cầu báo một lượt "tải" khi ảnh được chọn dùng.
-    if (key) for (const id of r.hotlinked) { try { curlJson(`https://api.unsplash.com/photos/${encodeURIComponent(id)}/download`, key); } catch { /* không chặn việc chọn ảnh */ } }
+    // Unsplash yêu cầu gọi đúng link download_location API đã trả về khi một ảnh được chọn dùng.
+    if (r.hotlinked.length) {
+      const key = process.env.UNSPLASH_ACCESS_KEY || '';
+      const pingFile = path.join(opts.out, PINGS);
+      let pings = {};
+      try { pings = JSON.parse(fs.readFileSync(pingFile, 'utf8')); } catch { /* không có file: báo ở dưới */ }
+      const todo = r.hotlinked.filter((id) => /^https:\/\/api\.unsplash\.com\//.test(pings[id] || ''));
+      let sent = 0;
+      if (key) for (const id of todo) { try { curlJson(pings[id], key); sent += 1; } catch { /* báo ở dưới */ } }
+      if (sent === r.hotlinked.length) fs.rmSync(pingFile, { force: true });
+      else console.error(`Chưa báo lượt chọn cho ${r.hotlinked.length - sent} ảnh Unsplash (${key ? 'API không nhận hoặc thiếu ' + PINGS : 'thiếu UNSPLASH_ACCESS_KEY'}). Đặt khoá rồi chạy lại đúng lệnh --keep này trước khi dùng ảnh.`);
+    }
     if (r.hotlinked.length) console.log(`${r.hotlinked.length} ảnh Unsplash: đã xoá bản xem thử; trong trang dùng link ở cột "Dùng trong src" của CREDITS.md và ghi tên tác giả.`);
     return r.missing.length ? 1 : 0;
   }
@@ -402,6 +414,7 @@ async function main(argv) {
   }
   fs.writeFileSync(path.join(opts.out, 'CREDITS.md'), credits(ok));
   fs.writeFileSync(path.join(opts.out, 'contact.html'), contactHtml(ok));
+  if (source === 'unsplash') fs.writeFileSync(path.join(opts.out, PINGS), JSON.stringify(Object.fromEntries(ok.filter((r) => r.ping).map((r) => [r.id, r.ping]))));
   const shot = await screenshot(opts.out);
   console.log(`${ok.length} ảnh từ ${source}${total > ok.length ? ` (trong ${total} ảnh khớp)` : ''} ở ${opts.out}${fitted ? ', xếp theo mức hợp với design system' : ''}. Mở ${shot ? 'contact.png' : 'contact.html'} để xem và chọn, rồi chạy:`);
   console.log(`  node scripts/find-photos.cjs --keep <id,id,...> --out ${opts.out}`);
