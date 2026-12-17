@@ -21,7 +21,7 @@ trọng (như bỏ qua playbook ngành). Mười một bước dưới đây là
 5. **Đổi `brand.css`** theo năm dòng đó, rồi chạy `python3 design-system/scripts/check-brand.py brand.css`.
 6. **Đặt ảnh thật vào mọi khung ảnh** trước khi chụp cho chủ repo. Trang toàn khung xám qua được checker nhưng
    không chấm được phần nhìn: ảnh quyết định phần lớn vẻ đẹp ([owner-picks](../foundations/owner-picks.md) mục 6).
-   Ảnh của khách trước; chưa có thì `node scripts/find-photos.cjs "<câu tìm>" --out <dự án>/img/chon --brand brand.css`
+   Ảnh của khách trước; chưa có thì `node scripts/find-photos.cjs "<câu tìm>" --out <dự án>/img/chon --brand <dự án>/brand.css`
    (ảnh miễn phí từ Unsplash hoặc Open Images, xếp theo mức hợp design system của dự án), **mở `contact.png` ra
    xem**, chọn một bộ cùng ánh sáng, hợp bảng màu, giữ màu ảnh, `--keep` các ảnh đó, giao kèm `CREDITS.md`
    ([cách chọn](../foundations/illustration-and-imagery.md)). Chỉ để khung giữ chỗ khi chủ repo nói không dùng ảnh.
