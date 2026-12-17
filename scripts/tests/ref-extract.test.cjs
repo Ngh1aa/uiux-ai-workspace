@@ -84,3 +84,11 @@ test('ref-extract: đọc @keyframes, :hover và prefers-reduced-motion từ ch�
   assert.throws(() => ref.parseArgs(['a.html', 'b.html']), /một trang mẫu/);
   assert.throws(() => ref.parseArgs(['a.html', '--width', 'x']), /--width/);
 });
+
+test('ref-extract: trang mẫu trả về 404 thì báo lỗi, không báo MEASURED', async (t) => {
+  const http = require('node:http');
+  const server = http.createServer((req, res) => { res.writeHead(404, { 'content-type': 'text/html' }); res.end('<h1>Not found</h1>'); });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  await assert.rejects(ref.extract(`http://127.0.0.1:${server.address().port}/mau`, [390], ''), /HTTP 404/);
+});

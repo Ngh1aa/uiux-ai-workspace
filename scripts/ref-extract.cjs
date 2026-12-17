@@ -5,7 +5,10 @@
  * cần sửa khi dựng lại. Không tải ảnh, chữ hay mã của trang mẫu; chỉ ghi số đo và ảnh chụp để so.
  *
  * Dùng:
- *   node scripts/ref-extract.cjs <link | trang.html> [--out qa/ref] [--width 1440 --width 390]
+ *   node scripts/ref-extract.cjs <link | trang.html> [--out qa/ref] [--width 1440 --width 390] [--root <thư mục>]
+ *
+ * File cục bộ được phục vụ qua http từ thư mục chứa nó (lùi lên theo các đường dẫn ../ của trang). Trang dùng
+ * đường dẫn tuyệt đối kiểu /assets/site.css thì chỉ gốc website bằng --root.
  *
  * Ghi vào thư mục --out (mặc định qa/ref):
  *   ref.json        mọi số đo theo từng cỡ màn
@@ -32,11 +35,12 @@ const http = require('node:http');
 const { moduleRoots, findModule } = require('./doctor.cjs');
 
 function parseArgs(argv) {
-  const opts = { target: '', out: 'qa/ref', widths: [] };
+  const opts = { target: '', out: 'qa/ref', widths: [], root: '' };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--width') opts.widths.push(Number(argv[++i]));
     else if (arg === '--out') opts.out = argv[++i] || '';
+    else if (arg === '--root') opts.root = argv[++i] || '';
     else if (arg === '-h' || arg === '--help') opts.help = true;
     else if (arg.startsWith('--')) throw new Error(`không hiểu tuỳ chọn ${arg}`);
     else if (opts.target) throw new Error('chỉ nhận một trang mẫu mỗi lần chạy');
@@ -294,7 +298,9 @@ async function extractAt(browser, url, width, shot) {
   });
   try {
     // Ghi trạng thái ban đầu ngay khi có DOM, trước khi chuyển động vào trang kịp chạy.
-    await tab.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const response = await tab.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    // Trang lỗi hoặc trang chặn bot (403, 404, 5xx) không phải trang mẫu: không đo, không báo MEASURED.
+    if (response && response.status() >= 400) throw new Error(`trang mẫu trả về HTTP ${response.status()}; không đo trang lỗi. Xin chủ repo ảnh chụp và làm theo cột "Chỉ có ảnh"`);
     await tab.evaluate(markInitial);
     await tab.waitForLoadState('load', { timeout: 45000 }).catch(() => {});
     await tab.waitForTimeout(600);
@@ -359,7 +365,7 @@ function markdown(report) {
   return `${lines.join('\n')}\n`;
 }
 
-async function extract(target, widths, outDir) {
+async function extract(target, widths, outDir, siteRoot = '') {
   const playwright = loadPlaywright();
   if (!playwright) return { status: 'UNKNOWN', note: 'không có Playwright; chạy node scripts/doctor.cjs --install' };
   const isUrl = /^https?:\/\//i.test(target);
@@ -371,6 +377,10 @@ async function extract(target, widths, outDir) {
     const ups = Math.max(0, ...[...fs.readFileSync(file, 'utf8').matchAll(/(?:href|src)=["']((?:\.\.\/)+)/g)].map((m) => m[1].length / 3));
     let root = path.dirname(file);
     for (let i = 0; i < ups; i += 1) root = path.dirname(root);
+    if (siteRoot) {
+      root = path.resolve(siteRoot);
+      if (path.relative(root, file).startsWith('..')) throw new Error(`--root ${siteRoot} không chứa ${target}`);
+    }
     server = await serve(root);
     url = `http://127.0.0.1:${server.address().port}/${path.relative(root, file).split(path.sep).map(encodeURIComponent).join('/')}`;
   }
@@ -398,7 +408,7 @@ async function main(argv) {
     process.stdout.write(fs.readFileSync(__filename, 'utf8').split('*/')[0].replace(/^#!.*\n\/\*\*?/, '').replace(/^ \* ?/gm, ''));
     return opts.help ? 0 : 2;
   }
-  const report = await extract(opts.target, opts.widths, path.resolve(opts.out));
+  const report = await extract(opts.target, opts.widths, path.resolve(opts.out), opts.root);
   if (report.status === 'UNKNOWN') { console.error(`ref-extract: UNKNOWN (${report.note})`); return 2; }
   process.stdout.write(markdown(report));
   console.log(`Đã ghi ${path.join(opts.out, 'ref.md')}, ref.json và ${opts.widths.map((w) => `ref-${w}.png`).join(', ')}.`);

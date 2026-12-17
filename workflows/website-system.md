@@ -43,6 +43,9 @@ chú dự án có sẵn bảng sơ đồ trang. Menu của khung trỏ tới `#s
 (`lop-hoc.html`...) theo bảng sơ đồ trang, và thay mọi chữ `[trong ngoặc vuông]` (static-check báo `starter-left`
 khi còn sót). Form của khung (`editorial.js`) chịu được nhiều trường: `[data-result-<name>]` hiện giá trị ô cùng
 `name`, và liên kết `?<name>=<giá trị>` chọn sẵn ô đó, để nút "Đặt chỗ" của từng mục mở đúng mục.
+Thẻ sản phẩm của khung chưa có liên kết: bọc ảnh và tên bằng `<a>` tới trang chi tiết hoặc đúng mục trong trang
+danh sách (`flow-check` cảnh báo `item-no-link` khi thẻ có giá mà không bấm được, `same-target` khi mọi thẻ dẫn về
+cùng một chỗ).
 
 ## 4. Trang chủ trước, qua cổng duyệt hướng
 

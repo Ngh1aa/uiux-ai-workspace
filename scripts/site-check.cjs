@@ -14,6 +14,8 @@
  *   footer-mismatch   footer khác nhau giữa các trang
  *   shell-missing     trang thiếu <header> hoặc <footer> trong khi các trang khác có
  *   css-mismatch      trang thiếu một file CSS mà mọi trang khác đều nạp (nền chung bị tách)
+ *   param-missing     liên kết ?tên=giá-trị chọn sẵn một mục mà <select name="tên"> ở trang đích không có
+ *   current-wrong     menu đánh dấu aria-current="page" ở mục dẫn sang trang khác
  *
  * Cảnh báo:
  *   title-label       tên trang (h1 hoặc <title>) không chứa đúng chữ của mục menu trỏ tới nó (TASTE mục 5)
@@ -89,6 +91,8 @@ function readPage(file) {
     title: textOf(block(html, 'title') || ''),
     h1: textOf(block(html, 'h1') || ''),
     links: links(html),
+    selects: new Map([...html.matchAll(/<select\b([^>]*)>([\s\S]*?)<\/select>/gi)].map((m) => [attr(`<select${m[1]}>`, 'name'),
+      [...m[2].matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/gi)].map((o) => attr(`<option${o[1]}>`, 'value') ?? textOf(o[2]))]).filter(([name]) => name)),
     nav: navHtml === null ? null : links(navHtml),
     footer: footer === null ? null : links(footer),
     css: [...html.matchAll(/<link\b[^>]*>/gi)].filter((m) => /stylesheet/i.test(attr(m[0], 'rel') || '')).map((m) => attr(m[0], 'href')).filter(Boolean),
@@ -140,6 +144,12 @@ function check(files, { home = '' } = {}) {
       }
       if (to.hash && !target.ids.has(to.hash)) push(errors, 'link-broken', page, `"${link.label || link.href}" trỏ tới ${link.href}: trang đích không có id "${to.hash}"`);
       if (target.file !== page.file) inbound.set(target.file, inbound.get(target.file) + 1);
+      // Liên kết chọn sẵn một mục ở trang đích (?lop=...): mục đó phải có trong <select name> của trang đích.
+      const query = (link.href.split('#')[0].split('?')[1] || '');
+      for (const [name, value] of new URLSearchParams(query)) {
+        const options = target.selects.get(name);
+        if (options && !options.includes(value)) push(errors, 'param-missing', page, `"${link.label || link.href}" trỏ tới ${link.href}: trang đích không có lựa chọn "${value}" cho "${name}", người dùng sẽ mở nhầm mục`);
+      }
     }
     for (const [where, items] of [['header', page.nav], ['footer', page.footer]]) {
       for (const item of items || []) {
@@ -192,6 +202,10 @@ function check(files, { home = '' } = {}) {
       if (!page.nav) continue;
       const self = page.nav.some((item) => { const to = resolve(page.file, item.href); return to && to.file === page.file && !to.hash; });
       if (self && !page.nav.some((item) => item.current === 'page')) push(warnings, 'no-current', page, 'Menu không đánh dấu trang đang xem (aria-current="page")');
+      for (const item of page.nav.filter((x) => x.current === 'page')) {
+        const to = resolve(page.file, item.href);
+        if (to && to.file !== page.file) push(errors, 'current-wrong', page, `Menu đánh dấu "${item.label}" là trang đang xem, nhưng đây là trang khác`);
+      }
     }
   }
 

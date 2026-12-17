@@ -140,6 +140,25 @@ function checkHtml(html, { page = '<html>', mode, style = '' } = {}) {
       issue(warnings, 'no-entry', node, `#${node.attrs.id} chưa có đường vào khai báo trong file này; router, deep link hoặc file khác có thể hợp lệ.`);
     }
   });
+  // Nhóm mục lặp lại (thẻ sản phẩm, dòng lớp học...): từ ba phần tử con cùng thẻ, mỗi phần tử có tiêu đề riêng.
+  if (!gallery) for (const node of nodes) {
+    if (ancestor(node, n => ['header', 'footer', 'nav'].includes(n.tag) || has(n, 'hidden'))) continue;
+    const kids = node.children.filter(n => n.tag !== '#text' && !['script', 'style', 'template'].includes(n.tag));
+    if (kids.length < 3 || !kids.every(k => k.tag === kids[0].tag && (k.attrs.class || '') === (kids[0].attrs.class || ''))) continue;
+    const titles = kids.map(k => text(walk(k).find(n => /^h[1-6]$/.test(n.tag)) || { tag: '#text', value: '' }));
+    if (titles.some(t => !t) || new Set(titles).size < kids.length) continue;
+    const actions = kids.map(k => walk(k).filter(n => (n.tag === 'a' && has(n, 'href')) || n.tag === 'button' || ['button', 'link'].includes(n.attrs?.role)));
+    // same-target: mỗi mục có đúng một kiểu liên kết, và mọi mục dẫn tới cùng một đích (kể cả ?tham-số và #id).
+    const hrefs = actions.map(list => list.filter(n => n.tag === 'a').map(n => n.attrs.href.trim()));
+    if (hrefs.every(list => list.length > 0) && hrefs.every(list => list.join('|') === hrefs[0].join('|')) && !hrefs[0].every(h => /^(?:tel:|mailto:|https?:)/i.test(h))) {
+      issue(warnings, 'same-target', kids[0], `${kids.length} mục (“${titles[0].slice(0, 30)}”, “${titles[1].slice(0, 30)}”...) đều dẫn tới ${hrefs[0][0]}: người dùng không mở được đúng mục mình bấm. Thêm #id hoặc ?tham-số theo từng mục, hoặc ghi lý do giữ.`);
+    }
+    // item-no-link: mục có giá mà không có gì bấm được.
+    const priced = kids.every(k => /\d[\d.,]*\s?(?:₫|đ\b|vnd\b|\$|€)|(?:₫|\$|€)\s?\d/i.test(text(k)));
+    if (priced && actions.every(list => list.length === 0) && !ancestor(node, n => n.tag === 'a' || n.tag === 'button' || n.tag === 'form' || n.tag === 'table')) {
+      issue(warnings, 'item-no-link', kids[0], `${kids.length} mục có giá (“${titles[0].slice(0, 30)}”...) nhưng không mục nào bấm được: thẻ sản phẩm cần dẫn tới chi tiết, giỏ hàng hoặc đặt chỗ.`);
+    }
+  }
   for (const node of nodes) {
     if (['ul', 'ol'].includes(node.tag) || /(?:^|\s)app-list(?:\s|$)/.test(node.attrs.class || '')) {
       const rows = node.children.filter(n => n.tag !== '#text');
