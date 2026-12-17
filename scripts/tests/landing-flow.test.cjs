@@ -68,6 +68,7 @@ test('landing-flow: website nhiều trang thử Back qua trang khác; kết qu�
 <div data-result hidden><p>Đã giữ chỗ</p><a href="KET-QUA">Xem lớp khác</a></div>
 <script>
 const f = document.querySelector('form'), i = f.querySelector('input'), b = f.querySelector('button'), r = document.querySelector('[data-result]');
+addEventListener('pageshow', () => { b.disabled = !i.value; });
 i.addEventListener('input', () => { b.disabled = !i.value; i.removeAttribute('aria-invalid'); f.querySelector('p').hidden = true; });
 f.addEventListener('submit', (e) => { e.preventDefault();
   if (!/@.+\\./.test(i.value)) { i.setAttribute('aria-invalid', 'true'); f.querySelector('p').hidden = false; return; }
@@ -80,4 +81,40 @@ f.addEventListener('submit', (e) => { e.preventDefault();
   fs.writeFileSync(path.join(dir, 'dat-cho.html'), fs.readFileSync(path.join(dir, 'dat-cho.html'), 'utf8').replace('<a href="index.html">Xem lớp khác', '<a href="lop-hoc.html">Xem lớp khác'));
   const broken = await flow.check([path.join(dir, 'dat-cho.html')], [390]);
   assert.match(broken.results.find((r) => r.name === 'form dat-cho').note, /lop-hoc\.html không có/);
+});
+
+test('landing-flow: bắt href="#" trong nội dung, nút chết, form chưa khai, kết quả sai mục, gửi lặp và Back làm khoá nút', async (t) => {
+  const dir = fs.mkdtempSync(path.join(ROOT, 'scripts', 'tests', 'fixtures', 'tmp-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const page = ({ main = '', result = 'r.querySelector("[data-lop]").textContent = s.selectedOptions[0].textContent;', hide = 'f.hidden = true;', restore = 'addEventListener("pageshow", sync);', flow = ' data-flow-form="dat-cho"' }) => `<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>t</title></head><body><header><a href="#main">Trang chủ</a></header><main id="main">${main}
+<button type="button" id="mo">Xem lịch</button><p id="lich" hidden>Thứ bảy 12/12</p>
+<form${flow} novalidate><label for="s">Lớp</label><select id="s" name="lop"><option value="xoay">Bàn xoay</option><option value="ve">Vẽ lam</option></select>
+<label for="e">Email</label><input id="e" type="email" aria-describedby="e-err"><p id="e-err" role="alert" hidden>Email chưa đúng</p><button type="submit" disabled>Giữ chỗ</button></form>
+<div data-result hidden><p>Đã giữ chỗ</p><p data-lop></p></div></main>
+<script>
+const f = document.querySelector('form'), i = f.querySelector('input'), s = f.querySelector('select'), b = f.querySelector('[type=submit]'), r = document.querySelector('[data-result]');
+const sync = () => { b.disabled = !i.value; };
+${restore}
+document.getElementById('mo').addEventListener('click', () => { document.getElementById('lich').hidden = false; });
+i.addEventListener('input', () => { sync(); i.removeAttribute('aria-invalid'); f.querySelector('[role=alert]').hidden = true; });
+f.addEventListener('submit', (e) => { e.preventDefault();
+  if (!/@.+\\./.test(i.value)) { i.setAttribute('aria-invalid', 'true'); f.querySelector('[role=alert]').hidden = false; return; }
+  ${result} ${hide} r.hidden = false; });
+</script></body></html>`;
+  const run = async (opts) => {
+    fs.writeFileSync(path.join(dir, 'index.html'), page(opts));
+    const report = await flow.check([path.join(dir, 'index.html')], [390]);
+    return Object.fromEntries(report.results.map((r) => [r.name, `${r.status} ${r.note}`]));
+  };
+  const good = await run({});
+  for (const name of ['links', 'buttons', 'form dat-cho']) assert.match(good[name], /^PASS/, `${name}: ${good[name]}`);
+  assert.equal(good.form, undefined);
+
+  assert.match((await run({ main: '<a href="#">Xem lớp</a>' })).links, /^FAIL .*"Xem lớp"/);
+  assert.match((await run({ main: '<button type="button">Thêm vào giỏ</button>' })).buttons, /^FAIL .*"Thêm vào giỏ"/);
+  assert.match((await run({ flow: '' })).form, /^UNKNOWN 1 form chưa có data-flow-form/);
+  assert.match((await run({ result: 'r.querySelector("[data-lop]").textContent = s.options[0].textContent;' }))['form dat-cho'], /kết quả không nêu mục đã chọn "Vẽ lam"/);
+  assert.match((await run({ hide: '' }))['form dat-cho'], /gửi lặp/);
+  assert.match((await run({ restore: '' }))['form dat-cho'], /Back về form/);
 });

@@ -37,6 +37,8 @@
   const result = document.querySelector('[data-result]');
   const pad = (n) => String(n).padStart(2, '0');
 
+  // Back hoặc tải lại: trình duyệt điền lại ô sau khi script chạy.
+  addEventListener('pageshow', () => { button.disabled = input.value.trim() === ''; });
   input.addEventListener('input', () => {
     button.disabled = input.value.trim() === '';
     if (input.getAttribute('aria-invalid') === 'true') { input.removeAttribute('aria-invalid'); error.hidden = true; }

@@ -13,6 +13,11 @@
  *   form       mỗi <form data-flow-form>: nút gửi khoá khi trống; gửi giá trị sai thì hiện lỗi đúng trường,
  *              giữ chữ đã nhập; gửi giá trị đúng thì hiện [data-result]; nút trong kết quả đưa form về,
  *              hoặc liên kết trong kết quả dẫn tới trang có thật
+ *              Thêm: Back về form thì nút gửi không khoá khi ô còn chữ; form có <select> thì chọn mục cuối và
+ *              kết quả phải nêu đúng mục đó; gửi xong form không còn bấm gửi được lần nữa.
+ *              Form không có data-flow-form: UNKNOWN (chưa bấm thử).
+ *   links      liên kết trong <main> không là href="#" hay để trống
+ *   buttons    mỗi nút ngoài form (tối đa 8) bấm vào có tác dụng: DOM đổi, cuộn, chuyển trang hoặc mở hộp thoại
  *   reduce     bật giảm chuyển động thì mọi tiêu đề và đoạn chữ hiện ngay, không bị che
  *   overflow   không tràn ngang
  *   errors     không có lỗi JavaScript
@@ -184,13 +189,44 @@ async function runPage(browser, base, page, width) {
       const good = (await field.getAttribute('data-flow-valid')) ?? (SAMPLES[type] || [])[1] ?? 'x';
       await field.fill(good);
     }
+    // Ô chọn đối tượng (lớp, gói, chi nhánh): chọn mục cuối, không phải mục mặc định, rồi kiểm kết quả nêu đúng mục đó.
+    const picked = [];
+    const selects = form.locator('select');
+    for (let f = 0; f < await selects.count(); f += 1) {
+      const options = await selects.nth(f).locator('option:not([disabled])').evaluateAll((os) => os.filter((o) => o.value !== '').map((o) => ({ value: o.value, label: o.textContent.trim() })));
+      if (options.length < 2) continue;
+      const last = options[options.length - 1];
+      await selects.nth(f).selectOption(last.value);
+      picked.push(last);
+    }
     if (await submit.isDisabled()) issues.push('nút gửi khoá dù đã nhập đúng');
     else {
+      // Back về form: trình duyệt điền lại ô, nút gửi phải dùng được (không khoá khi ô còn chữ).
+      if (count) {
+        const here = tab.url();
+        await tab.goto('about:blank');
+        await tab.goBack({ waitUntil: 'load' });
+        await tab.waitForTimeout(300);
+        if (tab.url() === here && (await fields.first().inputValue()) && (await submit.isDisabled())) issues.push('Back về form: ô còn chữ nhưng nút gửi bị khoá');
+        for (let f = 0; f < count; f += 1) {
+          const field = fields.nth(f);
+          const type = (await field.getAttribute('type')) || 'text';
+          await field.fill((await field.getAttribute('data-flow-valid')) ?? (SAMPLES[type] || [])[1] ?? 'x');
+        }
+        for (let f = 0, n = 0; f < await selects.count() && n < picked.length; f += 1) {
+          if ((await selects.nth(f).locator('option:not([disabled])').count()) >= 2) { await selects.nth(f).selectOption(picked[n].value); n += 1; }
+        }
+      }
       await submit.click();
       await tab.waitForTimeout(300);
       const result = tab.locator('[data-result]:visible').first();
       if (!(await result.count())) issues.push('gửi đúng mà không hiện [data-result]');
       else {
+        const shown = (await result.innerText()).replace(/\s+/g, ' ');
+        for (const option of picked) {
+          if (!shown.includes(option.label.replace(/\s+/g, ' ')) && !shown.includes(option.value)) issues.push(`kết quả không nêu mục đã chọn "${option.label.slice(0, 40)}"`);
+        }
+        if ((await form.isVisible()) && !(await submit.isDisabled())) issues.push('gửi xong form vẫn mở và nút gửi vẫn bấm được (dễ gửi lặp)');
         const back = result.locator('button, a[href]').first();
         const href = (await back.count()) ? await back.getAttribute('href') : null;
         if (href && !href.startsWith('#') && !/^(?:[a-z]+:|\/\/)/i.test(href)) {
@@ -206,6 +242,53 @@ async function runPage(browser, base, page, width) {
     }
     add(name, issues.length ? 'FAIL' : 'PASS', issues.join('; '));
   }
+
+  // Form không khai data-flow-form thì chưa được bấm thử: nói rõ, không im lặng.
+  const untested = await tab.locator('form:not([data-flow-form])').count();
+  if (untested) add('form', 'UNKNOWN', `${untested} form chưa có data-flow-form nên chưa bấm thử; thêm thuộc tính này và [data-result]`);
+
+  // links: liên kết trong nội dung không được là href="#" hay để trống (TASTE mục 2).
+  const empty = await tab.locator('main a:visible, [role="main"] a:visible').evaluateAll((as) => as
+    .filter((a) => { const h = a.getAttribute('href'); return h === null || h.trim() === '' || h.trim() === '#' || /^javascript:/i.test(h); })
+    .map((a) => (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 40)));
+  add('links', empty.length ? 'FAIL' : 'PASS', empty.length ? `liên kết chưa dẫn tới đâu: ${[...new Set(empty)].slice(0, 5).map((x) => `"${x}"`).join(', ')}` : '');
+
+  // buttons: mỗi nút ngoài form bấm vào phải có tác dụng nhìn thấy được (DOM đổi, cuộn, chuyển trang, focus đổi).
+  const dead = [];
+  const buttons = tab.locator('main button:visible:not([disabled]):not([type="submit"]), main [role="button"]:visible:not([aria-disabled="true"])');
+  const total = Math.min(await buttons.count(), 8);
+  for (let i = 0; i < total; i += 1) {
+    await tab.goto(url, { waitUntil: 'load' });
+    const button = buttons.nth(i);
+    if (!(await button.count()) || !(await button.isVisible()) || (await button.evaluate((b) => !!b.closest('form')))) continue;
+    const label = ((await button.innerText()) || (await button.getAttribute('aria-label')) || '').trim().slice(0, 40);
+    // Tắt cuộn mượt trước khi đo, để cuộn tới nút không bị tính nhầm là tác dụng của cú bấm.
+    await tab.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+    await button.scrollIntoViewIfNeeded();
+    await tab.waitForTimeout(100);
+    await tab.evaluate(() => {
+      window.__flowChanged = false;
+      new MutationObserver(() => { window.__flowChanged = true; }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+      window.__flowState = [location.href, scrollX, scrollY, document.activeElement && document.activeElement !== document.body ? document.activeElement.outerHTML.slice(0, 80) : ''].join('|');
+      for (const type of ['copy', 'cut']) document.addEventListener(type, () => { window.__flowChanged = true; });
+    });
+    let dialog = false;
+    const onDialog = (d) => { dialog = true; d.dismiss().catch(() => {}); };
+    tab.on('dialog', onDialog);
+    const before = tab.url();
+    await button.click({ timeout: 3000 }).catch(() => {});
+    await tab.waitForTimeout(350);
+    tab.off('dialog', onDialog);
+    const changed = dialog || tab.url() !== before || await tab.evaluate(() => {
+      const el = document.activeElement;
+      // Focus chuyển sang chính nút vừa bấm không tính là tác dụng.
+      const state = [location.href, scrollX, scrollY, window.__flowState.split('|')[3]].join('|');
+      return window.__flowChanged || state !== window.__flowState || (el && el.tagName !== 'BUTTON' && el !== document.body && el.getAttribute('role') !== 'button');
+    }).catch(() => true);
+    if (!changed) dead.push(label || `nút thứ ${i + 1}`);
+  }
+  if (total) add('buttons', dead.length ? 'FAIL' : 'PASS', dead.length ? `bấm không có tác dụng: ${dead.map((x) => `"${x}"`).join(', ')}` : '');
+  if (total) await tab.goto(url, { waitUntil: 'load' });
 
   const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   add('overflow', overflow > 1 ? 'FAIL' : 'PASS', overflow > 1 ? `tràn ngang ${overflow}px` : '');

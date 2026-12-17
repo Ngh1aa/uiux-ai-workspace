@@ -126,3 +126,22 @@ test('không chọn bộ gu thì bỏ luật phong cách, vẫn giữ luật ch�
   assert.ok(has(plain, 'dead-link', 'errors'));
   assert.ok(has(checkHtml(html, { style: 'toi-gian' }), 'label-long'));
 });
+
+test('same-target và item-no-link: mục lặp lại phải mở đúng mục mình, mục có giá phải bấm được', () => {
+  const card = (name, href, price = '') => `<li class="c"><h3>${name}</h3>${price}${href ? `<a href="${href}">Đặt chỗ</a>` : ''}</li>`;
+  const plain = (html) => checkHtml(html);
+  const same = plain(`<main><ul>${['Lớp một', 'Lớp hai', 'Lớp ba'].map((n) => card(n, 'dat-cho.html')).join('')}</ul></main>`);
+  assert.ok(has(same, 'same-target'));
+  const own = plain(`<main><ul>${['mot', 'hai', 'ba'].map((n) => card(`Lớp ${n}`, `dat-cho.html?lop=${n}`)).join('')}</ul></main>`);
+  assert.ok(!has(own, 'same-target'));
+  const phone = plain(`<main><ul>${['Lớp một', 'Lớp hai', 'Lớp ba'].map((n) => card(n, 'tel:0912345678')).join('')}</ul></main>`);
+  assert.ok(!has(phone, 'same-target'));
+  const menu = plain(`<header><ul>${['Một', 'Hai', 'Ba'].map((n) => card(n, '#')).join('')}</ul></header>`);
+  assert.ok(!has(menu, 'same-target'));
+  const priced = plain(`<main><ul>${['Bát', 'Đĩa', 'Cốc'].map((n) => card(n, '', '<p>120.000 ₫</p>')).join('')}</ul></main>`);
+  assert.ok(has(priced, 'item-no-link'));
+  const noPrice = plain(`<main><ul>${['Bát', 'Đĩa', 'Cốc'].map((n) => card(n, '')).join('')}</ul></main>`);
+  assert.ok(!has(noPrice, 'item-no-link'));
+  const whole = plain(`<main><ul>${['Bát', 'Đĩa', 'Cốc'].map((n) => `<li class="c"><a href="sp.html?ten=${n}"><h3>${n}</h3><p>120.000 ₫</p></a></li>`).join('')}</ul></main>`);
+  assert.ok(!has(whole, 'item-no-link') && !has(whole, 'same-target'));
+});

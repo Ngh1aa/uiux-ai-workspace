@@ -248,6 +248,19 @@ test('site-check: trang thiếu header, thiếu CSS chung hoặc tự khai font 
   assert.throws(() => site.check([path.join(dir, 'index.html')]), /ít nhất hai trang/);
 });
 
+test('site-check: liên kết chọn sẵn mục không có ở trang đích và aria-current sai trang bị báo', (t) => {
+  const pick = '<form><select name="lop"><option value="xoay">Bàn xoay</option><option value="ve">Vẽ lam</option></select></form>';
+  const dir = sitePages(tmp(t), (shell) => ({
+    'index.html': shell(NAV.replace('href="index.html"', 'href="index.html" aria-current="page"'), { title: 'Đất Nung', h1: 'Đất Nung' }),
+    'lop-hoc.html': shell(NAV.replace('href="lien-he.html"', 'href="lien-he.html" aria-current="page"'), { title: 'Lớp học', h1: 'Lớp học',
+      extra: '<a href="lien-he.html?lop=ve">Đặt lớp vẽ</a><a href="lien-he.html?lop=nan-tay">Đặt lớp nặn</a><a href="lien-he.html?nguon=trang-lop">Hỏi thêm</a>' }),
+    'lien-he.html': shell(NAV.replace('href="lien-he.html"', 'href="lien-he.html" aria-current="page"'), { title: 'Liên hệ', h1: 'Liên hệ', extra: pick }),
+  }));
+  const report = site.check(site.collect([dir]));
+  assert.deepEqual(rules(report), ['param-missing@lop-hoc.html', 'current-wrong@lop-hoc.html']);
+  assert.match(report.errors[0].message, /nan-tay/);
+});
+
 test('design-check: loại web từ hai trang có thêm lớp liên trang', (t) => {
   const dir = sitePages(tmp(t), (shell) => ({
     'index.html': shell(NAV, { title: 'Đất Nung', h1: 'Đất Nung' }),

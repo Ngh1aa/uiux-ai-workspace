@@ -60,6 +60,8 @@
   });
   const sync = () => { if (button) button.disabled = gate.some((f) => f.value.trim() === ''); };
   sync();
+  // Back hoặc tải lại: trình duyệt điền lại ô sau khi script chạy, nên phải tính lại nút gửi.
+  addEventListener('pageshow', sync);
 
   fields.forEach((field) => field.addEventListener('input', () => {
     sync();
