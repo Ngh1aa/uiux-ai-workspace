@@ -56,10 +56,32 @@ test('ảnh có sắc màu nhấn và cùng nhiệt độ với nền xếp trê
   assert.match(clash.why, /lạc bảng màu/);
 });
 
-test('kết quả Unsplash đổi thành dòng ảnh có tác giả, giấy phép, link gốc và link tải cỡ 1600', () => {
-  const r = fp.fromUnsplash({ id: 'aB3-x_9', alt_description: 'hands on clay', user: { name: 'Ann' }, links: { html: 'https://unsplash.com/photos/aB3-x_9', download_location: 'https://api.unsplash.com/photos/aB3-x_9/download' }, urls: { raw: 'https://images.unsplash.com/photo-1?ixid=1' } });
+test('kết quả Unsplash đổi thành dòng ảnh có tác giả kèm link hồ sơ, giấy phép và link dùng trong trang', () => {
+  const r = fp.fromUnsplash({ id: 'aB3-x_9', alt_description: 'hands on clay', user: { name: 'Ann', links: { html: 'https://unsplash.com/@ann' } }, links: { html: 'https://unsplash.com/photos/aB3-x_9', download_location: 'https://api.unsplash.com/photos/aB3-x_9/download' }, urls: { raw: 'https://images.unsplash.com/photo-1?ixid=1', small: 'https://images.unsplash.com/photo-1?ixid=1&w=400' } });
   assert.equal(r.author, 'Ann');
   assert.match(r.license, /Unsplash License/);
-  assert.match(r.url, /^https:\/\/images\.unsplash\.com\/photo-1\?ixid=1&w=1600/);
-  assert.match(fp.credits([r]), /\| aB3-x_9\.jpg \| Ann \|/);
+  assert.match(r.hotlink, /^https:\/\/images\.unsplash\.com\/photo-1\?ixid=1&w=1600/);
+  assert.equal(r.url, 'https://images.unsplash.com/photo-1?ixid=1&w=400');
+  const md = fp.credits([r]);
+  assert.match(md, /\| aB3-x_9\.jpg \| \[Ann\]\(https:\/\/unsplash\.com\/@ann\?utm_source=uiux-ai-workspace&utm_medium=referral\) trên \[Unsplash\]/);
+  assert.ok(md.includes(r.hotlink));
+});
+
+test('ảnh Unsplash dùng qua link: --keep xoá bản xem thử, giữ dòng nguồn có link', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'photos-'));
+  const u = fp.fromUnsplash({ id: 'aB3-x_9', user: { name: 'Ann', links: { html: 'https://unsplash.com/@ann' } }, links: { html: 'https://unsplash.com/photos/aB3-x_9' }, urls: { raw: 'https://images.unsplash.com/photo-1?ixid=1', small: 'https://images.unsplash.com/photo-1?ixid=1&w=400' } });
+  const local = { id: '0000000000000001', author: 'B', title: 'Bát', license: 'CC BY 2.0', landing: 'https://example.test/1' };
+  for (const r of [u, local]) fs.writeFileSync(path.join(dir, `${r.id}.jpg`), 'x');
+  fs.writeFileSync(path.join(dir, 'CREDITS.md'), fp.credits([u, local]));
+  const r = fp.keep(dir, ['aB3-x_9', '0000000000000001']);
+  assert.deepEqual(r.kept.sort(), ['0000000000000001', 'aB3-x_9']);
+  assert.deepEqual(r.hotlinked, ['aB3-x_9']);
+  assert.deepEqual(fs.readdirSync(dir).sort(), ['0000000000000001.jpg', 'CREDITS.md']);
+  assert.ok(fs.readFileSync(path.join(dir, 'CREDITS.md'), 'utf8').includes('images.unsplash.com/photo-1'));
+});
+
+test('bảng ảnh thoát ký tự HTML trong mô tả ảnh', () => {
+  const html = fp.contactHtml([{ id: 'a1', labels: ['<script>alert(1)</script> "x"'] }]);
+  assert.ok(!html.includes('<script>alert'));
+  assert.ok(html.includes('&lt;script&gt;'));
 });

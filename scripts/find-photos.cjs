@@ -4,9 +4,12 @@
  * xếp ảnh theo mức hợp với design system của dự án (màu nền và màu nhấn trong brand.css).
  *
  * Hai nguồn:
- *   unsplash     Ảnh đẹp, cỡ lớn (Unsplash License: dùng miễn phí, nên ghi tên tác giả). Dùng khi có biến môi trường
- *                UNSPLASH_ACCESS_KEY (khoá miễn phí ở unsplash.com/developers) và máy ra được api.unsplash.com,
- *                images.unsplash.com. Tìm bằng câu chữ tiếng Anh tự do: "pottery wheel hands".
+ *   unsplash     Ảnh đẹp, cỡ lớn. Dùng khi có biến môi trường UNSPLASH_ACCESS_KEY (khoá miễn phí ở
+ *                unsplash.com/developers) và máy ra được api.unsplash.com, images.unsplash.com. Tìm bằng câu chữ
+ *                tiếng Anh tự do: "pottery wheel hands". Theo quy định API của Unsplash: trang dùng ảnh qua link
+ *                images.unsplash.com ghi trong CREDITS.md (cột "Dùng trong src"), KHÔNG chép file ảnh vào dự án;
+ *                ghi tên tác giả kèm link hồ sơ. File <id>.jpg tải về chỉ là bản xem thử cỡ nhỏ để chọn, --keep sẽ
+ *                xoá hết. Nơi xem bản mẫu không tải được ảnh từ host ngoài thì dùng openimages.
  *   openimages   Open Images (Google), ảnh Flickr CC BY 2.0 (được dùng khi ghi tên tác giả), ảnh nghiệp dư dài nhất
  *                1024 px. Không cần khoá; chạy được trên máy chỉ ra được storage.googleapis.com và *.amazonaws.com.
  *                Tìm bằng nhãn tiếng Anh có sẵn: "Pottery" "Potter's wheel".
@@ -15,7 +18,8 @@
  * Dùng:
  *   node scripts/find-photos.cjs --labels pott                      (openimages) liệt kê nhãn có chữ "pott"
  *   node scripts/find-photos.cjs "<nhãn hoặc câu tìm>" ... --out <dự án>/img/chon --brand <dự án>/brand.css
- *                                [--n 48] [--more] [--source unsplash|openimages] [--orientation portrait|landscape]
+ *                                [--n 48] [--more] [--source unsplash|openimages]
+ *                                [--orientation portrait|landscape]   (chỉ nguồn unsplash)
  *   node scripts/find-photos.cjs --keep <id,id,...> --out <dự án>/img/chon
  *
  * Bước 1 tải tối đa --n ảnh vào --out, ghi:
@@ -101,19 +105,26 @@ function rank(hits, info, n) {
     .map(([id, labels]) => ({ id, labels: [...labels], ...info.get(id) }));
 }
 
+const escHtml = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const REFERRAL = 'utm_source=uiux-ai-workspace&utm_medium=referral';
+
 function credits(rows) {
   const esc = (s) => String(s || '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
   const lines = ['# Nguồn ảnh', '',
     'Giấy phép ghi ở từng dòng (CC BY 2.0: được dùng khi ghi tên tác giả; Unsplash License: dùng miễn phí, nên ghi tên tác giả).',
     'Ảnh kho đang giữ chỗ cho ảnh của khách. Giao file này kèm sản phẩm.',
     'Ảnh đã cắt hoặc chỉnh tông thì ghi "đã chỉnh" ở cột cuối.', '',
-    '| File | Tác giả | Tên ảnh | Giấy phép | Trang gốc | Chỉnh sửa |', '|---|---|---|---|---|---|'];
-  for (const r of rows) lines.push(`| ${r.id}.jpg | ${esc(r.author)} | ${esc(r.title)} | ${esc(r.license)} | ${esc(r.landing)} | |`);
+    'Cột "Dùng trong src": ảnh Unsplash phải dùng qua đúng link này (không chép file vào dự án); ảnh khác dùng file cục bộ.', '',
+    '| File | Tác giả | Tên ảnh | Giấy phép | Trang gốc | Dùng trong src | Chỉnh sửa |', '|---|---|---|---|---|---|---|'];
+  for (const r of rows) {
+    const who = r.profile ? `[${esc(r.author)}](${r.profile}) trên [Unsplash](https://unsplash.com/?${REFERRAL})` : esc(r.author);
+    lines.push(`| ${r.id}.jpg | ${who} | ${esc(r.title)} | ${esc(r.license)} | ${esc(r.landing)} | ${r.hotlink ? esc(r.hotlink) : 'file cục bộ'} | |`);
+  }
   return `${lines.join('\n')}\n`;
 }
 
 function contactHtml(rows) {
-  const cells = rows.map((r, i) => `<figure><img src="${r.id}.jpg" alt=""><figcaption><b>${i + 1}</b> ${r.id}<br>${r.fit ? `hợp ${r.fit.score}: ${r.fit.why}` : (r.labels || []).join(', ')}</figcaption></figure>`).join('\n');
+  const cells = rows.map((r, i) => `<figure><img src="${escHtml(r.id)}.jpg" alt=""><figcaption><b>${i + 1}</b> ${escHtml(r.id)}<br>${escHtml(r.fit ? `hợp ${r.fit.score}: ${r.fit.why}` : (r.labels || []).join(', '))}${r.profile ? `<br>Ảnh: ${escHtml(r.author)}, Unsplash` : ''}</figcaption></figure>`).join('\n');
   return `<!doctype html><html lang="vi"><meta charset="utf-8"><title>Bảng ảnh</title>
 <style>body{margin:16px;font:12px/1.4 system-ui,sans-serif;background:#fff;color:#111}
 .g{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}figure{margin:0}
@@ -252,11 +263,22 @@ async function measure(out, ids, accentHue) {
 
 /** Đổi một kết quả của api.unsplash.com/search/photos thành dòng ảnh của script. */
 function fromUnsplash(p) {
+  const profile = p.user && p.user.links && p.user.links.html;
   return { id: p.id, labels: [p.alt_description || p.description || ''].filter(Boolean), author: p.user && p.user.name, title: p.alt_description || p.description || '',
-    license: 'Unsplash License (https://unsplash.com/license)', landing: p.links && p.links.html, url: p.urls && `${p.urls.raw}&w=1600&q=80&fm=jpg&fit=max`, ping: p.links && p.links.download_location };
+    license: 'Unsplash License (https://unsplash.com/license)', landing: p.links && p.links.html && `${p.links.html}?${REFERRAL}`,
+    profile: profile ? `${profile}?${REFERRAL}` : '',
+    hotlink: p.urls && `${p.urls.raw}&w=1600&q=80&fm=jpg&fit=max`, // link dùng trong trang
+    url: p.urls && p.urls.small, // bản xem thử cỡ nhỏ, chỉ để chọn và đo màu
+    ping: p.links && p.links.download_location };
 }
+/** Khoá đi qua stdin (curl -K -), không nằm trong tham số dòng lệnh; lỗi không in lại lệnh. */
 function curlJson(url, key) {
-  return JSON.parse(execFileSync('curl', ['-fsSL', '--max-time', '60', '-H', `Authorization: Client-ID ${key}`, '-H', 'Accept-Version: v1', url], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 }));
+  let out;
+  try {
+    out = execFileSync('curl', ['-fsSL', '--max-time', '60', '-K', '-', '-H', 'Accept-Version: v1', url],
+      { input: `header = "Authorization: Client-ID ${String(key).replace(/["\\\n\r]/g, '')}"\n`, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], maxBuffer: 1 << 26 });
+  } catch (e) { throw new Error(`curl thoát mã ${e.status == null ? '?' : e.status} (22: API từ chối, kiểm tra khoá và hạn mức; 6, 7: không ra được mạng)`); }
+  return JSON.parse(out);
 }
 function searchUnsplash(opts, key) {
   const rows = []; const seen = new Set();
@@ -288,14 +310,16 @@ function keep(out, ids) {
   const file = path.join(out, 'CREDITS.md');
   const want = new Set(ids.map((s) => s.replace(/\.jpg$/, '')));
   const lines = fs.readFileSync(file, 'utf8').split('\n');
+  const listed = new Map(); // id → dòng là ảnh Unsplash (dùng qua link, không giữ file)
+  for (const l of lines) { const m = l.match(/^\| ([\w-]+)\.jpg \|/); if (m) listed.set(m[1], /images\.unsplash\.com/.test(l)); }
   const kept = lines.filter((l) => { const m = l.match(/^\| ([\w-]+)\.jpg \|/); return !m || want.has(m[1]); });
   for (const f of fs.readdirSync(out)) {
     const m = f.match(/^([\w-]+)\.jpg$/);
-    if ((m && !want.has(m[1])) || /^contact\.(html|png)$/.test(f)) fs.rmSync(path.join(out, f));
+    if ((m && (!want.has(m[1]) || listed.get(m[1]))) || /^contact\.(html|png)$/.test(f)) fs.rmSync(path.join(out, f));
   }
   fs.writeFileSync(file, kept.join('\n'));
-  const have = new Set(fs.readdirSync(out).map((f) => f.replace(/\.jpg$/, '')));
-  return { kept: [...want].filter((id) => have.has(id)), missing: [...want].filter((id) => !have.has(id)) };
+  const hotlinked = [...want].filter((id) => listed.get(id));
+  return { kept: [...want].filter((id) => listed.has(id)), missing: [...want].filter((id) => !listed.has(id)), hotlinked };
 }
 
 async function main(argv) {
@@ -304,6 +328,10 @@ async function main(argv) {
     if (!opts.out) { console.error('Thiếu --out'); return 2; }
     const r = keep(opts.out, opts.keep);
     console.log(`Giữ ${r.kept.length} ảnh trong ${opts.out}; CREDITS.md đã rút gọn.${r.missing.length ? ` Không thấy: ${r.missing.join(', ')}` : ''}`);
+    const key = process.env.UNSPLASH_ACCESS_KEY || '';
+    // Unsplash yêu cầu báo một lượt "tải" khi ảnh được chọn dùng.
+    if (key) for (const id of r.hotlinked) { try { curlJson(`https://api.unsplash.com/photos/${encodeURIComponent(id)}/download`, key); } catch { /* không chặn việc chọn ảnh */ } }
+    if (r.hotlinked.length) console.log(`${r.hotlinked.length} ảnh Unsplash: đã xoá bản xem thử; trong trang dùng link ở cột "Dùng trong src" của CREDITS.md và ghi tên tác giả.`);
     return r.missing.length ? 1 : 0;
   }
   const key = process.env.UNSPLASH_ACCESS_KEY || '';
@@ -322,7 +350,7 @@ async function main(argv) {
   let rows = []; let total = 0;
   if (source === 'unsplash') {
     if (!opts.labels.length || !opts.out) { console.error('Dùng: find-photos.cjs "<câu tìm>" --out <thư mục> [--brand brand.css]'); return 2; }
-    try { rows = searchUnsplash(opts, key); total = rows.length; } catch (e) { console.error(`Không tìm được trên Unsplash: ${e.message.split('\n')[0]}`); return 2; }
+    try { rows = searchUnsplash(opts, key); total = rows.length; } catch (e) { console.error(`Không tìm được trên Unsplash: ${e.message}`); return 2; }
   } else {
     let classes;
     try { classes = await loadClasses(opts.cache); } catch (e) { console.error(`Không tải được danh sách nhãn: ${e.message}`); return 2; }
@@ -333,6 +361,7 @@ async function main(argv) {
       return hit.length ? 0 : 1;
     }
     if (!opts.labels.length || !opts.out) { console.error('Dùng: find-photos.cjs <nhãn...> --out <thư mục> [--brand brand.css] | --labels <chữ> | --keep <id,...> --out <thư mục>'); return 2; }
+    if (opts.orientation) console.error('--orientation chỉ áp dụng cho nguồn unsplash; Open Images không lọc theo chiều ảnh.');
     const { found, missing } = matchLabels(classes, opts.labels);
     if (missing.length) console.error(`Không có nhãn: ${missing.join(', ')} (xem --labels <chữ>)`);
     if (!found.size) return 1;
@@ -360,7 +389,6 @@ async function main(argv) {
   for (const r of rows) {
     try {
       download(r.url, path.join(opts.out, `${r.id}.jpg`)); ok.push(r);
-      if (r.ping) { try { curlJson(r.ping, key); } catch { /* Unsplash yêu cầu báo lượt tải; lỗi thì bỏ qua */ } }
     } catch { /* ảnh đã bị gỡ: bỏ qua */ }
   }
   if (!ok.length) { console.error('Có ảnh khớp nhưng không tải được ảnh nào.'); return 1; }
@@ -377,6 +405,7 @@ async function main(argv) {
   const shot = await screenshot(opts.out);
   console.log(`${ok.length} ảnh từ ${source}${total > ok.length ? ` (trong ${total} ảnh khớp)` : ''} ở ${opts.out}${fitted ? ', xếp theo mức hợp với design system' : ''}. Mở ${shot ? 'contact.png' : 'contact.html'} để xem và chọn, rồi chạy:`);
   console.log(`  node scripts/find-photos.cjs --keep <id,id,...> --out ${opts.out}`);
+  if (source === 'unsplash') console.log('Ảnh Unsplash: file tải về chỉ là bản xem thử; trang dùng link trong CREDITS.md, ghi tên tác giả kèm link hồ sơ.');
   return 0;
 }
 

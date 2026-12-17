@@ -46,6 +46,9 @@ chụp, và trang chỉ có khối màu thì không chấm được ([owner-pick
    17/12/2026); ảnh lạc tông thì tìm ảnh khác.
 4. Cắt theo khung bằng `object-fit: cover` và `object-position`; chủ thể không bị cắt mất phần chính ở 390 px.
 5. `--keep <id,...>` để xoá ảnh không dùng; `CREDITS.md` (tác giả, giấy phép, link gốc) giao kèm sản phẩm.
+   Ảnh Unsplash lấy qua API phải dùng **qua link** `images.unsplash.com` ghi ở cột "Dùng trong src" của `CREDITS.md`,
+   không chép file vào dự án, và ghi tên tác giả kèm link hồ sơ (quy định API của Unsplash); `--keep` tự xoá bản
+   xem thử. Nơi xem bản mẫu không tải được ảnh từ host ngoài thì dùng nguồn Open Images (`--source openimages`).
    Trong phần bàn giao ghi rõ đây là ảnh kho giữ chỗ cho ảnh của khách, **không ghi chú trên màn**.
 
 Không dùng ảnh kho làm bằng chứng (ảnh "khách hàng", "đội ngũ", "sản phẩm của xưởng" trông như thật), không ảnh AI
