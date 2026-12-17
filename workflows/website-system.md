@@ -11,7 +11,9 @@ Thứ tự dưới đây là bắt buộc. Lý do: lỗi đắt nhất của web
 
 Hỏi một lượt, rồi dừng chờ trả lời. Hai câu đầu chặn phần thị giác; các câu sau thiếu thì ghi giả định.
 
-1. Có được dùng ảnh thật không? Ảnh của khách, hay ảnh kho làm chỗ giữ?
+1. Có được dùng ảnh thật không? Ảnh của khách, hay ảnh kho làm chỗ giữ? Chưa có ảnh của khách (hoặc không ai trả
+   lời) thì dùng ảnh kho có giấy phép qua `node scripts/find-photos.cjs`, không giao khung xám: xem
+   [landing-fast](landing-fast.md) bước 6.
 2. Phong cách lấy từ đâu: mẫu (link hoặc ảnh, theo [from-reference](from-reference.md)), một [bộ gu](../foundations/styles/README.md), hay để mình gợi ý?
 3. Website gồm những trang nào, trang nào quan trọng nhất?
 4. Nội dung thật đã có chưa (chữ, giá, địa chỉ, sản phẩm)? Brand brief đã có chưa?

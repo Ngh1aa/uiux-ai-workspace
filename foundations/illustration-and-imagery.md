@@ -28,8 +28,27 @@ tỉ lệ cố định), mức chi tiết (bằng nhau ở cùng cỡ). Hoạ ti
 
 ## 4. Khi chưa có ảnh thật
 
-Dùng khối nền đúng tỉ lệ từ token `media`, không ảnh stock lạc tông, không ảnh AI cho người thật hay bằng chứng.
-Ghi ảnh còn thiếu ("thao tác vuốt gốm, 4:3", asset `MISSING`) **trong phần bàn giao, không ghi chú trên màn**.
+Website và landing: đặt ảnh kho có giấy phép làm chỗ giữ, không giao khung xám. Chủ repo chấm phần nhìn qua ảnh
+chụp, và trang chỉ có khối màu thì không chấm được ([owner-picks](owner-picks.md) mục 6).
+
+1. Tìm: `node scripts/find-photos.cjs --labels <chữ>` để xem nhãn, rồi
+   `node scripts/find-photos.cjs "<nhãn>" "<nhãn>" --out <dự án>/img/chon`. Nguồn là Open Images (ảnh Flickr, CC BY
+   2.0), tải được cả trên máy dựng bị chặn Unsplash và Pexels. Máy ra được mạng thì Unsplash, Pexels cũng được.
+2. **Mở `contact.png` ra xem rồi mới chọn.** Đây là ảnh nghiệp dư, phần lớn không dùng được. Giữ ảnh có: một chủ
+   thể rõ, nền gọn, ánh sáng mềm, không chữ hay nhãn giá trong khung, đủ lớn cho khung sẽ đặt (ảnh dài 1024 px:
+   tối đa nửa bề ngang màn 1440). Ưu tiên cận cảnh bàn tay, vật liệu, sản phẩm; tránh ảnh trưng bày bảo tàng,
+   ảnh chụp có đèn flash, ảnh có mặt người nhận ra được.
+3. Chọn **một bộ**, không chọn từng ảnh: cùng hướng sáng, cùng nhiệt độ màu, cùng độ gần. Bộ ảnh nhiều nguồn vẫn
+   lệch tông thì đưa cả bộ về một tông bằng `--ed-photo-filter` trong `brand.css` (đen trắng, hoặc giảm bão hoà),
+   và để màu của trang đến từ một màu nhấn. Ghi lựa chọn này trong ghi chú giao để chủ repo quyết.
+4. Cắt theo khung bằng `object-fit: cover` và `object-position`; chủ thể không bị cắt mất phần chính ở 390 px.
+5. `--keep <id,...>` để xoá ảnh không dùng; `CREDITS.md` (tác giả, giấy phép, link gốc) giao kèm sản phẩm.
+   Trong phần bàn giao ghi rõ đây là ảnh kho giữ chỗ cho ảnh của khách, **không ghi chú trên màn**.
+
+Không dùng ảnh kho làm bằng chứng (ảnh "khách hàng", "đội ngũ", "sản phẩm của xưởng" trông như thật), không ảnh AI
+cho người thật hay bằng chứng. Chủ repo nói không dùng ảnh, hoặc không tìm được bộ ảnh hợp tông: dùng khối nền
+đúng tỉ lệ từ token `media` và ghi ảnh còn thiếu ("thao tác vuốt gốm, 4:3", asset `MISSING`) trong phần bàn giao.
+Màn app và quản trị: khối nền đúng tỉ lệ là đủ khi ảnh không phải nội dung chính.
 
 ## 5. Icon
 
