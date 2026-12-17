@@ -229,10 +229,15 @@ async function runPage(browser, base, page, width) {
         if ((await form.isVisible()) && !(await submit.isDisabled())) issues.push('gửi xong form vẫn mở và nút gửi vẫn bấm được (dễ gửi lặp)');
         const back = result.locator('button, a[href]').first();
         const href = (await back.count()) ? await back.getAttribute('href') : null;
-        if (href && !href.startsWith('#') && !/^(?:[a-z]+:|\/\/)/i.test(href)) {
-          // Kết quả dẫn sang trang khác (ví dụ "Xem lớp khác"): chỉ cần trang đích có thật.
-          const file = path.resolve(path.dirname(path.resolve(base.root, page)), href.split('#')[0].split('?')[0]);
-          if (!fs.existsSync(file)) issues.push(`liên kết trong kết quả trỏ tới ${href} không có`);
+        if (href !== null) {
+          // Kết quả có liên kết (ví dụ "Xem lớp khác"): là điều hướng, chỉ cần đích có thật; không đòi đưa form về.
+          if (href.trim() === '' || href.trim() === '#') issues.push('liên kết trong kết quả là href="#"');
+          else if (href.startsWith('#')) {
+            if (!(await tab.evaluate((x) => !!document.getElementById(x), decodeURIComponent(href.slice(1))))) issues.push(`liên kết trong kết quả trỏ tới ${href} không có`);
+          } else if (!/^(?:[a-z]+:|\/\/)/i.test(href)) {
+            const file = path.resolve(path.dirname(path.resolve(base.root, page)), href.split('#')[0].split('?')[0]);
+            if (!fs.existsSync(file)) issues.push(`liên kết trong kết quả trỏ tới ${href} không có`);
+          }
         } else if (await back.count()) {
           await back.click();
           await tab.waitForTimeout(200);

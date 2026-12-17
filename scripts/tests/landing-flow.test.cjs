@@ -117,4 +117,11 @@ f.addEventListener('submit', (e) => { e.preventDefault();
   assert.match((await run({ result: 'r.querySelector("[data-lop]").textContent = s.options[0].textContent;' }))['form dat-cho'], /kết quả không nêu mục đã chọn "Vẽ lam"/);
   assert.match((await run({ hide: '' }))['form dat-cho'], /gửi lặp/);
   assert.match((await run({ restore: '' }))['form dat-cho'], /Back về form/);
+
+  // Liên kết #id có thật trong màn kết quả là điều hướng, không bị đòi đưa form về.
+  const withLink = (href) => page({}).replace('<p data-lop></p></div>', `<p data-lop></p><a href="${href}">Xem lịch</a></div>`);
+  fs.writeFileSync(path.join(dir, 'index.html'), withLink('#main'));
+  assert.equal((await flow.check([path.join(dir, 'index.html')], [390])).results.find((r) => r.name === 'form dat-cho').status, 'PASS');
+  fs.writeFileSync(path.join(dir, 'index.html'), withLink('#khong-co'));
+  assert.match((await flow.check([path.join(dir, 'index.html')], [390])).results.find((r) => r.name === 'form dat-cho').note, /#khong-co không có/);
 });

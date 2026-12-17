@@ -48,6 +48,8 @@
   const PATTERNS = { email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, tel: /^[0-9 +().-]{9,}$/ };
   const valid = (field) => {
     const value = field.value.trim();
+    // Ô không bắt buộc để trống là hợp lệ; ô duy nhất của form thì luôn phải nhập (nút gửi đã khoá khi trống).
+    if (value === '' && !field.required && gate.length && !gate.includes(field)) return true;
     if (PATTERNS[field.type]) return PATTERNS[field.type].test(value);
     return field.checkValidity();
   };
@@ -56,7 +58,8 @@
   const params = new URLSearchParams(location.search);
   fields.forEach((field) => {
     const wanted = field.name && params.get(field.name);
-    if (wanted && (field.tagName !== 'SELECT' || [...field.options].some((o) => o.value === wanted))) field.value = wanted;
+    if (!wanted) return;
+    if (field.type === 'radio' || field.type === 'checkbox') { if (field.value === wanted) field.checked = true; } else if (field.tagName !== 'SELECT' || [...field.options].some((o) => o.value === wanted)) field.value = wanted;
   });
   const sync = () => { if (button) button.disabled = gate.some((f) => f.value.trim() === ''); };
   sync();
@@ -82,7 +85,9 @@
     if (wrong.length) { wrong[0].focus(); return; }
     if (!result) return;
     fields.forEach((field) => {
-      const slot = field.name && result.querySelector(`[data-result-${field.name}]`);
+      // Tên ô có thể chứa ký tự không hợp lệ trong selector (topics[]): so tên thuộc tính, không dựng selector.
+      if (!field.name || ((field.type === 'radio' || field.type === 'checkbox') && !field.checked)) return;
+      const slot = [...result.querySelectorAll('*')].find((el) => el.hasAttribute(`data-result-${field.name}`.toLowerCase()));
       if (slot) slot.textContent = display(field);
     });
     const now = new Date();
