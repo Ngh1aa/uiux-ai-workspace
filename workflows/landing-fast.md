@@ -5,7 +5,7 @@ trạng thái của cỡ M; các luật trong [TASTE.md](../TASTE.md) vẫn gi�
 [website-system.md](website-system.md).
 
 Lý do có đường này: quy trình M đầy đủ quá nặng cho một trang, agent hay cắt bớt và cắt nhầm đúng bước quan
-trọng (như bỏ qua playbook ngành). Mười bước dưới đây là phần không được cắt.
+trọng (như bỏ qua playbook ngành). Mười một bước dưới đây là phần không được cắt.
 
 1. **Hỏi một lượt rồi chờ:** có ảnh thật không; phong cách lấy từ đâu (mẫu theo [from-reference](from-reference.md),
    một [bộ gu](../foundations/styles/README.md), hay để mình gợi ý); trang gồm những phần nào; nội dung thật hay mẫu.
@@ -18,11 +18,16 @@ trọng (như bỏ qua playbook ngành). Mười bước dưới đây là phầ
 4. **Ghi năm dòng vào `DESIGN-NOTES.md`** trước khi dựng: nguồn phong cách (mẫu hoặc bộ gu), một ý tưởng của ngành thành hình
    khối hoặc chuyển động, họ chữ, màu (nền, chữ, một màu nhấn), bo góc.
 5. **Đổi `brand.css`** theo năm dòng đó, rồi chạy `python3 design-system/scripts/check-brand.py brand.css`.
-6. **Hai hướng cho phần đầu trang** khi tự đề xuất phong cách: giữ nguyên phần dưới, đổi hero. Hai hướng phải
+6. **Đặt ảnh thật vào mọi khung ảnh** trước khi chụp cho chủ repo. Trang toàn khung xám qua được checker nhưng
+   không chấm được phần nhìn: ảnh quyết định phần lớn vẻ đẹp ([owner-picks](../foundations/owner-picks.md) mục 6).
+   Ảnh của khách trước; chưa có thì `node scripts/find-photos.cjs <nhãn tiếng Anh> --out <dự án>/img/chon`, **mở
+   `contact.png` ra xem**, chọn một bộ cùng ánh sáng và tông, `--keep` các ảnh đó, giao kèm `CREDITS.md`
+   ([cách chọn](../foundations/illustration-and-imagery.md)). Chỉ để khung giữ chỗ khi chủ repo nói không dùng ảnh.
+7. **Hai hướng cho phần đầu trang** khi tự đề xuất phong cách: giữ nguyên phần dưới, đổi hero. Hai hướng phải
    khác cấu trúc, không chỉ khác màu. Làm sát một mẫu thì một hướng theo mẫu là đủ.
-7. **Mỗi thứ bấm được dẫn tới chỗ thật.** Chưa có trang đích thì ghi trong ghi chú giao, không để `href="#"`.
-8. **Soát một lệnh:** `node scripts/design-check.cjs <trang.html> --kind web`. Lệnh soát nguồn, render ở bốn cỡ
+8. **Mỗi thứ bấm được dẫn tới chỗ thật.** Chưa có trang đích thì ghi trong ghi chú giao, không để `href="#"`.
+9. **Soát một lệnh:** `node scripts/design-check.cjs <trang.html> --kind web`. Lệnh soát nguồn, render ở bốn cỡ
    màn, thương hiệu và bấm thử thật (menu, Back, form có `data-flow-form`, giảm chuyển động).
-9. **Mở ảnh** 390 và 1440 px, sáng và tối, đối chiếu TASTE và phong cách đã chọn.
-10. **Giao:** ảnh hai hướng, link bản bấm được, lỗi đã soát, điều chưa kiểm (`UNKNOWN`), dữ liệu mẫu và ảnh
-    còn thiếu. Phần nhìn ghi `CHƯA DUYỆT`; chủ repo chọn hướng và chấm.
+10. **Mở ảnh** 390 và 1440 px, sáng và tối, đối chiếu TASTE và phong cách đã chọn.
+11. **Giao:** ảnh hai hướng, link bản bấm được, lỗi đã soát, điều chưa kiểm (`UNKNOWN`), dữ liệu mẫu, ảnh kho
+    đang giữ chỗ cho ảnh của khách (kèm `CREDITS.md`). Phần nhìn ghi `CHƯA DUYỆT`; chủ repo chọn hướng và chấm.

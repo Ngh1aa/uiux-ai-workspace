@@ -19,6 +19,7 @@
  *     Chữ trong phần tử có data-annotation (nhãn artboard, gallery) được bỏ qua.
  * CẢNH BÁO:
  *   - <title> còn "Starter kit" của khung (starter-title)
+ *   - khung giữ chỗ ảnh của starter còn trên trang (media-placeholder): bản đưa chủ repo chấm phần nhìn cần ảnh thật
  *   - mã màu viết cứng ngoài phần khai báo token (--tên: giá trị)
  *   - transition: all; outline: none mà không có :focus-visible
  *
@@ -82,6 +83,9 @@ function check(file, style = '') {
   if (!/<title>[^<]*\S[^<]*<\/title>/i.test(html)) err('title', 'thiếu <title>');
   const title = (html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '';
   if (/starter kit|\[[^\]]+\]/i.test(title)) warn('starter-title', `<title> còn của khung starter: "${title.trim().slice(0, 60)}"`);
+  // Khung xám thay cho ảnh: trang qua checker nhưng chủ repo không chấm được phần nhìn (owner-picks.md mục 6).
+  const holders = (html.match(/<(?:div|figure|span)\b[^>]*\bclass=["'][^"']*(?:(?<![\w-])ph(?![\w-])|lp-media)[^"']*["'][^>]*>/gi) || []).length;
+  if (holders) warn('media-placeholder', `${holders} khung giữ chỗ ảnh: thay bằng ảnh thật (ảnh của khách, hoặc node scripts/find-photos.cjs) trước khi đưa chủ repo chấm phần nhìn; chủ repo không cho dùng ảnh thì ghi trong ghi chú giao`);
   // Chữ [trong ngoặc vuông] là chỗ giữ chỗ của khung starter (new-project.cjs): chưa thay thì trang chưa xong.
   const slots = new Set();
   for (const line of visibleText(html)) for (const m of line.matchAll(SLOT)) slots.add(m[0]);

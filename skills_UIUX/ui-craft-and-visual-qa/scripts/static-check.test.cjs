@@ -119,3 +119,10 @@ test('cảnh báo <title> còn của khung starter', () => {
   assert.ok(r.warnings.includes('starter-title'));
   assert.ok(!r.errors.includes('starter-left'));
 });
+
+test('cảnh báo khung giữ chỗ ảnh còn trên trang; ảnh thật thì không', () => {
+  const left = run('<div class="ph ph--a hero__img" data-img role="img" aria-label="Bàn xoay"></div><figure class="lp-media"><figcaption>Ảnh xưởng</figcaption></figure>');
+  assert.ok(left.warnings.includes('media-placeholder'));
+  const real = run('<img class="hero__img" data-img src="a.jpg" alt="Bàn xoay" width="4" height="5"><p class="graph phone">Chữ</p>');
+  assert.ok(!real.warnings.includes('media-placeholder'));
+});

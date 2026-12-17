@@ -51,20 +51,26 @@ a { color: inherit; }
 .foot__addr { font-style: normal; font-size: 14px; line-height: 1.6; color: var(--ed-ink-2); padding-top: 11px; }
 .foot__addr a { color: var(--ed-ink); }
 
-/* Nút */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 32px; border: 1px solid var(--ed-ink); border-radius: 999px;
-  background: var(--ed-ink); color: var(--ed-on-ink); font: 500 15px/1 var(--ed-font); text-decoration: none; white-space: nowrap; cursor: pointer;
+/* Nút. Một màu nhấn cho nút chính: đặt --ed-accent và --ed-on-accent trong brand.css (file này nạp sau nên không
+ * khai báo mặc định ở :root); để trống thì nút dùng màu chữ. */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 32px; border: 1px solid var(--ed-accent, var(--ed-ink)); border-radius: 999px;
+  background: var(--ed-accent, var(--ed-ink)); color: var(--ed-on-accent, var(--ed-on-ink)); font: 500 15px/1 var(--ed-font); text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: background-color 300ms var(--ease-ui), color 300ms var(--ease-ui); }
-.btn:hover { background: transparent; color: var(--ed-ink); }
+.btn:hover { background: transparent; color: var(--ed-ink); border-color: var(--ed-ink); }
 .btn:disabled { border-color: transparent; background: var(--ed-ph-4); color: var(--ed-ink); opacity: .55; cursor: not-allowed; }
 .btn--light { background: var(--ed-paper); color: var(--ed-ink); border-color: var(--ed-paper); }
 .btn--light:hover { background: transparent; border-color: var(--ed-ink); }
 
-/* Khung giữ chỗ ảnh: màu phẳng, thay bằng <img> cùng tỉ lệ */
+/* Khung giữ chỗ ảnh: màu phẳng. Chỉ để dựng khung; bản giao cho chủ repo xem phải là ảnh thật (xem dưới). */
 .ph { background: var(--ed-ph-1); }
 .ph--b { background: var(--ed-ph-2); }
 .ph--c { background: var(--ed-ph-3); }
 .ph--d { background: var(--ed-ph-4); }
+/* Ảnh thật: đổi <div class="ph … " data-img role="img" aria-label="…"> thành <img class="… " data-img src alt width height>,
+ * giữ nguyên class tỉ lệ (hero__img, item__img, story__img, group__img). Ảnh phủ kín khung, cắt theo tỉ lệ của khung;
+ * chủ thể lệch thì chỉnh object-position ngay trên thẻ. Bộ ảnh từ nhiều nguồn: đặt --ed-photo-filter trong brand.css
+ * (ví dụ grayscale(1) contrast(1.05)) để cả trang về một tông. */
+img[data-img] { display: block; width: 100%; height: auto; object-fit: cover; background: var(--ed-ph-1); filter: var(--ed-photo-filter, none); }
 
 /* Hero: hai ảnh dọc chia đôi màn, câu tuyên bố bên dưới */
 .hero__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }

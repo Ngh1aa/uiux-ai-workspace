@@ -118,6 +118,8 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/tools/node_modules
         run: node --test scripts/tests/app-flow.test.cjs
+      - name: Photo finder (labels, ranking, credits, keep)
+        run: node --test scripts/tests/find-photos.test.cjs
       - name: Reference extractor (type, colour, layout, motion, quality fixes)
         env:
           NODE_PATH: ${{ runner.temp }}/tools/node_modules

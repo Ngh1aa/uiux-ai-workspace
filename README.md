@@ -37,6 +37,7 @@ mà vẫn gặp `Filename too long`, bật long paths: `git config --global core
 | [`skills_UIUX/`](skills_UIUX/README.md) | Các skill UI/UX và script soát trang đã dựng |
 | [`design-system/`](design-system/README.md) | Design system có test: token DTCG, 25 component, 30 pattern, font tiếng Việt, ví dụ app, `check-brand.py`, `oklch-scale.py` |
 | [`benchmarks/`](benchmarks/README.md) | Bộ đề chuẩn, chỉ đo lỗi UX và luồng và [kết quả các lần chạy](benchmarks/REPORT.md) |
+| `scripts/find-photos.cjs` | Tìm ảnh chụp thật có giấy phép (Open Images, CC BY 2.0) theo nhãn, ghi bảng ảnh để chọn và `CREDITS.md`; để website không giao khung xám khi khách chưa gửi ảnh |
 | `scripts/ref-extract.cjs`, `ref-palette.py` | Làm theo mẫu: đo chữ, màu, bố cục, chuyển động của một trang (link) hoặc bảng màu của một ảnh, kèm chỗ mẫu cần làm tốt hơn ([from-reference](workflows/from-reference.md)) |
 | `scripts/doctor.cjs`, `new-project.cjs`, `design-check.cjs`, `site-check.cjs` | Kiểm máy, tạo khung dự án, chạy mọi checker bằng một lệnh, soát liên trang cho website nhiều trang ([README công cụ QA](skills_UIUX/ui-craft-and-visual-qa/scripts/README.md#ba-lệnh-ở-gốc-repo)) |
 
