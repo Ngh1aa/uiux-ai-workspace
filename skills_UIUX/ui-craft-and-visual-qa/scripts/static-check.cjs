@@ -7,7 +7,8 @@
  *   node static-check.cjs <trang.html> [...] [--json <file>]
  *
  * LỖI (thoát với mã 1):
- *   - dấu " · " hoặc " • " nối cụm từ trong chữ hiển thị
+ *   - chỗ giữ chỗ của khung starter chưa thay: chữ [Trong ngoặc vuông] trên màn, trong alt, aria-label
+ *     hoặc placeholder (starter-left)
  *   - thiếu <html lang>, thẻ viewport hoặc <title>
  *   - viewport chặn phóng to (user-scalable=no, maximum-scale=1)
  *   - ảnh thiếu alt; nút hoặc liên kết không có chữ và không có aria-label
@@ -17,8 +18,12 @@
  *   - TASTE.md: ghi chú bản mẫu trên màn (demo-note), biến mẫu {{…}} (template-var), cỡ chữ dưới 12px (small)
  *     Chữ trong phần tử có data-annotation (nhãn artboard, gallery) được bỏ qua.
  * CẢNH BÁO:
+ *   - <title> còn "Starter kit" của khung (starter-title)
  *   - mã màu viết cứng ngoài phần khai báo token (--tên: giá trị)
  *   - transition: all; outline: none mà không có :focus-visible
+ *
+ * Chỉ báo khi chạy với --style toi-gian (luật phong cách trong style-rules.cjs):
+ *   - dấu " · " hoặc " • " nối cụm từ trong chữ hiển thị (lỗi)
  *   - emoji dùng như icon
  *   - mặc định kiểu AI generic (CRAFT.md mục 2): font duy nhất là Inter/Roboto/Arial/Open Sans/
  *     Lato/hệ thống; gradient tím–xanh; nhãn IN HOA lặp từ 3 chỗ; mũi tên "→" sau nhiều liên kết
@@ -32,6 +37,8 @@ const path = require('node:path');
 const { checkStyle, keep } = require('./style-rules.cjs');
 
 const DOT = /\S\s[·•]\s\S/;
+// Chỗ giữ chỗ của starter: [Tên], [Mục 1], [Mô tả ảnh]... (chữ thường hoặc hoa ở đầu, không phải [1] hay [x]).
+const SLOT = /\[(?=[^\]\n]{3,60}\])[\p{Lu}][^\]\n]*\]/gu;
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 // Cùng mẫu với taste-check.cjs (demo-note).
 const DEMO = /\b(?:dữ liệu|số liệu|lời|lịch|ngữ cảnh|nội dung|mẫu tương tác)\s+(?:mẫu|minh ho[aạ]|minh họa|từ đề|theo đề)|\b(?:bản|là) minh (?:ho[aạ]|họa)(?![\p{L}])|\bminh (?:ho[aạ]|họa) theo\b|\bbản mẫu (?:này|không|chưa)|\btrong bản mẫu\b|\bbrowser preview\b|\bdữ liệu (?:từ |theo )?đề bài\b|\bmô phỏng quyền\b|\btheo brief\b|\bbackend\b/iu;
@@ -73,6 +80,13 @@ function check(file, style = '') {
   if (!viewport) err('viewport', 'thiếu <meta name="viewport" content="width=device-width, initial-scale=1">');
   else if (/user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?\b/i.test(viewport)) err('zoom', 'viewport đang chặn người dùng phóng to');
   if (!/<title>[^<]*\S[^<]*<\/title>/i.test(html)) err('title', 'thiếu <title>');
+  const title = (html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '';
+  if (/starter kit|\[[^\]]+\]/i.test(title)) warn('starter-title', `<title> còn của khung starter: "${title.trim().slice(0, 60)}"`);
+  // Chữ [trong ngoặc vuông] là chỗ giữ chỗ của khung starter (new-project.cjs): chưa thay thì trang chưa xong.
+  const slots = new Set();
+  for (const line of visibleText(html)) for (const m of line.matchAll(SLOT)) slots.add(m[0]);
+  for (const m of html.matchAll(/\s(?:aria-label|alt|placeholder)=["']([^"']*)["']/gi)) for (const x of m[1].matchAll(SLOT)) slots.add(x[0]);
+  if (slots.size) err('starter-left', `${slots.size} chỗ giữ chỗ của khung chưa thay: ${[...slots].slice(0, 5).join(', ')}`);
 
   for (const line of visibleText(html)) {
     if (DOT.test(line)) err('dot', `nối cụm từ bằng dấu chấm giữa: "${line.slice(0, 80)}"`);

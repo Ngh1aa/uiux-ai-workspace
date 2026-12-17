@@ -109,14 +109,14 @@ ${kinds.includes('website') ? `## 1b. Website: hỏi trước và sơ đồ tran
 Theo \`${repo}/workflows/website-system.md\`. Chưa có hai câu trả lời đầu thì chưa dựng thị giác.
 
 - Được dùng ảnh thật không:
-- Chữ và màu gần trang mẫu nào (owner-picks):
+- Phong cách lấy từ đâu (mẫu theo from-reference, bộ gu, hay tự gợi ý):
 - Cách bàn giao (HTML tĩnh, Tailwind, khác):
 
 | Trang | File | Nhãn ở menu | Việc chính của khách | Loại trang | Đường vào |
 |---|---|---|---|---|---|
 | Trang chủ | index.html | | | | |
 
-- Nền chung (một nguồn cho mọi trang): header, footer, lưới, họ chữ, bảng màu trong \`site.css\` và \`brand.css\`.
+- Nền chung (một nguồn cho mọi trang): header, footer, lưới, họ chữ, bảng màu trong \`brand.css\` và một file CSS chung (khung website: \`editorial.css\`).
 - \`site-check\`: (dán dòng kết luận)
 
 ` : ''}## 2. Kế hoạch thị giác

@@ -105,3 +105,17 @@ test('không chọn bộ gu thì bỏ luật phong cách, vẫn giữ luật ch�
   const bad = spawnSync(process.execPath, [SCRIPT, page, '--style', 'khong-co'], { encoding: 'utf8' });
   assert.notEqual(bad.status, 0);
 });
+
+test('bắt chỗ giữ chỗ [trong ngoặc] của khung starter, kể cả trong aria-label; bỏ qua [1] và ghi chú', () => {
+  const left = run('<header><a href="#a">[Tên]</a></header><div role="img" aria-label="[Mô tả ảnh]"></div>');
+  assert.ok(left.errors.includes('starter-left'));
+  assert.equal(left.code, 1);
+  const fine = run('<!-- [Mục 1] --><p>Chú thích [1] và [x]</p><p>Giá 120.000 ₫</p>');
+  assert.ok(!fine.errors.includes('starter-left'));
+});
+
+test('cảnh báo <title> còn của khung starter', () => {
+  const r = run('<p>A</p>', '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Starter kit web</title>');
+  assert.ok(r.warnings.includes('starter-title'));
+  assert.ok(!r.errors.includes('starter-left'));
+});

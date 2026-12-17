@@ -1,4 +1,4 @@
-/* Khung landing kiểu biên tập: chuyển động kể chuyện có bản tĩnh và form nhận tin. Đổi selector khi đổi cấu trúc. */
+/* Khung landing kiểu biên tập: chuyển động kể chuyện có bản tĩnh và form có màn kết quả. */
 (() => {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,40 +29,72 @@
     }
   }
 
-  // Nhận tin: nút khoá khi chưa nhập; lỗi chỉ hiện sau khi bấm gửi; gửi xong hiện kết quả.
+  // Form có màn kết quả (nhận tin, đặt chỗ...). Chịu được form nhiều trường và màn kết quả không có nút [data-done].
+  //   - Nút gửi khoá tới khi mọi ô chữ có `required` (hoặc ô duy nhất) đã nhập.
+  //   - Lỗi chỉ hiện sau khi bấm gửi, ở đúng trường (email, tel kiểm định dạng; ô khác dùng checkValidity).
+  //   - Gửi đúng: điền [data-result-<name>] bằng giá trị ô cùng name (select lấy chữ của lựa chọn),
+  //     [data-result-time] bằng giờ gửi; ẩn form, hiện [data-result].
+  //   - Liên kết ?<name>=<giá trị> chọn sẵn ô cùng name, để "Đặt chỗ lớp này" mở đúng đối tượng.
   const form = document.querySelector('[data-news]');
   if (!form) return;
-  const input = form.querySelector('input');
-  const button = form.querySelector('button');
-  const error = form.querySelector('.field__error');
   const result = document.querySelector('[data-result]');
+  const button = form.querySelector('[type="submit"], button:not([type])');
+  const fields = [...form.querySelectorAll('input:not([type="hidden"]), select, textarea')];
+  const texts = fields.filter((f) => f.tagName !== 'SELECT' && f.type !== 'checkbox' && f.type !== 'radio');
+  const needed = texts.filter((f) => f.required);
+  const gate = needed.length ? needed : texts;
   const pad = (n) => String(n).padStart(2, '0');
+  const errorOf = (field) => document.getElementById((field.getAttribute('aria-describedby') || '').split(' ')[0]);
+  const PATTERNS = { email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, tel: /^[0-9 +().-]{9,}$/ };
+  const valid = (field) => {
+    const value = field.value.trim();
+    if (PATTERNS[field.type]) return PATTERNS[field.type].test(value);
+    return field.checkValidity();
+  };
+  const display = (field) => (field.tagName === 'SELECT' ? field.selectedOptions[0]?.textContent.trim() || '' : field.value.trim());
 
-  input.addEventListener('input', () => {
-    button.disabled = input.value.trim() === '';
-    if (input.getAttribute('aria-invalid') === 'true') { input.removeAttribute('aria-invalid'); error.hidden = true; }
+  const params = new URLSearchParams(location.search);
+  fields.forEach((field) => {
+    const wanted = field.name && params.get(field.name);
+    if (wanted && (field.tagName !== 'SELECT' || [...field.options].some((o) => o.value === wanted))) field.value = wanted;
   });
+  const sync = () => { if (button) button.disabled = gate.some((f) => f.value.trim() === ''); };
+  sync();
+
+  fields.forEach((field) => field.addEventListener('input', () => {
+    sync();
+    if (field.getAttribute('aria-invalid') === 'true') {
+      field.removeAttribute('aria-invalid');
+      const error = errorOf(field);
+      if (error) error.hidden = true;
+    }
+  }));
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      input.setAttribute('aria-invalid', 'true');
-      error.hidden = false;
-      input.focus();
-      return;
-    }
+    const wrong = fields.filter((field) => !valid(field));
+    wrong.forEach((field) => {
+      field.setAttribute('aria-invalid', 'true');
+      const error = errorOf(field);
+      if (error) error.hidden = false;
+    });
+    if (wrong.length) { wrong[0].focus(); return; }
+    if (!result) return;
+    fields.forEach((field) => {
+      const slot = field.name && result.querySelector(`[data-result-${field.name}]`);
+      if (slot) slot.textContent = display(field);
+    });
     const now = new Date();
-    result.querySelector('[data-result-email]').textContent = email;
-    result.querySelector('[data-result-time]').textContent = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const time = result.querySelector('[data-result-time]');
+    if (time) time.textContent = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
     form.hidden = true;
     result.hidden = false;
     result.focus();
   });
-  result.querySelector('[data-done]').addEventListener('click', () => {
+  result?.querySelector('[data-done]')?.addEventListener('click', () => {
     form.reset();
-    button.disabled = true;
+    sync();
     result.hidden = true;
     form.hidden = false;
-    input.focus();
+    (gate[0] || fields[0])?.focus();
   });
 })();
