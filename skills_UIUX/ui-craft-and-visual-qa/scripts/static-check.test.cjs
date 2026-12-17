@@ -125,4 +125,6 @@ test('cảnh báo khung giữ chỗ ảnh còn trên trang; ảnh thật thì kh
   assert.ok(left.warnings.includes('media-placeholder'));
   const real = run('<img class="hero__img" data-img src="a.jpg" alt="Bàn xoay" width="4" height="5"><p class="graph phone">Chữ</p>');
   assert.ok(!real.warnings.includes('media-placeholder'));
+  const wrapped = run('<figure class="lp-media"><img src="a.jpg" alt="Xưởng" width="4" height="3"><figcaption>Xưởng</figcaption></figure>');
+  assert.ok(!wrapped.warnings.includes('media-placeholder'));
 });

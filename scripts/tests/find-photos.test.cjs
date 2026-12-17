@@ -38,3 +38,28 @@ test('CREDITS.md có tác giả, giấy phép, trang gốc; --keep xoá ảnh kh
   const md = fs.readFileSync(path.join(dir, 'CREDITS.md'), 'utf8');
   assert.ok(md.includes('0000000000000002.jpg') && !md.includes('0000000000000001.jpg'));
 });
+
+test('đọc màu nền và màu nhấn từ brand.css qua var() lồng nhau', () => {
+  const css = ':root { --brand-600: #1f3f94; /* ghi chú */ --ds-surface-page: #f7f6f2; --ds-action-primary-bg: var(--brand-600); }\n@media (prefers-color-scheme: dark) { :root { --ds-surface-page: #000000; } }';
+  assert.deepEqual(fp.brandColors(css), { page: [247, 246, 242], accent: [31, 63, 148] });
+  assert.equal(fp.brandColors(':root { --x: 1px; }'), null);
+});
+
+test('ảnh có sắc màu nhấn và cùng nhiệt độ với nền xếp trên ảnh có mảng màu gắt lạc bảng màu', () => {
+  const brand = { page: [247, 246, 242], accent: [31, 63, 148] };
+  const fill = (pixels) => { const d = []; for (const [rgb, n] of pixels) for (let i = 0; i < n; i += 1) d.push(...rgb, 255); return d; };
+  const hue = 222;
+  const echo = fp.fitScore(fp.photoStats(fill([[[236, 230, 220], 70], [[40, 70, 160], 20], [[150, 120, 90], 10]]), hue), brand);
+  const clash = fp.fitScore(fp.photoStats(fill([[[30, 200, 60], 60], [[250, 20, 200], 40]]), hue), brand);
+  assert.ok(echo.score > clash.score + 20, `${echo.score} so với ${clash.score}`);
+  assert.match(echo.why, /có sắc màu nhấn/);
+  assert.match(clash.why, /lạc bảng màu/);
+});
+
+test('kết quả Unsplash đổi thành dòng ảnh có tác giả, giấy phép, link gốc và link tải cỡ 1600', () => {
+  const r = fp.fromUnsplash({ id: 'aB3-x_9', alt_description: 'hands on clay', user: { name: 'Ann' }, links: { html: 'https://unsplash.com/photos/aB3-x_9', download_location: 'https://api.unsplash.com/photos/aB3-x_9/download' }, urls: { raw: 'https://images.unsplash.com/photo-1?ixid=1' } });
+  assert.equal(r.author, 'Ann');
+  assert.match(r.license, /Unsplash License/);
+  assert.match(r.url, /^https:\/\/images\.unsplash\.com\/photo-1\?ixid=1&w=1600/);
+  assert.match(fp.credits([r]), /\| aB3-x_9\.jpg \| Ann \|/);
+});

@@ -84,7 +84,12 @@ function check(file, style = '') {
   const title = (html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '';
   if (/starter kit|\[[^\]]+\]/i.test(title)) warn('starter-title', `<title> còn của khung starter: "${title.trim().slice(0, 60)}"`);
   // Khung xám thay cho ảnh: trang qua checker nhưng chủ repo không chấm được phần nhìn (owner-picks.md mục 6).
-  const holders = (html.match(/<(?:div|figure|span)\b[^>]*\bclass=["'][^"']*(?:(?<![\w-])ph(?![\w-])|lp-media)[^"']*["'][^>]*>/gi) || []).length;
+  let holders = 0;
+  for (const m of html.matchAll(/<(div|figure|span)\b[^>]*\bclass=["'][^"']*(?:(?<![\w-])ph(?![\w-])|lp-media)[^"']*["'][^>]*>/gi)) {
+    const rest = html.slice(m.index + m[0].length);
+    const end = rest.search(new RegExp(`</${m[1]}\\s*>`, 'i'));
+    if (!/<(img|picture|video|svg)\b/i.test(end < 0 ? '' : rest.slice(0, end))) holders += 1; // khung đã bọc ảnh thật thì không tính
+  }
   if (holders) warn('media-placeholder', `${holders} khung giữ chỗ ảnh: thay bằng ảnh thật (ảnh của khách, hoặc node scripts/find-photos.cjs) trước khi đưa chủ repo chấm phần nhìn; chủ repo không cho dùng ảnh thì ghi trong ghi chú giao`);
   // Chữ [trong ngoặc vuông] là chỗ giữ chỗ của khung starter (new-project.cjs): chưa thay thì trang chưa xong.
   const slots = new Set();
