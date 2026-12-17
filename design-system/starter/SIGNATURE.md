@@ -60,6 +60,13 @@ Vòng bàn xoay cho xưởng gốm:
 }
 ```
 
+## Màu lấy từ vật liệu của ngành
+
+Bảng màu đi từ vật liệu thật của ngành, không chọn màu ngành không có chỉ để trông "khác". Gốm là đất, men và
+lửa: be, nâu, vàng đất, trắng ngà. Chủ repo đã gạt hai lần màu lam cho xưởng gốm ("nền đất xám + men lam"
+30/10/2026, trang nền lam 17/12/2026: "gốm lại xài màu xanh dương?? chả liên quan gì"). Dấu ấn đến từ hình khối,
+bố cục và chuyển động; màu phải đúng ngành trước. Một màu nhấn vẫn là một màu, lấy từ chính bảng đó.
+
 ## Bước 3: thử che tên
 
 Che tên sản phẩm và chuyển ảnh chụp sang đen trắng. Vẫn nhận ra đây là ngành gì không? Nếu ảnh
@@ -72,13 +79,13 @@ chủ repo chấm "xấu, chả có gì đặc sắc" (17/12/2026). Trước khi
 phải qua ba phép thử; trượt một phép thì dựng lại bố cục, không vá màu.
 
 1. **Vật gốc quyết định hình khối hoặc bố cục của màn đầu**, không chỉ nằm trong chữ và ảnh. Ví dụ: bàn xoay
-   thành ảnh tròn trong vòng chữ quay theo cuộn; men lam thành cả trang một màu men.
+   thành ảnh tròn trong vòng chữ quay theo cuộn; đất nung thành cả trang một màu đất.
 2. **Có một nước cược nhìn thấy ngay ở 1440 px:** một bước nhảy cỡ chữ rõ (tiêu đề chiếm gần hết chiều
    ngang), hoặc một mảng màu nhấn lớn, hoặc một bố cục không nằm gọn trong lưới thẻ. Vẫn một họ chữ, một màu nhấn.
 3. **Đặt cạnh ảnh `editorial.html` gốc:** nếu nhìn ra cùng một khung đổi chữ và ảnh thì chưa đạt. Hai hướng
    gửi chủ repo cũng phải qua phép thử này với nhau.
 
-Mẫu về cách làm: [`examples/lo-men-lam/`](../examples/lo-men-lam/README.md), một brief dựng thành hai hướng
+Mẫu về cách làm: [`examples/lo-men-tro/`](../examples/lo-men-tro/README.md), một brief dựng thành hai hướng
 khác cấu trúc. Đọc để hiểu cách đi từ vật gốc tới bố cục, không chép lại bố cục đó cho dự án khác.
 
 ## Giới hạn

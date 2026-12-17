@@ -42,7 +42,9 @@ bàn giao. Chuẩn chất lượng trong `TASTE.md` vẫn luôn áp.
   thiếu ký tự ₫ mà vẫn dùng cho giá tiền.
 
 **Màu**
-- Nền kem với điểm nhấn đất nung; nền gần đen với xanh chuối axit: hai bảng màu "có gu" chọn theo quán tính.
+- Nền kem với điểm nhấn đất nung cho ngành không liên quan tới đất; nền gần đen với xanh chuối axit: hai bảng màu
+  "có gu" chọn theo quán tính. Ngành làm từ đất (gốm, gạch, nhà đất nung) thì be, nâu, vàng đất là màu đúng ngành,
+  không đổi sang màu ngành không có để tránh luật này ([SIGNATURE](design-system/starter/SIGNATURE.md)).
 - Màu dùng không theo vai trò: cùng một màu vừa là nút, vừa là trạng thái, vừa là trang trí.
 - Chấm trạng thái xanh/đỏ không gắn với trạng thái thật.
 

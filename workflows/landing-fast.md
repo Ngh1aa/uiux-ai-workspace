@@ -29,7 +29,7 @@ trọng (như bỏ qua playbook ngành). Mười một bước dưới đây là
    khác cấu trúc, không chỉ khác màu. Làm sát một mẫu thì một hướng theo mẫu là đủ. Khung đã thay chữ và ảnh
    chưa phải một hướng: mỗi hướng qua ba phép thử ở mục website của
    [SIGNATURE.md](../design-system/starter/SIGNATURE.md) trước khi chụp
-   ([mẫu hai hướng](../design-system/examples/lo-men-lam/README.md)).
+   ([mẫu hai hướng](../design-system/examples/lo-men-tro/README.md)).
 8. **Mỗi thứ bấm được dẫn tới chỗ thật.** Chưa có trang đích thì ghi trong ghi chú giao, không để `href="#"`.
 9. **Soát một lệnh:** `node scripts/design-check.cjs <trang.html> --kind web`. Lệnh soát nguồn, render ở bốn cỡ
    màn, thương hiệu và bấm thử thật (menu, Back, form có `data-flow-form`, giảm chuyển động).
