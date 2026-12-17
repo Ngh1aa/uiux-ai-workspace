@@ -332,6 +332,7 @@ async function main(argv) {
     const r = keep(opts.out, opts.keep);
     console.log(`Giữ ${r.kept.length} ảnh trong ${opts.out}; CREDITS.md đã rút gọn.${r.missing.length ? ` Không thấy: ${r.missing.join(', ')}` : ''}`);
     // Unsplash yêu cầu gọi đúng link download_location API đã trả về khi một ảnh được chọn dùng.
+    let pingFailed = false;
     if (r.hotlinked.length) {
       const key = process.env.UNSPLASH_ACCESS_KEY || '';
       const pingFile = path.join(opts.out, PINGS);
@@ -339,15 +340,20 @@ async function main(argv) {
       try { pings = JSON.parse(fs.readFileSync(pingFile, 'utf8')); } catch { /* không có file: báo ở dưới */ }
       const todo = r.hotlinked.filter((id) => /^https:\/\/api\.unsplash\.com\//.test(pings[id] || ''));
       let sent = 0;
-      if (key) for (const id of todo) { try { curlJson(pings[id], key); sent += 1; } catch { /* báo ở dưới */ } }
-      if (sent === r.hotlinked.length) fs.rmSync(pingFile, { force: true });
-      else console.error(`Chưa báo lượt chọn cho ${r.hotlinked.length - sent} ảnh Unsplash (${key ? 'API không nhận hoặc thiếu ' + PINGS : 'thiếu UNSPLASH_ACCESS_KEY'}). Đặt khoá rồi chạy lại đúng lệnh --keep này trước khi dùng ảnh.`);
+      // Mỗi lần gọi được Unsplash tính là một lượt tải: ảnh đã báo xong bị xoá khỏi file để lần chạy lại không báo trùng.
+      if (key) for (const id of todo) { try { curlJson(pings[id], key); sent += 1; delete pings[id]; } catch { /* báo ở dưới */ } }
+      const left = r.hotlinked.filter((id) => pings[id]);
+      if (!left.length) fs.rmSync(pingFile, { force: true });
+      else fs.writeFileSync(pingFile, JSON.stringify(Object.fromEntries(left.map((id) => [id, pings[id]])), null, 2));
+      if (sent < todo.length || todo.length < r.hotlinked.length) pingFailed = true;
+      if (pingFailed) console.error(`Chưa báo lượt chọn cho ${left.length} ảnh Unsplash (${key ? 'API không nhận hoặc thiếu ' + PINGS : 'thiếu UNSPLASH_ACCESS_KEY'}). Đặt khoá rồi chạy lại đúng lệnh --keep này trước khi dùng ảnh.`);
     }
     if (r.hotlinked.length) console.log(`${r.hotlinked.length} ảnh Unsplash: đã xoá bản xem thử; trong trang dùng link ở cột "Dùng trong src" của CREDITS.md và ghi tên tác giả.`);
-    return r.missing.length ? 1 : 0;
+    return r.missing.length || pingFailed ? 1 : 0;
   }
   const key = process.env.UNSPLASH_ACCESS_KEY || '';
-  const source = opts.source || (key && opts.list === null ? 'unsplash' : 'openimages');
+  const source = opts.source || (key && opts.list === null && !opts.more ? 'unsplash' : 'openimages');
+  if (opts.more && source === 'unsplash') console.error('--more chỉ áp dụng cho nguồn openimages; Unsplash bỏ qua tuỳ chọn này.');
   if (!['unsplash', 'openimages'].includes(source)) { console.error('--source nhận unsplash hoặc openimages'); return 2; }
   let brand = null;
   if (opts.brand) {

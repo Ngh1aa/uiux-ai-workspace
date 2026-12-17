@@ -93,3 +93,15 @@ test('bảng ảnh thoát ký tự HTML trong mô tả ảnh', () => {
   assert.ok(!html.includes('<script>alert'));
   assert.ok(html.includes('&lt;script&gt;'));
 });
+
+test('--keep thiếu khoá: báo lỗi (mã 1) và giữ lại lượt báo Unsplash còn thiếu để chạy lại', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'photos-'));
+  const u = fp.fromUnsplash({ id: 'k1', user: { name: 'Ann', links: { html: 'https://unsplash.com/@ann' } }, links: { html: 'https://unsplash.com/photos/k1', download_location: 'https://api.unsplash.com/photos/k1/download' }, urls: { raw: 'https://images.unsplash.com/photo-3?ixid=1', small: 'https://images.unsplash.com/photo-3?w=400' } });
+  fs.writeFileSync(path.join(dir, 'k1.jpg'), 'x');
+  fs.writeFileSync(path.join(dir, 'CREDITS.md'), fp.credits([u]));
+  fs.writeFileSync(path.join(dir, '.unsplash-download.json'), JSON.stringify({ k1: 'https://api.unsplash.com/photos/k1/download' }));
+  const env = { ...process.env }; delete env.UNSPLASH_ACCESS_KEY;
+  const r = require('node:child_process').spawnSync(process.execPath, [path.join(__dirname, '../find-photos.cjs'), '--out', dir, '--keep', 'k1'], { env, encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(path.join(dir, '.unsplash-download.json'), 'utf8'))), ['k1']);
+});
