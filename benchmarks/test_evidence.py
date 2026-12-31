@@ -75,4 +75,4 @@ class EvidenceTests(unittest.TestCase):
     def test_legacy_high_scores_without_flow_are_unknown(self):
         row = report.row('legacy','01-landing', {'size':'M','scores':{str(i):5 for i in range(1,11)},'hard_fails':[]}, {'status':'PASS','errors':0,'warnings':0}, {'kind':'legacy-unknown','independent_review':False})
         self.assertIn('| UNKNOWN |', row)
-        self.assertNotIn('| Đạt |', row)
+        self.assertNotIn('Không thấy lỗi', row)

@@ -204,7 +204,7 @@ function check(files, { home = '' } = {}) {
       if (self && !page.nav.some((item) => item.current === 'page')) push(warnings, 'no-current', page, 'Menu không đánh dấu trang đang xem (aria-current="page")');
       for (const item of page.nav.filter((x) => x.current === 'page')) {
         const to = resolve(page.file, item.href);
-        if (to && to.file !== page.file) push(errors, 'current-wrong', page, `Menu đánh dấu "${item.label}" là trang đang xem, nhưng đây là trang khác`);
+        if (to && to.file !== page.file) push(errors, 'current-wrong', page, `Menu đánh dấu "${item.label}" là trang đang xem, nhưng đây là trang khác (trang con của mục đó thì dùng aria-current="true")`);
       }
     }
   }

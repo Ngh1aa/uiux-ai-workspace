@@ -35,9 +35,8 @@ Chủ repo quyết định: **đẹp hay xấu do chủ repo chấm khi xem ản
 
 - Lần chạy mới đo bằng số lỗi: lỗi soát (`static-check`, `taste-check`, `site-check`), luồng (`flow-check` và
   kịch bản bấm thật) và hard fail của rubric. Không còn kết luận "Đạt" cho phần nhìn; phần nhìn ghi `CHƯA DUYỆT`.
-- Điểm 1–5 và cột TB, Thấp nhất, Ngưỡng trong [`REPORT.md`](REPORT.md) là dữ liệu lịch sử của các lần chạy
-  trước, giữ nguyên để truy vết. Không dùng chúng để nói một thiết kế đẹp. `report.py` và định dạng
-  `scores.json` chưa đổi theo quyết định này; lần chạy mới đầu tiên cần cập nhật chúng trước.
+- [`REPORT.md`](REPORT.md) chỉ có số lỗi, cảnh báo, luồng và hard fail, không còn cột điểm. Điểm 1–5 của các lần
+  chạy trước vẫn nằm nguyên trong `scores.json` ở nhánh dữ liệu để truy vết; lần chạy mới không ghi `scores`.
 - Dòng "Ngưỡng rubric" trong đề 01–06 là lịch sử (đề không được sửa); đề từ 07 ghi cách đo bằng lỗi.
 
 ## Quy tắc
@@ -47,16 +46,16 @@ Chủ repo quyết định: **đẹp hay xấu do chủ repo chấm khi xem ản
 - **Không sửa đề.** Đề có sẵn nội dung và số liệu để mọi lần chạy so được với nhau. Muốn đổi
   đề thì tạo đề mới với số mới, giữ đề cũ.
 - Làm đề đúng như làm việc thật: theo [`START-HERE.md`](../START-HERE.md), không nhìn lần chạy trước.
-- Ghi rõ ai chấm: `agent-heuristic` khi agent tự chấm, `expert-review` khi người ngoài chấm.
+- Ghi rõ ai soát: `agent-heuristic` khi agent tự soát, `expert-review` khi người ngoài soát.
 - Ghi `protocol` trong `scores.json`: `kind` là `fresh` (làm từ đầu, không xem lời giải cũ),
   `iterative-repair` (sửa tiếp, bắt buộc có `parent_run`) hoặc `legacy-unknown` (lịch sử thiếu
-  bằng chứng). Ghi `author_id`, `reviewer_id`, `independent_review` đúng thực tế. Tự chấm vẫn
+  bằng chứng). Ghi `author_id`, `reviewer_id`, `independent_review` đúng thực tế. Tự soát vẫn
   hợp lệ nhưng phải ghi `false`; agent ở phiên độc lập vẫn là `agent-heuristic`.
 - `repo_commit` là SHA đầy đủ của toolkit. `run.cjs` ghi SHA, trạng thái working tree và hash
   checker vào `checks.json`; lưu diff/manifest khi thử trước commit. Không suy đoán SHA lịch sử:
   dùng `null` kèm `protocol.legacy_note` và hiển thị UNKNOWN.
 - Lượt sửa tiếp đo khả năng cải tiến mẫu cũ. Để so chất lượng bản đầu, chạy lượt `fresh` với
-  cùng đề, nội dung, assets, viewport và điều kiện công cụ; dùng người chấm độc lập khi có.
+  cùng đề, nội dung, assets, viewport và điều kiện công cụ; dùng người soát độc lập khi có.
 
 ## Chạy một lần mới
 
@@ -72,13 +71,13 @@ Chủ repo quyết định: **đẹp hay xấu do chủ repo chấm khi xem ản
    xuất `briefs.<đề>.status` và `scenarios: [{name, status}]`; thiếu scenario là UNKNOWN.
    Native của đề 05 vẫn UNKNOWN khi chỉ chạy browser.
 3. Muốn ghi `independent_review: true`, đóng gói ảnh trong `shots/` bằng
-   `python3 scripts/review-packet.py make` và để người duyệt độc lập chấm theo
+   `python3 scripts/review-packet.py make` và để người duyệt độc lập soát lỗi theo
    [hướng dẫn duyệt độc lập](../skills_UIUX/design-critique-and-rationale/references/independent-review.md).
-   Mở ảnh ra xem, chấm theo [rubric](../skills_UIUX/design-critique-and-rationale/references/quality-bar-rubric.md)
-   và ghi `scores.json` (mẫu: [lần chạy đầu](https://github.com/Ngh1aa/uiux-ai-workspace/blob/benchmarks-data/benchmarks/runs/2026-10-24-v1/scores.json)). Ghi thêm `NOTES.md`:
+   Mở ảnh ra xem, đi thử theo vai trò người dùng, soát hard fail của [rubric](../skills_UIUX/design-critique-and-rationale/references/quality-bar-rubric.md)
+   và ghi `scores.json`: thông tin lần chạy, cỡ và `hard_fails` của từng đề, không ghi `scores`. Ghi thêm `NOTES.md`:
    lỗi bắt được trong lúc làm, repo được sửa gì, việc nên làm tiếp.
    `checks.json` phiên bản 2 tách render, flow tĩnh và browser; flow tĩnh không chứng minh runtime.
-   Độc lập cần từng đề có `review: {path, sha256}` trỏ review.json, reviewer/điểm khớp kết quả thật,
+   Độc lập cần từng đề có `review: {path, sha256}` trỏ review.json, reviewer và hard fail khớp kết quả thật,
    ảnh thuộc lần render đã ghi hash, brief/rubric không bị đổi. Agent độc lập vẫn là heuristic.
    `source.repo_commit` chỉ là HEAD baseline; `provenance/local.patch`, manifest và hash sample/assets/test
    nhận diện phần local chưa commit. Không lấy SHA baseline gán cho code mới.
@@ -119,10 +118,9 @@ mới phải đạt theo TASTE hiện tại.
 ## Đọc kết quả thế nào
 
 - *Lỗi soát* phải bằng 0. Đây là mức sàn, không phải bằng chứng đẹp.
-- *Ngưỡng* đạt khi render và luồng bắt buộc PASS, không hard fail, rubric đạt cỡ việc.
-  Luồng FAIL hoặc UNKNOWN chặn kết luận Đạt; lịch sử không có flow hiển thị UNKNOWN mà không sửa điểm cũ.
-- Điểm do agent tự chấm thường cao hơn thực tế. So **xu hướng** giữa các lần chạy, đừng coi một
-  con số là kết luận.
+- *Không thấy lỗi*: render và luồng đều PASS, không hard fail. Luồng FAIL hoặc có hard fail là *Còn lỗi*; chưa bấm thử
+  là `UNKNOWN`. Luật soát được thêm dần nên lần chạy cũ "không thấy lỗi" có thể có lỗi theo luật hiện tại.
+- Không có dòng nào trong bảng nói bài đẹp. Phần nhìn ghi `CHƯA DUYỆT` tới khi chủ repo xem ảnh.
 
 ## Thử trên dự án bên ngoài
 

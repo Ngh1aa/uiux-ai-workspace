@@ -126,3 +126,53 @@ test('cảnh báo khung giữ chỗ ảnh còn trên trang; ảnh thật thì kh
   const real = run('<img class="hero__img" data-img src="a.jpg" alt="Bàn xoay" width="4" height="5"><p class="graph phone">Chữ</p>');
   assert.ok(!real.warnings.includes('media-placeholder'));
 });
+
+const FORM = (inner) => `<form>${inner}<button type="submit">Gửi yêu cầu</button></form>`;
+test('ô nhập chỉ có placeholder là lỗi; có label, label bọc ngoài hoặc aria-label thì không', () => {
+  assert.ok(run(FORM('<input name="a" placeholder="Họ tên">')).errors.includes('placeholder-label'));
+  for (const good of ['<label for="a">Họ tên</label><input id="a" placeholder="Nguyễn An">', '<label>Họ tên <input placeholder="Nguyễn An"></label>', '<input aria-label="Họ tên" placeholder="Nguyễn An">']) {
+    assert.ok(!run(FORM(good)).errors.includes('placeholder-label'), good);
+  }
+});
+
+test('ô chọn trong form chọn sẵn mục đầu bị báo; có mục "Chọn", selected hoặc là bộ lọc thì không', () => {
+  const select = (first, more = '') => `<label for="t">Tên</label><input id="t"><label for="s">Món</label><select id="s"><option value="${first ? 'ban' : ''}"${more}>${first || 'Chọn món'}</option><option value="ke">Kệ</option><option value="tu">Tủ</option></select>`;
+  assert.ok(run(FORM(select('Bàn'))).warnings.includes('select-preselected'));
+  assert.ok(!run(FORM(select(''))).warnings.includes('select-preselected'));
+  assert.ok(!run(FORM(select('Bàn', ' selected'))).warnings.includes('select-preselected'));
+  assert.ok(!run(select('Bàn')).warnings.includes('select-preselected'));
+});
+
+test('cảnh báo ô điện thoại, email khai type text', () => {
+  assert.ok(run(FORM('<label for="p">Số điện thoại</label><input id="p" type="text">')).warnings.includes('input-type'));
+  assert.ok(run(FORM('<label for="e">Email</label><input id="e">')).warnings.includes('input-type'));
+  assert.ok(!run(FORM('<label for="p">Số điện thoại</label><input id="p" type="tel">')).warnings.includes('input-type'));
+});
+
+test('cảnh báo lời lỗi mơ hồ, nhãn chung chung trỏ nhiều nơi, nút tiếng Anh, số điện thoại không bấm được', () => {
+  assert.ok(run('<p role="alert">Không hợp lệ.</p>').warnings.includes('vague-error'));
+  assert.ok(!run('<p role="alert">Email chưa đúng. Ví dụ: ten@email.com</p>').warnings.includes('vague-error'));
+  assert.ok(run('<a href="a.html">Xem thêm</a><a href="b.html">Xem thêm</a>').warnings.includes('vague-link'));
+  assert.ok(!run('<a href="a.html">Xem thêm</a><a href="a.html">Xem thêm</a>').warnings.includes('vague-link'));
+  assert.ok(run('<button type="button">Submit</button>').warnings.includes('foreign-label'));
+  assert.ok(!run('<button type="button">Submit</button>', undefined, ' lang="en"').warnings.includes('foreign-label'));
+  assert.ok(run('<footer><p>Gọi 028 3724 0918</p></footer>').warnings.includes('phone-plain'));
+  assert.ok(!run('<footer><a href="tel:02837240918">028 3724 0918</a><p>Mã số thuế 0312345678901</p></footer>').warnings.includes('phone-plain'));
+});
+
+test('--generic chỉ bật nhóm dấu hiệu mặc định; không cờ thì không báo', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'static-'));
+  const page = path.join(dir, 'page.html');
+  fs.writeFileSync(page, '<!doctype html><html lang="vi"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>t</title><style>body{font:16px/1.5 Inter,sans-serif}</style></head><body><h1>Nâng tầm trải nghiệm</h1><p>Giải pháp toàn diện cho mọi nhà</p><p>Nhanh · Gọn</p></body></html>');
+  const rules = (...args) => {
+    const out = path.join(dir, 'out.json');
+    spawnSync(process.execPath, [SCRIPT, page, ...args, '--json', out], { encoding: 'utf8' });
+    const r = JSON.parse(fs.readFileSync(out, 'utf8')).results[0];
+    return [...r.errors, ...r.warnings].map((i) => i.rule);
+  };
+  assert.ok(rules('--generic').includes('generic-font'));
+  assert.ok(rules('--generic').includes('cliche'));
+  assert.ok(!rules('--generic').includes('dot'));
+  assert.ok(!rules().includes('generic-font'));
+  assert.ok(!rules().includes('cliche'));
+});

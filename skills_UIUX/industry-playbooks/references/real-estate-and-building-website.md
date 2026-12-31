@@ -1,260 +1,263 @@
-# Real Estate & Building Website Playbook
+# Playbook website bất động sản, toà nhà
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `real-estate-and-building-website`). Dùng khi: Domain playbook cho office building, commercial property, real estate project và leasing site. Dùng khi mục tiêu là giới thiệu tài sản, vị trí, tiện ích, thông số, ESG, mặt bằng/availability và tạo qualified lead cho thuê, đầu tư hoặc tham quan mà không biến site thành generic corporate template.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `real-estate-and-building-website`). Dùng cho toà nhà văn phòng, bất động sản thương mại, dự án bất động sản và trang cho thuê. Mục tiêu: giới thiệu tài sản, vị trí, tiện ích, thông số, ESG, mặt bằng còn trống và thu khách thật sự có nhu cầu thuê, đầu tư, tham quan, không biến trang thành mẫu doanh nghiệp chung chung.
 
-## Goal
+## Mục tiêu
 
-Thiết kế website như một **property decision experience**, không phải brochure ảnh đẹp và cũng không phải SaaS/dashboard giả.
+Thiết kế website như một **trải nghiệm ra quyết định về bất động sản**, không phải tờ rơi ảnh đẹp, cũng không phải SaaS hay dashboard giả.
 
-Core logic:
+Logic chính:
 
-`landmark/brand → location fit → workplace/property fit → evidence/specs → experience/amenities → ESG/trust → availability/commercial reality → qualified enquiry/viewing`
+`công trình, thương hiệu → vị trí phù hợp → không gian phù hợp → bằng chứng, thông số → trải nghiệm, tiện ích → ESG, tin cậy → còn trống, thực tế thương mại → hỏi thuê hoặc xem trực tiếp`
 
-## 1. Primary audiences + top tasks
+## 1. Đối tượng chính và việc chính
 
-Không gộp tất cả thành “khách hàng”. Xem xét:
+Không gộp tất cả thành "khách hàng". Xem xét:
 
-| Audience | Typical question | Evidence/decision object | Likely next action |
+| Đối tượng | Câu hỏi thường gặp | Bằng chứng, vật để quyết định | Bước tiếp theo |
 |---|---|---|---|
-| Tenant / company decision maker | Có phù hợp headcount, image, commute, ESG không? | floor plate, specs, location, amenities, ESG | shortlist / viewing |
-| Broker / consultant | Facts, floor plans, availability, contact? | fact sheet, plans, stack, leasing info | enquiry / download |
-| Investor / partner | Asset quality, positioning, operator/developer, ESG? | facts, certifications, location, proof | contact |
-| Visitor / occupier | Đến đâu, vào thế nào, có gì trong tòa nhà? | map, access, directory, services | directions/contact |
+| Khách thuê, người quyết định của công ty | Có hợp số nhân viên, hình ảnh, đi lại, ESG không? | mặt bằng sàn, thông số, vị trí, tiện ích, ESG | đưa vào danh sách ngắn, xem trực tiếp |
+| Môi giới, tư vấn | Dữ kiện, mặt bằng, còn trống, liên hệ ai? | tờ dữ kiện, bản vẽ, sơ đồ tầng, thông tin thuê | hỏi thuê, tải tài liệu |
+| Nhà đầu tư, đối tác | Chất lượng tài sản, định vị, đơn vị vận hành, chủ đầu tư, ESG? | dữ kiện, chứng nhận, vị trí, bằng chứng | liên hệ |
+| Khách đến, người làm trong toà nhà | Đến đâu, vào thế nào, trong toà nhà có gì? | bản đồ, lối vào, bảng chỉ dẫn, dịch vụ | chỉ đường, liên hệ |
 
-Chỉ dùng audience thực sự relevant với project.
+Chỉ dùng đối tượng thật sự liên quan tới dự án.
 
-## 2. Owner goal ↔ user intent
+## 2. Mục tiêu của chủ đầu tư và ý định của người dùng
 
-Bắt buộc map:
+Bắt buộc lập bảng:
 
-| Owner wants to show/prove | User wants to know/decide | Intersection | Best proof | CTA |
+| Chủ đầu tư muốn cho thấy, chứng minh | Người dùng muốn biết, quyết định | Điểm giao | Bằng chứng tốt nhất | Hành động |
 |---|---|---|---|---|
 
-Ví dụ owner muốn show “landmark architecture” nhưng user cần “office fit”; hero có thể tạo landmark impression nhưng floor plan/spec phải xuất hiện đúng decision moment, không bị đẩy xuống cuối chỉ vì photography đẹp.
+Ví dụ chủ đầu tư muốn khoe "kiến trúc biểu tượng" còn người dùng cần "văn phòng phù hợp": phần đầu trang có thể tạo ấn tượng về công
+trình, nhưng mặt bằng và thông số phải xuất hiện đúng lúc quyết định, không bị đẩy xuống cuối chỉ vì ảnh đẹp.
 
-## 3. Page-role matrix
+## 3. Bảng vai trò trang
 
-Whole-site building/leasing redesign nên phân biệt ít nhất các role applicable:
+Thiết kế lại cả website toà nhà, cho thuê nên phân biệt ít nhất các vai trò áp dụng được:
 
-### Overview / Building Story
-Question: “Đây là tài sản gì và vì sao đáng xem tiếp?”
-Possible first anchor: landmark photography, architecture/elevation, signature fact.
+### Tổng quan, câu chuyện toà nhà
+Câu hỏi: "Đây là tài sản gì và vì sao đáng xem tiếp?"
+Điểm nhìn đầu có thể là: ảnh công trình, kiến trúc, mặt đứng, một dữ kiện đặc trưng.
 
-### Location
-Question: “Địa chỉ này có phù hợp business/commute/client access không?”
-Possible first anchor: map/city context/transit diagram, không mặc định property photo.
+### Vị trí
+Câu hỏi: "Địa chỉ này có hợp công việc, đi lại, tiếp khách không?"
+Điểm nhìn đầu có thể là: bản đồ, bối cảnh thành phố, sơ đồ giao thông; không mặc định là ảnh toà nhà.
 
-### Office / Specifications
-Question: “Không gian này có đáp ứng tổ chức/headcount/spec không?”
-Possible first anchor: floor plan, floor plate, elevation, technical/spec object.
+### Văn phòng, thông số
+Câu hỏi: "Không gian này có đáp ứng tổ chức, số người, thông số không?"
+Điểm nhìn đầu có thể là: bản vẽ mặt bằng, diện tích sàn, mặt đứng, vật kỹ thuật.
 
-### Amenities / Experience
-Question: “Một ngày làm việc/tiếp khách ở đây như thế nào?”
-Possible first anchor: workday sequence, hospitality montage, directory/spatial journey.
+### Tiện ích, trải nghiệm
+Câu hỏi: "Một ngày làm việc, tiếp khách ở đây thế nào?"
+Điểm nhìn đầu có thể là: chuỗi một ngày làm việc, bộ ảnh dịch vụ, bảng chỉ dẫn, hành trình trong không gian.
 
-### Sustainability / ESG
-Question: “Claim bền vững có evidence gì?”
-Possible first anchor: certification/evidence/performance metric/system diagram; không mặc định ảnh cây xanh.
+### Bền vững, ESG
+Câu hỏi: "Tuyên bố bền vững có bằng chứng gì?"
+Điểm nhìn đầu có thể là: chứng nhận, bằng chứng, chỉ số vận hành, sơ đồ hệ thống; không mặc định là ảnh cây xanh.
 
-### Availability / Space Finder
-Question: “Có loại không gian nào phù hợp requirement của tôi?”
-Possible first anchor: tower stack, plan, requirement planner, verified availability state.
+### Còn trống, tìm không gian
+Câu hỏi: "Có không gian nào hợp yêu cầu của tôi?"
+Điểm nhìn đầu có thể là: sơ đồ tầng, mặt bằng, công cụ tính nhu cầu, tình trạng trống đã kiểm chứng.
 
-### Leasing / Contact
-Question: “Tôi liên hệ ai và bước tiếp theo là gì?”
-Possible first anchor: contact/action/qualification desk; photography là support, không phải obstacle.
+### Thuê, liên hệ
+Câu hỏi: "Tôi liên hệ ai và bước tiếp theo là gì?"
+Điểm nhìn đầu có thể là: liên hệ, hành động, form hỏi nhu cầu; ảnh chỉ hỗ trợ, không cản đường.
 
-### Utility / Visitor / Resource
-Có thể reuse family khi user intent tương tự.
+### Tiện ích chung, khách đến, tài liệu
+Có thể dùng lại cùng kiểu trang khi ý định người dùng giống nhau.
 
-## 4. Hero / top-of-page diversity rule
+## 4. Quy tắc đa dạng phần đầu trang
 
-Không copy một `large title + copy left + image right` hoặc `full-bleed building photo` cho mọi primary page.
+Không chép một kiểu `tiêu đề lớn + chữ trái + ảnh phải` hay `ảnh toà nhà tràn màn` cho mọi trang chính.
 
-Consistency đến từ:
+Sự nhất quán đến từ:
 
-- typography;
-- grid;
-- color roles;
-- nav;
-- wayfinding motif;
-- border/divider language;
-- motion;
-- verified property assets.
+- kiểu chữ;
+- lưới;
+- vai trò màu;
+- điều hướng;
+- hoạ tiết chỉ dẫn;
+- ngôn ngữ viền, đường chia;
+- chuyển động;
+- tư liệu đã kiểm chứng của toà nhà.
 
-Diversity đến từ **decision object của từng page**.
+Sự đa dạng đến từ **vật để quyết định của từng trang**.
 
-Với 5+ primary page roles, mặc định cần ít nhất 3 top-of-page composition families trừ khi có documented rationale.
+Có từ 5 vai trò trang chính trở lên thì mặc định cần ít nhất 3 kiểu bố cục đầu trang, trừ khi ghi rõ lý do.
 
-## 5. Domain-native visual grammar
+## 5. Ngôn ngữ thị giác của ngành
 
-Xem xét `real-world-artifact-and-domain-metaphor-design` cho:
+Xem [ẩn dụ từ vật thật của ngành](../../brand-distinctiveness-and-visual-signature/references/domain-metaphor/README.md) cho:
 
-- floor plan;
-- blueprint;
-- elevation;
-- building directory;
-- tenant directory;
-- leasing brochure/fact sheet;
-- material/spec sheet;
-- map/transport diagram;
-- tower stack.
+- bản vẽ mặt bằng;
+- bản vẽ kỹ thuật;
+- mặt đứng;
+- bảng chỉ dẫn toà nhà;
+- danh bạ khách thuê;
+- tài liệu cho thuê, tờ dữ kiện;
+- bảng vật liệu, thông số;
+- bản đồ, sơ đồ giao thông;
+- sơ đồ tầng.
 
-Ưu tiên L1–L2 structural/information cues. L3 direct form khi object chính là decision object thật như floor plan. Không tạo skeuomorphic gimmick.
+Ưu tiên gợi ý ở mức cấu trúc, thông tin (L1–L2). Chỉ dùng hình trực tiếp (L3) khi vật đó thật sự là vật để quyết định như bản vẽ mặt
+bằng. Không giả vật thật chỉ để trang trí.
 
-## 6. Visual strategy
+## 6. Hướng thị giác
 
-Architecture photography + spatial storytelling quan trọng nhưng phải phối với practical evidence.
+Ảnh kiến trúc và cách kể chuyện không gian quan trọng, nhưng phải đi cùng bằng chứng thực tế.
 
-Không dùng image chỉ để lấp section.
+Không dùng ảnh chỉ để lấp section.
 
-Media direction phải phân biệt:
+Hướng ảnh phải phân biệt:
 
-- landmark/exterior;
-- arrival/lobby;
-- workspace;
-- amenities/hospitality;
-- city/location context;
-- technical/floor-plan/diagram;
-- people/occupancy khi có asset thật.
+- công trình, ngoại thất;
+- lối vào, sảnh;
+- không gian làm việc;
+- tiện ích, dịch vụ;
+- bối cảnh thành phố, vị trí;
+- kỹ thuật, mặt bằng, sơ đồ;
+- con người, hoạt động khi có ảnh thật.
 
-Nếu asset không đủ, adapt composition thay vì dùng stock generic khiến property mất authenticity.
+Thiếu ảnh thì đổi bố cục, không dùng ảnh kho chung chung khiến toà nhà mất chân thực.
 
-## 7. Location UX
+## 7. Trang vị trí
 
-Không chỉ embed map.
+Không chỉ nhúng bản đồ.
 
-Tùy audience, thể hiện:
+Tuỳ đối tượng, thể hiện:
 
-- business district context;
-- landmarks/embassies/clients;
-- transit/airport/city-center relationships;
-- vehicle/pedestrian access;
-- commute/time only khi source reliable;
-- arrival sequence.
+- khu kinh doanh xung quanh;
+- công trình lớn, đại sứ quán, khách hàng gần đó;
+- quan hệ với giao thông công cộng, sân bay, trung tâm;
+- lối vào cho xe và người đi bộ;
+- thời gian đi lại, chỉ khi nguồn đáng tin;
+- trình tự khi đến nơi.
 
-Map phải giúp decision/orientation, không chỉ trang trí.
+Bản đồ phải giúp quyết định và định hướng, không chỉ trang trí.
 
-## 8. Office/specification UX
+## 8. Văn phòng, thông số
 
-High-value information có thể gồm:
+Thông tin giá trị cao có thể gồm:
 
-- floor plate;
-- usable area/reference plan;
-- capacity/workstation scenario;
-- ceiling/raised floor/MEP;
-- elevators/parking/security;
-- fit-out flexibility;
-- tower/floor context.
+- diện tích sàn;
+- diện tích sử dụng, bản vẽ tham khảo;
+- sức chứa, phương án chỗ ngồi;
+- trần, sàn nâng, cơ điện;
+- thang máy, chỗ đậu xe, an ninh;
+- mức linh hoạt khi hoàn thiện nội thất;
+- vị trí tầng trong toà nhà.
 
 Phân biệt `OFFICIAL/PUBLISHED`, `REPRESENTATIVE`, `CONCEPT`, `UNKNOWN`.
 
-Representative planning scenario không được trình bày như official/live availability.
+Phương án bố trí minh hoạ không được trình bày như tình trạng trống chính thức hay theo thời gian thực.
 
-## 9. Availability / commercial reality
+## 9. Còn trống và thực tế thương mại
 
-Không fabricate:
+Không bịa:
 
-- live vacancy;
-- exact price/rent;
-- floor status;
-- move-in date;
-- booking slot;
-- CRM success.
+- tình trạng trống theo thời gian thực;
+- giá thuê chính xác;
+- tình trạng tầng;
+- ngày vào được;
+- khung giờ đặt hẹn;
+- kết quả gửi vào hệ thống khách hàng.
 
-Phân loại capability `REAL | STATIC | SIMULATED | PARTIAL | UNKNOWN`.
+Phân loại khả năng `REAL | STATIC | SIMULATED | PARTIAL | UNKNOWN`.
 
-Nếu không có live feed, dùng wording như `confirm with leasing`, `availability on request`, hoặc requirement planner minh bạch.
+Không có dữ liệu trực tiếp thì dùng câu như "xác nhận với bộ phận cho thuê", "liên hệ để biết tình trạng trống", hoặc công cụ tính nhu
+cầu minh bạch.
 
-Không dùng “Book this floor” nếu hành vi chỉ prepare email/form enquiry.
+Không ghi "Đặt tầng này" nếu nút chỉ soạn email hay form hỏi.
 
-## 10. Amenities UX
+## 10. Tiện ích
 
-Không chỉ card grid các tiện ích.
+Không chỉ là lưới card tiện ích.
 
-Có thể organize theo:
+Có thể sắp theo:
 
-- workday sequence;
-- spatial zones;
-- visitor vs tenant need;
-- hospitality/service moments;
-- directory/location in building.
+- trình tự một ngày làm việc;
+- khu vực trong toà nhà;
+- nhu cầu của khách đến so với khách thuê;
+- khoảnh khắc dịch vụ;
+- bảng chỉ dẫn, vị trí trong toà nhà.
 
-Mục tiêu là giúp user hình dung employee/client experience.
+Mục tiêu là giúp người dùng hình dung trải nghiệm của nhân viên và khách của họ.
 
-## 11. Sustainability / trust
+## 11. Bền vững, tin cậy
 
-Certification logo không đủ.
+Logo chứng nhận chưa đủ.
 
 Ưu tiên:
 
-`claim → certification/source → measurable evidence/system → tenant/business implication`
+`tuyên bố → chứng nhận, nguồn → bằng chứng đo được, hệ thống → ý nghĩa với khách thuê, doanh nghiệp`
 
-Không biến ESG page thành ảnh xanh + buzzword.
+Không biến trang ESG thành ảnh xanh kèm từ thời thượng.
 
-## 12. Leasing conversion
+## 12. Chuyển đổi cho thuê
 
-CTA theo commitment thực tế:
+Nút theo mức cam kết thật:
 
-`View facts/plan → confirm fit/availability → request viewing → leasing enquiry`
+`Xem dữ kiện, mặt bằng → xác nhận phù hợp, còn trống → hẹn xem → hỏi thuê`
 
-Download brochure chỉ khi file thật tồn tại.
+Chỉ có nút tải tài liệu khi file thật tồn tại.
 
-Form qualification chỉ hỏi dữ liệu cần thiết cho next step; không tạo 12 field nếu chưa có rationale.
+Form chỉ hỏi dữ liệu cần cho bước tiếp theo; không tạo 12 trường khi chưa có lý do.
 
-CTA label phải đúng system reality.
+Nhãn nút phải đúng với điều hệ thống làm thật.
 
-## 13. Mobile strategy
+## 13. Điện thoại
 
-Mobile không stack desktop đơn thuần.
+Bản điện thoại không chỉ là xếp chồng bản máy tính.
 
-Check riêng:
+Kiểm riêng:
 
-- map interaction/alternative;
-- floor-plan readability/zoom/download;
-- tower stack simplification;
-- sticky contact/viewing CTA không che content;
-- phone/email action;
-- long spec tables;
-- image crops;
-- menu density.
+- thao tác trên bản đồ, phương án thay thế;
+- mặt bằng đọc được, phóng được, tải được;
+- sơ đồ tầng rút gọn;
+- nút liên hệ, hẹn xem cố định không che nội dung;
+- nút gọi, gửi email;
+- bảng thông số dài;
+- cách cắt ảnh;
+- mật độ menu.
 
-## 14. Design Contract output
+## 14. Phần đóng góp vào cam kết thiết kế
 
-Cho substantial redesign, domain playbook phải đóng góp vào Design Contract:
+Khi thiết kế lại lớn, playbook phải đóng góp vào cam kết thiết kế:
 
-| Page role | Audience/task | Owner message | First visual anchor | Decision object | Proof | CTA | Mobile transformation |
+| Vai trò trang | Đối tượng, việc | Thông điệp của chủ đầu tư | Điểm nhìn đầu | Vật để quyết định | Bằng chứng | Hành động | Biến đổi trên điện thoại |
 |---|---|---|---|---|---|---|---|
 
 Thêm:
 
-- verified property facts/assets;
-- availability/system reality;
-- domain-artifact candidates;
-- reference roles;
-- visual signature;
-- anti-template rules.
+- dữ kiện, tư liệu đã kiểm chứng;
+- tình trạng trống, khả năng thật của hệ thống;
+- vật của ngành có thể dùng;
+- vai trò của từng tham khảo;
+- dấu ấn thị giác;
+- quy tắc chống nhìn như mẫu có sẵn.
 
-## 15. Acceptance criteria
+## 15. Tiêu chí đạt
 
-- [ ] Primary audiences/top tasks đã phân biệt.
-- [ ] Owner goal ↔ user intent được map.
-- [ ] Location/specs/amenities/ESG/availability dùng evidence phù hợp task.
-- [ ] Primary page roles không bị ép vào một universal hero shell.
-- [ ] Có domain-native decision objects như map/floor plan/elevation/spec khi relevant.
-- [ ] Visual assets đúng property hoặc status rõ.
-- [ ] Availability/pricing/booking không bị fabricate.
-- [ ] Leasing CTA đúng mức commitment/system reality.
-- [ ] Mobile map/plan/contact usable.
-- [ ] Nếu che logo, site vẫn có domain/brand grammar rõ hơn generic corporate template.
+- [ ] Đã phân biệt đối tượng chính và việc chính.
+- [ ] Đã đối chiếu mục tiêu chủ đầu tư với ý định người dùng.
+- [ ] Vị trí, thông số, tiện ích, ESG, tình trạng trống dùng bằng chứng hợp với việc.
+- [ ] Các trang chính không bị ép vào một kiểu đầu trang.
+- [ ] Có vật để quyết định của ngành như bản đồ, mặt bằng, mặt đứng, thông số khi liên quan.
+- [ ] Ảnh đúng toà nhà, hoặc ghi rõ tình trạng.
+- [ ] Không bịa tình trạng trống, giá, đặt hẹn.
+- [ ] Nút cho thuê đúng mức cam kết và khả năng thật.
+- [ ] Bản đồ, mặt bằng, liên hệ dùng tốt trên điện thoại.
+- [ ] Che logo đi, website vẫn có ngôn ngữ ngành và thương hiệu rõ hơn mẫu doanh nghiệp chung chung.
 
-## Anti-patterns
+## Lỗi hay gặp
 
-- Trang nào cũng exterior hero + title.
-- Mọi content biến thành rounded cards.
-- “Luxury” = black + gold khi brand không hỗ trợ.
-- Fake live availability/dashboard.
-- ESG = ảnh cây + badge.
-- Location = một map embed không context.
-- Office spec bị giấu sau lifestyle photography.
-- Booking language trong static/mailto prototype.
+- Trang nào cũng là ảnh ngoại thất kèm tiêu đề.
+- Mọi nội dung thành card bo tròn.
+- "Sang trọng" bằng đen và vàng khi thương hiệu không ủng hộ.
+- Tình trạng trống, dashboard giả như thời gian thực.
+- ESG là ảnh cây kèm huy hiệu.
+- Trang vị trí chỉ có bản đồ nhúng, không bối cảnh.
+- Thông số văn phòng bị giấu sau ảnh lối sống.
+- Dùng chữ "đặt chỗ" trong bản mẫu tĩnh hay chỉ gửi email.

@@ -58,13 +58,14 @@ Mở lần lượt các ảnh trong `images/`. Với mỗi ảnh, trả lời ba
 
 Ghi câu trả lời vào `cold` trong `review.json` trước khi đọc brief. Không sửa lại sau khi đọc brief.
 
-## Vòng 2: chấm theo brief và rubric
+## Vòng 2: tìm lỗi theo brief và vai trò người dùng
 
 1. Đọc `brief.md`, rồi `rubric.md`.
 2. Soát từng hard fail (HF-1 tới HF-10). Hard fail nào thấy được trên ảnh thì ghi mã, ảnh, và điều thấy.
    Điều không kiểm được từ ảnh (bàn phím, trình đọc màn hình, chữ phóng to) ghi vào `not_checked`.
-3. Chấm 10 chiều, từ 1 tới 5. Mỗi điểm dưới 4 cần ít nhất một ghi nhận: chiều, ảnh, phần tử, cách sửa.
-4. Ngưỡng của cỡ việc **{size}**: {threshold}.
+3. Với từng vai trò người dùng nêu trong brief, xem ảnh theo đúng thứ tự họ đi: có biết đang ở đâu, bấm gì tiếp, điều họ
+   lo có được trả lời ngay chỗ bấm không? Mỗi chỗ kẹt ghi vào `observations`: chiều liên quan, ảnh, phần tử, cách sửa.
+4. **Không chấm điểm** và không nhận xét đẹp hay xấu; phần nhìn do chủ repo quyết định. Cỡ việc: **{size}**.
 
 ## Trả về
 
@@ -81,16 +82,6 @@ agent. Agent ở phiên độc lập vẫn là `agent-heuristic`, nhưng đượ
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def threshold_text(size: str) -> str:
-    avg, floor = THRESHOLDS[size]
-    if size == "XS":
-        return "không hard fail trên màn bị ảnh hưởng"
-    if size == "S":
-        return "không hard fail, các chiều liên quan ≥ 3"
-    extra = "".join(f", chiều {d} ≥ {v}" for d, v in DIMENSION_FLOORS.get(size, {}).items())
-    return f"không hard fail, trung bình ≥ {avg}, không chiều nào < {floor}{extra}"
 
 
 def make(args: argparse.Namespace) -> int:
@@ -123,13 +114,12 @@ def make(args: argparse.Namespace) -> int:
     shutil.copy2(RUBRIC, out / "rubric.md")
     manifest["inputs"] = {name: sha256(out / name) for name in ("brief.md", "rubric.md")}
     questions = "\n".join(f"{i}. {q}" for i, q in enumerate(COLD_QUESTIONS, 1))
-    (out / "REVIEWER.md").write_text(REVIEWER.format(questions=questions, size=args.size, threshold=threshold_text(args.size)), encoding="utf-8")
+    (out / "REVIEWER.md").write_text(REVIEWER.format(questions=questions, size=args.size), encoding="utf-8")
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     template = {
         "reviewer": {"id": "", "kind": "agent-heuristic | expert-review", "independent": True},
         "cold": {name: {q: "" for q in COLD_QUESTIONS} for name in manifest["images"]},
         "hard_fails": [{"code": "HF-n", "image": "", "observation": ""}],
-        "scores": {d: 0 for d in DIMENSIONS},
         "observations": [{"dimension": "1-10", "image": "", "element": "", "fix": ""}],
         "not_checked": ["bàn phím", "trình đọc màn hình", "chữ phóng 200%"],
     }
@@ -201,8 +191,13 @@ def verify(args: argparse.Namespace) -> int:
         if item.get("code") not in HARD_FAILS or item.get("image") not in images or not str(item.get("observation", "")).strip():
             errors.append(f"hard fail không hợp lệ: {item}")
 
-    scores = review.get("scores", {})
-    if set(scores) != set(DIMENSIONS) or any(type(v) not in (int, float) or not math.isfinite(v) or not 1 <= v <= 5 for v in scores.values()):
+    # Hồ sơ mới không có điểm; hồ sơ cũ đã chấm thì vẫn kiểm điểm như trước để giữ được bằng chứng.
+    scores = review.get("scores")
+    if scores is None:
+        for note in review.get("observations", []):
+            if note.get("image") not in images or not str(note.get("fix", "")).strip():
+                errors.append(f"ghi nhận cần tên ảnh và cách sửa: {note}")
+    elif set(scores) != set(DIMENSIONS) or any(type(v) not in (int, float) or not math.isfinite(v) or not 1 <= v <= 5 for v in scores.values()):
         errors.append("scores cần đủ 10 chiều, mỗi chiều từ 1 tới 5")
     else:
         notes = review.get("observations", [])
@@ -214,6 +209,12 @@ def verify(args: argparse.Namespace) -> int:
         for e in errors:
             print(f"LỖI: {e}")
         return 1
+
+    if scores is None:
+        found = len(review.get("observations", []))
+        print(f"hồ sơ hợp lệ: {len(images)} ảnh, {len(hard)} hard fail, {found} chỗ cần sửa")
+        print(f"{'CÒN HARD FAIL' if hard else 'KHÔNG HARD FAIL'}  (người duyệt: {reviewer['kind']}, độc lập: {reviewer['independent']})")
+        return 0
 
     size = manifest.get("size", "M")
     avg = sum(scores.values()) / len(scores)

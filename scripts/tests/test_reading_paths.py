@@ -52,6 +52,23 @@ def remap_merged(body, base):
 
 
 class ReadingPathsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            reading.ensure_baseline()
+        except SystemExit as stop:
+            raise AssertionError(str(stop)) from None
+
+    def test_missing_baseline_says_how_to_fix(self):
+        original = reading.BASELINE
+        reading.BASELINE = '0' * 40
+        try:
+            with self.assertRaises(SystemExit) as stop:
+                reading.ensure_baseline()
+        finally:
+            reading.BASELINE = original
+        self.assertIn('git fetch --depth=1 origin', str(stop.exception))
+
     def test_representative_m_paths_below_budget(self):
         for name, item in reading.build()['paths'].items():
             with self.subTest(path=name):

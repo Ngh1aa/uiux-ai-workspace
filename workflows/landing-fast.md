@@ -15,7 +15,9 @@ trọng (như bỏ qua playbook ngành). Mười một bước dưới đây là
 3. **Tạo khung:** `node scripts/new-project.cjs <thư mục> --kind landing`. Khung có sẵn chỗ giữ ảnh, menu, form
    có màn kết quả và chuyển động có bản tĩnh. Chỉ giữ phần brief yêu cầu. Khung không bắt buộc: phong cách khác
    xa bố cục của khung thì dựng từ trang trắng, vẫn giữ `data-flow-form` và `[data-result]` để bấm thử được.
-4. **Ghi năm dòng vào `DESIGN-NOTES.md`** trước khi dựng: nguồn phong cách (mẫu hoặc bộ gu), một ý tưởng của ngành thành hình
+4. **Điền bảng vai trò người dùng rồi ghi năm dòng vào `DESIGN-NOTES.md`** trước khi dựng. Bảng vai trò theo
+   [user-roles](user-roles.md): hai đến bốn người trong hoàn cảnh cụ thể, thứ tự khối theo câu hỏi của vai trò chính.
+   Năm dòng: nguồn phong cách (mẫu hoặc bộ gu), một ý tưởng của ngành thành hình
    khối hoặc chuyển động, họ chữ, màu (nền, chữ, một màu nhấn), bo góc.
 5. **Đổi `brand.css`** theo năm dòng đó, rồi chạy `python3 design-system/scripts/check-brand.py brand.css`.
 6. **Đặt ảnh thật vào mọi khung ảnh** trước khi chụp cho chủ repo. Trang toàn khung xám qua được checker nhưng
@@ -27,7 +29,8 @@ trọng (như bỏ qua playbook ngành). Mười một bước dưới đây là
    khác cấu trúc, không chỉ khác màu. Làm sát một mẫu thì một hướng theo mẫu là đủ.
 8. **Mỗi thứ bấm được dẫn tới chỗ thật.** Chưa có trang đích thì ghi trong ghi chú giao, không để `href="#"`.
 9. **Soát một lệnh:** `node scripts/design-check.cjs <trang.html> --kind web`. Lệnh soát nguồn, render ở bốn cỡ
-   màn, thương hiệu và bấm thử thật (menu, Back, form có `data-flow-form`, giảm chuyển động).
+   màn, thương hiệu và bấm thử thật (menu, Back, form có `data-flow-form`, giảm chuyển động). Rồi tự đi thử đường
+   của từng vai trò.
 10. **Mở ảnh** 390 và 1440 px, sáng và tối, đối chiếu TASTE và phong cách đã chọn.
 11. **Giao:** ảnh hai hướng, link bản bấm được, lỗi đã soát, điều chưa kiểm (`UNKNOWN`), dữ liệu mẫu, ảnh kho
     đang giữ chỗ cho ảnh của khách (kèm `CREDITS.md`). Phần nhìn ghi `CHƯA DUYỆT`; chủ repo chọn hướng và chấm.

@@ -1,40 +1,41 @@
-# Portfolio Website Playbook
+# Playbook website portfolio
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `portfolio-website`). Dùng khi: Domain playbook cho agency, studio, designer, architect và individual portfolio. Dùng khi website cần biến work samples thành bằng chứng năng lực, giải thích process/services và tạo enquiry/job opportunity thay vì chỉ là gallery đẹp.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `portfolio-website`). Dùng cho agency, studio, nhà thiết kế, kiến trúc sư và portfolio cá nhân. Website biến sản phẩm đã làm thành bằng chứng năng lực, giải thích quy trình, dịch vụ và mang về liên hệ hoặc cơ hội việc làm, không chỉ là bộ ảnh đẹp.
 
-## Core journey
+## Hành trình chính
 
-`First impression → relevant work → understand role/process → proof of quality → fit → contact`
+`Ấn tượng đầu → dự án liên quan → hiểu vai trò, quy trình → bằng chứng chất lượng → thấy hợp → liên hệ`
 
-## Case study > gallery
+## Câu chuyện dự án quan trọng hơn bộ ảnh
 
-Mỗi featured project nên trả lời:
+Mỗi dự án nổi bật nên trả lời:
 
-- Context/client/problem.
-- Role/scope.
-- Constraints.
-- Approach/key decisions.
-- Output.
-- Result/impact nếu có.
+- Bối cảnh, khách hàng, vấn đề.
+- Vai trò, phạm vi.
+- Ràng buộc.
+- Cách tiếp cận, quyết định chính.
+- Sản phẩm làm ra.
+- Kết quả, tác động nếu có.
 
-Không cần mọi project dài, nhưng ít nhất featured work phải có narrative.
+Không cần dự án nào cũng dài, nhưng dự án nổi bật phải có câu chuyện.
 
-## Homepage
+## Trang chủ
 
-- Clear positioning.
-- Selected work.
-- Capabilities/services.
-- Credibility/client proof.
-- Contact availability.
+- Định vị rõ ràng.
+- Dự án chọn lọc.
+- Năng lực, dịch vụ.
+- Bằng chứng từ khách hàng.
+- Cách liên hệ, tình trạng nhận việc.
 
-## Visual craft
+## Tay nghề thị giác
 
-Portfolio có thể expressive hơn corporate site, nhưng navigation, readability, mobile và project comparison vẫn phải rõ. Motion không được khiến user “chờ xem showreel” trước khi tìm work.
+Portfolio có thể biểu cảm hơn website doanh nghiệp, nhưng điều hướng, độ dễ đọc, điện thoại và việc so sánh các dự án vẫn phải rõ.
+Chuyển động không được bắt người xem chờ hết đoạn giới thiệu mới thấy dự án.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] Positioning rõ.
-- [ ] Featured work giải thích contribution/outcome.
-- [ ] Contact path visible.
-- [ ] Mobile project media/crop tốt.
-- [ ] Motion không block browsing.
+- [ ] Định vị rõ.
+- [ ] Dự án nổi bật nói rõ đóng góp và kết quả.
+- [ ] Đường tới liên hệ dễ thấy.
+- [ ] Ảnh dự án và cách cắt ảnh tốt trên điện thoại.
+- [ ] Chuyển động không cản việc xem.

@@ -562,3 +562,44 @@ test('không chọn bộ gu thì bỏ luật phong cách (gradient, nối " · "
   assert.ok(!rules.includes('gradient-surface'));
   assert.ok(rules.includes('small-text'));
 });
+
+function runPage(body, css, args = []) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'taste-ux-'));
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4nGNkYPhfz8DAwAAABgUBAQxvhwAAAABJRU5ErkJggg==', 'base64');
+  fs.writeFileSync(path.join(dir, 'a.png'), png);
+  fs.writeFileSync(path.join(dir, 'page.html'), `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t</title><style>${BASE}${css}</style></head><body>${body}</body></html>`);
+  const out = path.join(dir, 'out.json');
+  spawnSync(process.execPath, [SCRIPT, path.join(dir, 'page.html'), '--root', dir, '--theme', 'light', '--no-axe', ...args, '--json', out], { encoding: 'utf8' });
+  const screens = JSON.parse(fs.readFileSync(out, 'utf8')).results.flatMap((r) => r.screens);
+  return screens.flatMap((s) => [...s.errors, ...s.warnings]).map((i) => i.rule);
+}
+const PHONE = ['--width', '390'];
+const DESKTOP = ['--width', '1280'];
+
+test('trải nghiệm: ô nhập chữ nhỏ, ảnh méo, nút chính dưới màn đầu, lớp phủ lúc mở', () => {
+  const page = (css, extra = '') => runPage(`<main><section><h1>Đóng bàn theo kích thước nhà bạn</h1><p class="gap">Từ 4.600.000 ₫</p><a class="btn" href="b.html">Xem giá</a></section><section><label for="t">Họ tên</label><input id="t"><img src="a.png" alt="Bàn"></section></main>${extra}`,
+    `input{font-size:16px;min-height:44px}img{display:block;width:200px;height:100px}.btn{display:inline-block;background:#253a7e;color:#fff;padding:12px 20px}${css}`, PHONE);
+  const good = page('');
+  for (const rule of ['input-zoom', 'image-distorted', 'first-action', 'popup-on-load']) assert.ok(!good.includes(rule), rule);
+  assert.ok(page('input{font-size:14px}').includes('input-zoom'));
+  assert.ok(page('img{height:200px}').includes('image-distorted'));
+  assert.ok(!page('img{height:200px;object-fit:cover}').includes('image-distorted'));
+  assert.ok(page('.gap{margin-bottom:900px}').includes('first-action'));
+  assert.ok(page('.pop{position:fixed;inset:0;background:#fff}', '<div class="pop">Nhận tin</div>').includes('popup-on-load'));
+});
+
+test('trải nghiệm: dòng chữ quá dài trên màn rộng', () => {
+  const text = 'Xưởng đến đo tại nhà rồi gửi bản vẽ để bạn duyệt trước khi đóng. '.repeat(6);
+  assert.ok(runPage(`<main><p>${text}</p></main>`, '', DESKTOP).includes('line-length'));
+  assert.ok(!runPage(`<main><p style="max-width:640px">${text}</p></main>`, '', DESKTOP).includes('line-length'));
+});
+
+test('--generic: hero căn giữa không ảnh và ba khối giống nhau; không cờ thì im', () => {
+  const body = '<main><section><h1>Quản lý kho</h1><a href="a.html">Dùng thử</a></section><div class="row"><div><h3>Nhanh</h3><p>Xử lý tức thì</p></div><div><h3>Gọn</h3><p>Ít thao tác</p></div><div><h3>Rẻ</h3><p>Không phí ẩn</p></div></div></main>';
+  const css = 'section{text-align:center}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}';
+  const found = runPage(body, css, [...DESKTOP, '--generic']);
+  assert.ok(found.includes('hero-centered'));
+  assert.ok(found.includes('same-cards'));
+  const quiet = runPage(body, css, DESKTOP);
+  assert.ok(!quiet.includes('hero-centered') && !quiet.includes('same-cards'));
+});

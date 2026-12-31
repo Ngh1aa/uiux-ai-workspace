@@ -41,11 +41,11 @@
   const button = form.querySelector('[type="submit"], button:not([type])');
   const fields = [...form.querySelectorAll('input:not([type="hidden"]), select, textarea')];
   const texts = fields.filter((f) => f.tagName !== 'SELECT' && f.type !== 'checkbox' && f.type !== 'radio');
-  const needed = texts.filter((f) => f.required);
+  const needed = fields.filter((f) => f.required && f.type !== 'checkbox' && f.type !== 'radio');
   const gate = needed.length ? needed : texts;
   const pad = (n) => String(n).padStart(2, '0');
   const errorOf = (field) => document.getElementById((field.getAttribute('aria-describedby') || '').split(' ')[0]);
-  const PATTERNS = { email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, tel: /^[0-9 +().-]{9,}$/ };
+  const PATTERNS = { email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, tel: /^(?=(?:\D*\d){9,12}\D*$)[0-9 +().-]+$/ };
   const valid = (field) => {
     const value = field.value.trim();
     // Ô không bắt buộc để trống là hợp lệ; ô duy nhất của form thì luôn phải nhập (nút gửi đã khoá khi trống).
@@ -88,7 +88,11 @@
       // Tên ô có thể chứa ký tự không hợp lệ trong selector (topics[]): so tên thuộc tính, không dựng selector.
       if (!field.name || ((field.type === 'radio' || field.type === 'checkbox') && !field.checked)) return;
       const slot = [...result.querySelectorAll('*')].find((el) => el.hasAttribute(`data-result-${field.name}`.toLowerCase()));
-      if (slot) slot.textContent = display(field);
+      if (!slot) return;
+      slot.textContent = display(field);
+      // Ô không bắt buộc để trống thì ẩn cả dòng, không hiện nhãn mà thiếu giá trị.
+      const row = slot.closest('dl > div');
+      if (row) row.hidden = slot.textContent === '';
     });
     const now = new Date();
     const time = result.querySelector('[data-result-time]');

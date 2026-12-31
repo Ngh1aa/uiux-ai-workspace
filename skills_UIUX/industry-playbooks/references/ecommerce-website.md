@@ -1,59 +1,61 @@
-# Ecommerce Website Playbook
+# Playbook website bán hàng
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `ecommerce-website`). Dùng khi: Domain playbook cho ecommerce/catalogue website. Dùng khi có product discovery, category, search/filter, comparison, PDP, wishlist/cart/checkout hoặc lead-to-purchase flow cần tối ưu findability, product confidence, conversion và post-purchase UX mà không dùng dark patterns.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `ecommerce-website`). Dùng khi website có danh mục, tìm kiếm, bộ lọc, so sánh, trang sản phẩm, yêu thích, giỏ hàng, thanh toán, hoặc luồng từ hỏi mua tới mua. Mục tiêu: dễ tìm, yên tâm khi chọn, mua được và chăm sóc sau mua, không dùng mẫu lừa người dùng.
 
-## Core journey
+## Hành trình chính
 
-`Discover → browse/search → narrow/filter → compare → evaluate PDP → cart → checkout → confirmation → post-purchase`
+`Khám phá → duyệt hoặc tìm → thu hẹp, lọc → so sánh → xem trang sản phẩm → giỏ hàng → thanh toán → xác nhận → sau mua`
 
-## Catalogue UX
+## Danh mục
 
-- Category naming theo customer language.
-- Filters chỉ dựa trên attributes thật có giá trị chọn mua.
-- Selected filters visible và removable.
-- Sort options ít nhưng meaningful.
-- Product cards hiển thị đủ info để quyết định có mở PDP hay không.
+- Tên danh mục dùng từ của khách.
+- Bộ lọc chỉ dựa trên thuộc tính thật và có ích khi chọn mua.
+- Bộ lọc đang chọn luôn nhìn thấy và bỏ được.
+- Ít cách sắp xếp nhưng cách nào cũng có nghĩa.
+- Thẻ sản phẩm đủ thông tin để quyết định có mở trang sản phẩm hay không.
 
-## Search
+## Tìm kiếm
 
-Search phải có scope rõ, useful no-results recovery và preserve query/filter state khi quay lại listing.
+Phạm vi tìm rõ ràng, có gợi ý khi không ra kết quả, giữ từ khoá và bộ lọc khi quay lại danh sách.
 
-## Product detail page
+## Trang sản phẩm
 
 Ưu tiên:
 
-- Product name/value.
-- Price/availability nếu applicable.
-- High-quality media.
-- Variant selection.
-- Key specs/benefits.
-- Shipping/returns/warranty.
-- Reviews/proof nếu có.
-- Related/compatible products có rationale.
+- Tên và giá trị của sản phẩm.
+- Giá, tình trạng còn hàng nếu có.
+- Ảnh chất lượng cao.
+- Chọn phiên bản.
+- Thông số và lợi ích chính.
+- Giao hàng, đổi trả, bảo hành.
+- Đánh giá, bằng chứng nếu có.
+- Sản phẩm liên quan hoặc dùng kèm, có lý do.
 
-Không giấu critical cost hoặc availability tới cuối checkout.
+Không giấu chi phí quan trọng hay tình trạng hết hàng tới cuối bước thanh toán.
 
-## Comparison
+## So sánh
 
-Nếu products có specs phức tạp, provide compare flow với aligned attributes và highlight difference, không chỉ đặt nhiều card cạnh nhau.
+Sản phẩm có thông số phức tạp thì có luồng so sánh, thuộc tính thẳng hàng và làm nổi chỗ khác nhau, không chỉ đặt nhiều
+card cạnh nhau.
 
-## Cart/checkout
+## Giỏ hàng và thanh toán
 
-- Preserve cart.
-- Editable quantity/variant.
-- Transparent costs.
-- Guest checkout nếu business cho phép.
-- Validation inline, data không mất sau error.
-- Order confirmation có summary + next step.
+- Giữ giỏ hàng.
+- Sửa được số lượng và phiên bản.
+- Chi phí minh bạch.
+- Mua không cần tài khoản nếu chính sách bán hàng cho phép.
+- Báo lỗi ngay tại trường, dữ liệu không mất sau khi lỗi.
+- Màn xác nhận đơn có tóm tắt và bước tiếp theo.
 
-## Ethics
+## Đạo đức
 
-Không dùng fake scarcity, preselected paid add-ons, hidden unsubscribe, confusing confirm/cancel hierarchy hoặc countdown giả.
+Không tạo khan hiếm giả, không chọn sẵn món mua thêm có tính tiền, không giấu nút huỷ đăng ký, không làm lẫn nút xác nhận với
+nút huỷ, không đếm ngược giả.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] User tìm và lọc product hiệu quả.
-- [ ] PDP trả lời key purchase questions.
-- [ ] Cost/availability minh bạch.
-- [ ] Cart/checkout recovery tốt.
-- [ ] Mobile filters/variants/checkout usable.
+- [ ] Người dùng tìm và lọc sản phẩm hiệu quả.
+- [ ] Trang sản phẩm trả lời các câu hỏi chính khi mua.
+- [ ] Chi phí và tình trạng còn hàng minh bạch.
+- [ ] Khôi phục tốt khi lỗi ở giỏ hàng và thanh toán.
+- [ ] Bộ lọc, chọn phiên bản, thanh toán dùng tốt trên điện thoại.

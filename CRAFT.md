@@ -60,7 +60,7 @@ bàn giao. Chuẩn chất lượng trong `TASTE.md` vẫn luôn áp.
 - Số liệu, lời chứng thực, logo khách hàng bịa trông như thật mà không ghi chú "minh hoạ" trong phần bàn giao.
 - "Lorem ipsum", "John Doe", "Acme Inc".
 
-Checker chỉ bắt một phần danh sách này và chỉ khi chạy với một bộ gu (`--style`); phần còn lại phải nhìn ảnh.
+Chưa ghi nguồn phong cách thì `design-check` cảnh báo phần đo được của danh sách này; phần còn lại phải nhìn ảnh.
 
 ## 3. Số liệu cốt lõi
 

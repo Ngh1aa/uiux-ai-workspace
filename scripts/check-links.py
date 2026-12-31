@@ -28,6 +28,13 @@ def markdown_files() -> list[Path]:
     )
 
 
+# SHA-256 (xuống dòng LF) của các bản rubric cũ mà hồ sơ duyệt đã chép. Sửa rubric thì thêm hash bản trước vào đây,
+# để hồ sơ lịch sử giữ nguyên từng byte mà link vẫn được kiểm theo chỗ gốc của rubric.
+OLD_RUBRICS = {
+    "3ebb34b333cb9e27f0fc5fc09a850159e57232b6b4cc0b36cfce308f822656f4",  # tới 31/12/2026, bản còn chấm điểm 1-5
+}
+
+
 def link_context(path: Path) -> Path:
     """Resolve byte-preserved packet inputs from their verified canonical origin.
 
@@ -45,8 +52,11 @@ def link_context(path: Path) -> Path:
             return path.parent
         candidates = ([ROOT / "skills_UIUX/design-critique-and-rationale/references/quality-bar-rubric.md"]
                       if path.name == "rubric.md" else list((ROOT / "benchmarks/briefs").glob("*.md")))
+        text = path.read_text(encoding="utf8")
+        if path.name == "rubric.md" and hashlib.sha256(text.encode("utf8")).hexdigest() in OLD_RUBRICS:
+            return candidates[0].parent
         for source in candidates:
-            if source.is_file() and source.read_text(encoding="utf8") == path.read_text(encoding="utf8"):
+            if source.is_file() and source.read_text(encoding="utf8") == text:
                 return source.parent
     except (OSError, ValueError, TypeError, AttributeError):
         pass

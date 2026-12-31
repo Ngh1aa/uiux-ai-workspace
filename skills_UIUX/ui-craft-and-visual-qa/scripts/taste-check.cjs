@@ -18,6 +18,8 @@
  *   --reflow              soát thêm ở 320 px (tương đương phóng to 400% trên 1280 px, WCAG 1.4.10):
  *                         chỉ bắt tràn ngang. Dùng cho website, không dùng cho trang có khung điện thoại cố định
  *   --no-axe              bỏ axe-core dù có cài
+ *   --generic             thêm cảnh báo "mặc định vô thức" (CRAFT.md mục 2); design-check tự bật khi chưa ghi
+ *                         nguồn phong cách: hero-centered, same-cards, all-centered, gradient-surface, glow, tile-rainbow, eyebrow
  *   --layout strict       coi các cảnh báo bố cục (void, coverage, flat-scale, thin-highlight,
  *                         panel-void, panel-orphan, card-inset, card-wide, table-scroll) là lỗi;
  *                         dùng cho màn desktop và artboard canvas trước khi giao
@@ -99,7 +101,7 @@ const TYPES = {
 };
 
 function parseArgs(argv) {
-  const opts = { pages: [], root: process.cwd(), widths: [], height: 844, theme: 'both', screenshot: '', json: '', format: 'png', name: '', reflow: false, axe: true, layout: 'warn', style: '' };
+  const opts = { pages: [], root: process.cwd(), widths: [], height: 844, theme: 'both', screenshot: '', json: '', format: 'png', name: '', reflow: false, axe: true, layout: 'warn', style: '', generic: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const next = () => {
@@ -113,6 +115,7 @@ function parseArgs(argv) {
     else if (arg === '--no-axe') opts.axe = false;
     else if (arg === '--layout') opts.layout = next();
     else if (arg === '--style') opts.style = next();
+    else if (arg === '--generic') opts.generic = true;
     else if (arg === '--height') opts.height = Number(next());
     else if (arg === '--theme') opts.theme = next();
     else if (arg === '--locale') opts.locale = next();
@@ -153,7 +156,7 @@ function serve(root) {
 
 /* Kiểm tra trong trang nằm ở thư mục taste-check/, chia theo nhóm luật. Ghép thành một biểu thức
  * để Playwright chạy trong trang; giữ đúng thứ tự file vì các file dùng chung phạm vi. */
-const PAGE_FILES = ['shared.js', 'text.js', 'card.js', 'layout.js', 'chart.js', 'audit.js'];
+const PAGE_FILES = ['shared.js', 'text.js', 'card.js', 'layout.js', 'chart.js', 'generic.js', 'ux.js', 'audit.js'];
 function pageAuditSource() {
   const dir = path.join(__dirname, 'taste-check');
   const body = PAGE_FILES.map((file) => fs.readFileSync(path.join(dir, file), 'utf8')).join('\n');
@@ -268,7 +271,7 @@ async function main() {
           tab.on('response', (res) => { if (res.status() >= 400) failedRequests.push(`${res.url()} (HTTP ${res.status()})`); });
           await tab.goto(url, { waitUntil: 'networkidle' });
           await tab.evaluate(() => document.fonts && document.fonts.ready);
-          let screens = (await tab.evaluate(auditSource)).map((sc) => ({ ...sc, errors: keep(sc.errors, opts.style), warnings: keep(sc.warnings, opts.style) }));
+          let screens = (await tab.evaluate(auditSource)).map((sc) => ({ ...sc, errors: keep(sc.errors, opts.style, opts.generic), warnings: keep(sc.warnings, opts.style, opts.generic) }));
           if (opts.layout === 'strict') {
             const LAYOUT = ['void', 'coverage', 'flat-scale', 'thin-highlight', 'panel-void', 'panel-orphan', 'card-inset', 'card-wide', 'table-scroll'];
             screens = screens.map((sc) => ({

@@ -1,42 +1,44 @@
-# News & Media Website Playbook
+# Playbook website tin tức, báo chí
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `news-and-media-website`). Dùng khi: Domain playbook cho news, magazine, publication và content-heavy portal. Dùng khi website cần xử lý recency, taxonomy, article readability, discovery, search, related content, newsletter và lượng lớn content mà vẫn giữ hierarchy, performance và trust.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `news-and-media-website`). Dùng cho báo, tạp chí, ấn phẩm và cổng nhiều nội dung: xử lý độ mới, phân loại, độ dễ đọc của bài, khám phá, tìm kiếm, bài liên quan, bản tin và lượng bài lớn mà vẫn giữ thứ bậc, tốc độ và độ tin cậy.
 
-## Core tasks
+## Việc chính
 
-`Scan latest → identify relevance → read → explore topic/author → save/share/subscribe`
+`Lướt tin mới → nhận ra bài liên quan → đọc → xem thêm chủ đề, tác giả → lưu, chia sẻ, đăng ký`
 
-## Information architecture
+## Kiến trúc thông tin
 
-Taxonomy phải ít, stable và understandable. Phân biệt category/topic/tag/series nếu chúng có jobs khác nhau; không tạo hàng trăm tag vô chủ.
+Hệ phân loại ít, ổn định và dễ hiểu. Phân biệt chuyên mục, chủ đề, thẻ và loạt bài nếu mỗi loại có việc riêng; không tạo hàng
+trăm thẻ không ai quản.
 
-## Homepage/listing
+## Trang chủ, trang danh sách
 
-Recency + importance + topic diversity cần hierarchy rõ. Không biến toàn bộ articles thành card cùng trọng lượng.
+Độ mới, tầm quan trọng và sự đa dạng chủ đề cần thứ bậc rõ. Không biến mọi bài thành card cùng trọng lượng.
 
-## Article page
+## Trang bài viết
 
 Ưu tiên:
 
-- Headline/deck/byline/date/update state.
-- Readable measure/typography.
-- Images/captions/source.
-- In-article related links có relevance.
-- Author/topic context.
-- Next reading/subscription CTA không phá reading flow.
+- Tiêu đề, sa pô, tác giả, ngày đăng, tình trạng cập nhật.
+- Độ dài dòng và kiểu chữ dễ đọc.
+- Ảnh, chú thích, nguồn.
+- Liên kết trong bài thật sự liên quan.
+- Thông tin tác giả, chủ đề.
+- Gợi ý đọc tiếp, đăng ký không cắt ngang mạch đọc.
 
-## Trust
+## Độ tin cậy
 
-Distinguish published/updated dates, author/editorial info và corrections khi relevant. Ads/sponsored content phải phân biệt rõ nếu business model có.
+Phân biệt ngày đăng và ngày cập nhật, thông tin tác giả, toà soạn và đính chính khi cần. Quảng cáo và nội dung tài trợ phải tách
+biệt rõ nếu có.
 
-## Performance
+## Tốc độ
 
-Content-heavy pages phải kiểm image/media/ad/script cost và avoid layout shift.
+Trang nhiều nội dung phải kiểm chi phí của ảnh, video, quảng cáo, script và tránh nhảy bố cục.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] Recency/importance dễ scan.
-- [ ] Article typography/readability tốt.
-- [ ] Taxonomy không hỗn loạn.
-- [ ] Related content có rationale.
-- [ ] Sponsored/editorial distinction rõ nếu có.
+- [ ] Lướt là thấy bài mới và bài quan trọng.
+- [ ] Bài viết dễ đọc.
+- [ ] Hệ phân loại không rối.
+- [ ] Bài liên quan có lý do.
+- [ ] Phân biệt rõ nội dung tài trợ và nội dung toà soạn, nếu có.

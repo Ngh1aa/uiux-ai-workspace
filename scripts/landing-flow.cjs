@@ -8,6 +8,9 @@
  *
  * Kịch bản, chạy ở từng cỡ màn:
  *   nav        mỗi liên kết trong <header> dẫn tới đúng chỗ: #id có thật và cuộn tới, trang khác có thật
+ *              Điện thoại ẩn menu thì phải có nút mở, và bấm nút đó thì menu hiện ra
+ *   anchor     bấm liên kết #id thì tiêu đề của mục không bị thanh cố định trên đầu che
+ *   popup      lớp phủ che trang lúc mở phải đóng được
  *   back       sau khi bấm menu, Back của trình duyệt về đúng vị trí trước (#id cùng trang, hoặc trang
  *              trước khi menu chỉ dẫn sang trang khác)
  *   form       mỗi <form data-flow-form>: nút gửi khoá khi trống; gửi giá trị sai thì hiện lỗi đúng trường,
@@ -15,6 +18,7 @@
  *              hoặc liên kết trong kết quả dẫn tới trang có thật
  *              Thêm: Back về form thì nút gửi không khoá khi ô còn chữ; form có <select> thì chọn mục cuối và
  *              kết quả phải nêu đúng mục đó; gửi xong form không còn bấm gửi được lần nữa.
+ *              Chỉ điền ô bắt buộc thì kết quả không được có dòng thiếu giá trị.
  *              Form không có data-flow-form: UNKNOWN (chưa bấm thử).
  *   links      liên kết trong <main> không là href="#" hay để trống
  *   buttons    mỗi nút ngoài form (tối đa 8) bấm vào có tác dụng: DOM đổi, cuộn, chuyển trang hoặc mở hộp thoại
@@ -93,6 +97,75 @@ function hiddenText() {
   return [...new Set(out)];
 }
 
+/** Chạy trong trang: đang có lớp phủ cố định che quá nửa màn không. */
+function overlaid() {
+  for (let node = document.elementFromPoint(innerWidth / 2, innerHeight / 2); node && node !== document.documentElement; node = node.parentElement) {
+    const box = node.getBoundingClientRect();
+    if (getComputedStyle(node).position === 'fixed' && box.width * box.height > innerWidth * innerHeight * 0.5) return true;
+  }
+  return false;
+}
+
+/** Chạy trong trang: các #id mà tiêu đề bị thanh cố định trên đầu che sau khi nhảy tới. */
+function hiddenAnchors() {
+  document.documentElement.style.scrollBehavior = 'auto';
+  const out = [];
+  const ids = [...new Set([...document.querySelectorAll('header a[href^="#"], main a[href^="#"]')].map((a) => decodeURIComponent(a.getAttribute('href').slice(1))))].filter(Boolean);
+  for (const id of ids.slice(0, 12)) {
+    const target = document.getElementById(id);
+    if (!target || !target.getClientRects().length || target.tagName === 'MAIN') continue;
+    target.scrollIntoView();
+    const head = target.matches('h1, h2, h3') ? target : target.querySelector('h1, h2, h3') || target;
+    const box = head.getBoundingClientRect();
+    if (box.top > innerHeight) continue;
+    const bar = [...document.querySelectorAll('body *')].filter((el) => {
+      const st = getComputedStyle(el);
+      if (!/fixed|sticky/.test(st.position) || st.visibility === 'hidden' || el.contains(target) || target.contains(el)) return false;
+      const r = el.getBoundingClientRect();
+      return r.top <= 1 && r.height > 0 && r.height < innerHeight * 0.4 && r.width > innerWidth * 0.5;
+    }).reduce((low, el) => Math.max(low, el.getBoundingClientRect().bottom), 0);
+    if (bar && box.top < bar - 4) out.push(`#${id} (tiêu đề ở ${Math.round(box.top)}px, thanh cao ${Math.round(bar)}px)`);
+  }
+  scrollTo(0, 0);
+  document.documentElement.style.scrollBehavior = '';
+  return out;
+}
+
+/** Menu trong header ẩn hết ở cỡ này thì phải có nút mở ra được. Trả về lời báo lỗi, hoặc ''. */
+async function hiddenMenu(tab) {
+  const state = () => tab.evaluate(() => {
+    const seen = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+    const links = [...document.querySelectorAll('header nav a[href]')];
+    const hrefs = new Set(links.map((a) => a.getAttribute('href')));
+    return { total: links.length, shown: [...document.querySelectorAll('a[href]')].filter((a) => hrefs.has(a.getAttribute('href')) && !a.closest('footer, main') && !(a.closest('header') && !a.closest('nav')) && seen(a)).length };
+  });
+  const first = await state();
+  if (!first.total || first.shown) return '';
+  const toggles = tab.locator('header button:visible, header summary:visible, header [role="button"]:visible, header label[for]:visible');
+  const count = Math.min(await toggles.count(), 5);
+  for (let i = 0; i < count; i += 1) {
+    await toggles.nth(i).click().catch(() => {});
+    await tab.waitForTimeout(400);
+    if ((await state()).shown) return '';
+  }
+  return count ? 'menu bị ẩn ở cỡ này và không nút nào trong header mở ra được' : 'menu bị ẩn hết ở cỡ này mà không có nút mở menu';
+}
+
+/** Đóng lớp phủ như người dùng: Esc, nút có chữ Đóng, rồi nút có nhãn Đóng. Trả về true khi không còn che. */
+async function dismiss(tab) {
+  const ways = [
+    () => tab.keyboard.press('Escape'),
+    () => tab.locator('button:visible, [role="button"]:visible').filter({ hasText: /đóng|để sau|bỏ qua|không,|từ chối|đồng ý|close|×|✕/i }).first().click({ timeout: 1000 }),
+    () => tab.locator('[aria-label*="óng" i]:visible, [aria-label*="close" i]:visible').first().click({ timeout: 1000 }),
+  ];
+  for (const way of ways) {
+    if (!(await tab.evaluate(overlaid))) return true;
+    await way().catch(() => {});
+    await tab.waitForTimeout(300);
+  }
+  return !(await tab.evaluate(overlaid));
+}
+
 async function runPage(browser, base, page, width) {
   const results = [];
   const add = (name, status, note = '') => results.push({ width, name, status, note });
@@ -100,11 +173,24 @@ async function runPage(browser, base, page, width) {
   const errors = [];
   tab.on('pageerror', (e) => errors.push(e.message));
   const url = `${base}/${page.split(path.sep).join('/')}`;
+  tab.setDefaultTimeout(5000);
   await tab.goto(url, { waitUntil: 'load' });
+
+  // Lớp phủ hiện lại mỗi lần tải trang thì đóng lại như người dùng rồi mới bấm tiếp.
+  const open = async () => { await tab.goto(url, { waitUntil: 'load' }); if (popup) await dismiss(tab); };
+  // popup: đóng được thì đi tiếp, không đóng được thì người dùng cũng không xem được trang.
+  const popup = await tab.evaluate(overlaid);
+  if (popup) {
+    const stuck = !(await dismiss(tab));
+    add('popup', stuck ? 'FAIL' : 'PASS', stuck ? 'lớp phủ che trang lúc mở và không đóng được bằng Esc hay nút Đóng; các kịch bản sau chưa chạy' : 'có lớp phủ lúc mở trang, đóng được');
+    if (stuck) { await tab.close(); return results; }
+  }
 
   // nav và back
   const links = await tab.locator('header a[href]').evaluateAll((as) => as.map((a) => ({ href: a.getAttribute('href'), label: (a.textContent || a.getAttribute('aria-label') || '').trim() })));
   const navIssues = [];
+  const noMenu = await hiddenMenu(tab);
+  if (noMenu) navIssues.push(noMenu);
   let backChecked = false;
   for (const link of links) {
     if (/^(?:[a-z]+:|\/\/)/i.test(link.href) || link.href === '') continue;
@@ -144,12 +230,16 @@ async function runPage(browser, base, page, width) {
       await Promise.all([tab.waitForLoadState('load'), target.click()]);
       await tab.waitForTimeout(200);
       await tab.goBack({ waitUntil: 'load' });
+        if (popup) await dismiss(tab);
       const after = await tab.evaluate(() => location.pathname);
       add('back', after === here ? 'PASS' : 'FAIL', after === here ? '' : `Back về "${after}" thay vì "${here}"`);
       backChecked = true;
     }
   }
   if (!backChecked) add('back', 'UNKNOWN', 'không có liên kết trong header để thử');
+
+  const under = await tab.evaluate(hiddenAnchors);
+  if (under.length) add('anchor', 'FAIL', `tiêu đề bị thanh cố định che khi nhảy tới: ${under.join(', ')}; đặt scroll-margin-top`);
 
   // form
   const forms = await tab.locator('form[data-flow-form]').count();
@@ -171,6 +261,17 @@ async function runPage(browser, base, page, width) {
       const bad = (await field.getAttribute('data-flow-invalid')) ?? (SAMPLES[type] || [])[0];
       if (bad !== undefined) await field.fill(bad); else await field.fill('x');
     }
+    // Ô chọn đối tượng (lớp, gói, chi nhánh): chọn mục cuối, không phải mục mặc định, rồi kiểm kết quả nêu đúng mục đó.
+    // Chọn trước khi thử giá trị sai: ô chọn bắt buộc còn trống thì nút gửi khoá là đúng.
+    const picked = [];
+    const selects = form.locator('select');
+    for (let f = 0; f < await selects.count(); f += 1) {
+      const options = await selects.nth(f).locator('option:not([disabled])').evaluateAll((os) => os.filter((o) => o.value !== '').map((o) => ({ value: o.value, label: o.textContent.trim() })));
+      if (options.length < 2) continue;
+      const last = options[options.length - 1];
+      await selects.nth(f).selectOption(last.value);
+      picked.push(last);
+    }
     const invalidPossible = await fields.evaluateAll((els) => els.some((e) => e.type === 'email' || e.type === 'tel' || e.hasAttribute('data-flow-invalid')));
     if (invalidPossible) {
       if (await submit.isDisabled()) issues.push('nút gửi vẫn khoá sau khi đã nhập');
@@ -189,16 +290,6 @@ async function runPage(browser, base, page, width) {
       const good = (await field.getAttribute('data-flow-valid')) ?? (SAMPLES[type] || [])[1] ?? 'x';
       await field.fill(good);
     }
-    // Ô chọn đối tượng (lớp, gói, chi nhánh): chọn mục cuối, không phải mục mặc định, rồi kiểm kết quả nêu đúng mục đó.
-    const picked = [];
-    const selects = form.locator('select');
-    for (let f = 0; f < await selects.count(); f += 1) {
-      const options = await selects.nth(f).locator('option:not([disabled])').evaluateAll((os) => os.filter((o) => o.value !== '').map((o) => ({ value: o.value, label: o.textContent.trim() })));
-      if (options.length < 2) continue;
-      const last = options[options.length - 1];
-      await selects.nth(f).selectOption(last.value);
-      picked.push(last);
-    }
     if (await submit.isDisabled()) issues.push('nút gửi khoá dù đã nhập đúng');
     else {
       // Back về form: trình duyệt điền lại ô, nút gửi phải dùng được (không khoá khi ô còn chữ).
@@ -206,6 +297,7 @@ async function runPage(browser, base, page, width) {
         const here = tab.url();
         await tab.goto('about:blank');
         await tab.goBack({ waitUntil: 'load' });
+        if (popup) await dismiss(tab);
         await tab.waitForTimeout(300);
         if (tab.url() === here && (await fields.first().inputValue()) && (await submit.isDisabled())) issues.push('Back về form: ô còn chữ nhưng nút gửi bị khoá');
         for (let f = 0; f < count; f += 1) {
@@ -245,6 +337,30 @@ async function runPage(browser, base, page, width) {
         }
       }
     }
+    // Chỉ điền ô bắt buộc: kết quả không được hiện nhãn mà thiếu giá trị.
+    const optional = await fields.evaluateAll((els) => els.some((e) => e.required) && els.some((e) => !e.required));
+    if (optional && !issues.length) {
+      await tab.goto('about:blank');
+      await open();
+      for (let f = 0; f < count; f += 1) {
+        const field = fields.nth(f);
+        const type = (await field.getAttribute('type')) || 'text';
+        await field.fill(await field.evaluate((e) => e.required) ? (await field.getAttribute('data-flow-valid')) ?? (SAMPLES[type] || [])[1] ?? 'x' : '');
+      }
+      for (let f = 0, n = 0; f < await selects.count() && n < picked.length; f += 1) {
+        if ((await selects.nth(f).locator('option:not([disabled])').count()) >= 2) { await selects.nth(f).selectOption(picked[n].value); n += 1; }
+      }
+      if (await submit.isDisabled()) issues.push('đã điền đủ ô bắt buộc mà nút gửi vẫn khoá');
+      else {
+        await submit.click();
+        await tab.waitForTimeout(300);
+        const blank = await tab.locator('[data-result] dd').evaluateAll((els) => els.filter((e) => e.getClientRects().length && !e.closest('[hidden]') && !e.textContent.trim() && !e.querySelector('img, svg')).map((e) => (e.previousElementSibling?.textContent || '').trim()));
+        if (!(await tab.locator('[data-result]:visible').count())) issues.push('bỏ trống ô không bắt buộc thì không gửi được');
+        else if (blank.length) issues.push(`kết quả có dòng thiếu giá trị khi bỏ trống ô không bắt buộc: ${blank.map((x) => `"${x}"`).join(', ')}`);
+      }
+      await tab.goto('about:blank');
+      await open();
+    }
     add(name, issues.length ? 'FAIL' : 'PASS', issues.join('; '));
   }
 
@@ -263,7 +379,7 @@ async function runPage(browser, base, page, width) {
   const buttons = tab.locator('main button:visible:not([disabled]):not([type="submit"]), main [role="button"]:visible:not([aria-disabled="true"])');
   const total = Math.min(await buttons.count(), 8);
   for (let i = 0; i < total; i += 1) {
-    await tab.goto(url, { waitUntil: 'load' });
+    await open();
     const button = buttons.nth(i);
     if (!(await button.count()) || !(await button.isVisible()) || (await button.evaluate((b) => !!b.closest('form')))) continue;
     const label = ((await button.innerText()) || (await button.getAttribute('aria-label')) || '').trim().slice(0, 40);
@@ -293,7 +409,7 @@ async function runPage(browser, base, page, width) {
     if (!changed) dead.push(label || `nút thứ ${i + 1}`);
   }
   if (total) add('buttons', dead.length ? 'FAIL' : 'PASS', dead.length ? `bấm không có tác dụng: ${dead.map((x) => `"${x}"`).join(', ')}` : '');
-  if (total) await tab.goto(url, { waitUntil: 'load' });
+  if (total) await open();
 
   const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   add('overflow', overflow > 1 ? 'FAIL' : 'PASS', overflow > 1 ? `tràn ngang ${overflow}px` : '');
@@ -328,7 +444,7 @@ async function check(pages, widths) {
   try {
     for (const file of files) {
       const rel = path.relative(root, file);
-      for (const width of widths) for (const item of await runPage(browser, base, rel, width)) results.push({ page: rel.split(path.sep).join('/'), ...item });
+      for (const width of widths) for (const item of await runPage(browser, base, rel, width).catch((err) => [{ width, name: 'run', status: 'FAIL', note: `trang chặn thao tác bấm thử: ${err.message.split('\n')[0].slice(0, 160)}` }])) results.push({ page: rel.split(path.sep).join('/'), ...item });
     }
   } finally {
     await browser.close();

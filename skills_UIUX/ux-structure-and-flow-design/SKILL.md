@@ -7,8 +7,8 @@ description: Thiết kế cấu trúc UX trước thị giác: tác vụ, luồn
 
 Đọc theo [WORKFLOWS.md](../../WORKFLOWS.md). Chuẩn hành vi nằm ở [FLOW.md](../../FLOW.md).
 
-1. Viết việc chính, đối tượng và kết quả quan sát được; thiếu nghiên cứu ghi `HYPOTHESIS`.
-2. Viết ba câu bối cảnh: ở đâu, vội thế nào, sợ hậu quả gì. Chuẩn bị chữ, số và trạng thái tiếng Việt thật trước khi chia khối.
+1. Điền bảng [vai trò người dùng](../../workflows/user-roles.md): hoàn cảnh, việc cần xong, điều lo, đường đi; thiếu nghiên cứu ghi `HYPOTHESIS`.
+2. Chuẩn bị chữ, số và trạng thái tiếng Việt thật trước khi chia khối.
 3. Vẽ đường chính và nhánh lỗi/khôi phục; giữ deep link và điểm vào hợp lệ. Kiểm đúng đối tượng, quyền và Back.
 4. Kiểm kê màn × trạng thái: câu hỏi khi vào, thông tin ưu tiên, hành động, đích, phản hồi, khôi phục.
 5. Dựng khung dây theo nội dung, đi thử kịch bản; sửa blocker trước hướng thị giác.

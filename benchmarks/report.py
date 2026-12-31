@@ -3,7 +3,7 @@
 
 Mỗi lần chạy là một thư mục benchmarks/runs/<lần-chạy>/ có:
   checks.json   do run.cjs sinh ra (lỗi, cảnh báo của taste-check)
-  scores.json   điểm rubric 10 chiều do người chấm ghi
+  scores.json   thông tin lần chạy và hard fail của từng đề (điểm 1-5 chỉ còn ở các lần chạy trước 01/12/2026)
 
 Dùng:  python3 benchmarks/report.py           ghi lại REPORT.md
        python3 benchmarks/report.py --check   báo lỗi nếu REPORT.md chưa khớp hoặc dữ liệu sai
@@ -33,7 +33,9 @@ DIMENSIONS = {
     "9": "Hợp nền tảng, co giãn",
     "10": "Tay nghề, dấu ấn",
 }
-THRESHOLDS = {"XS": (0, 0), "S": (0, 3), "M": (3.5, 3), "L": (4.0, 3.5), "XL": (4.0, 3.5)}
+SIZES = ("XS", "S", "M", "L", "XL")
+# Từ ngày này bộ đề chỉ đếm lỗi, không chấm điểm; lần chạy cũ giữ nguyên điểm trong scores.json.
+NO_SCORES_SINCE = "2026-12-01"
 REVIEWERS = {"agent-heuristic", "expert-review"}
 RUN_KINDS = {"fresh": "Làm mới", "iterative-repair": "Sửa tiếp", "legacy-unknown": "Chưa rõ"}
 BRIEFS = {path.stem for path in (ROOT / "briefs").glob("*.md")}
@@ -102,11 +104,15 @@ def validate(run: Path, scores: dict, checks: dict) -> list[str]:
         errors.append(f"{run.name}: scores và checks phải có đủ, đúng bộ đề {sorted(need)}")
     for brief, entry in scores.get("briefs", {}).items():
         where = f"{run.name}/{brief}"
-        if entry.get("size") not in THRESHOLDS:
-            errors.append(f"{where}: size phải là một trong {list(THRESHOLDS)}")
-        got = entry.get("scores", {})
-        if set(got) != set(DIMENSIONS):
-            errors.append(f"{where}: cần đủ điểm 10 chiều, khoá '1' tới '10'")
+        if entry.get("size") not in SIZES:
+            errors.append(f"{where}: size phải là một trong {list(SIZES)}")
+        got = entry.get("scores")
+        # Lần chạy mới không ghi điểm; có ghi (dữ liệu lịch sử) thì vẫn phải đủ và đúng để không giấu hỏng dữ liệu.
+        if got is None and run.name[:10] < NO_SCORES_SINCE and re.match(r"\d{4}-\d{2}-\d{2}", run.name):
+            errors.append(f"{where}: lần chạy lịch sử thiếu điểm đã ghi")
+        got = {} if got is None else got
+        if got and set(got) != set(DIMENSIONS):
+            errors.append(f"{where}: điểm lịch sử phải đủ 10 chiều, khoá '1' tới '10'")
         if any(type(v) not in (int, float) or not math.isfinite(v) or not 1 <= v <= 5 for v in got.values()):
             errors.append(f"{where}: mỗi điểm phải từ 1 tới 5")
         if not isinstance(entry.get("hard_fails", []), list):
@@ -243,22 +249,20 @@ def validate_evidence(run: Path, scores: dict, checks: dict) -> list[str]:
 
 
 def row(run: str, brief: str, entry: dict, check: dict, protocol: dict) -> str:
-    values = list(entry["scores"].values())
-    avg = sum(values) / len(values)
-    low = min(values)
-    need_avg, need_min = THRESHOLDS[entry["size"]]
     hard = entry.get("hard_fails", [])
     flow_status = check.get("flow", {}).get("status", "UNKNOWN")
     render_status = check.get("render", {}).get("status", check.get("status", "UNKNOWN"))
-    rubric_ok = not hard and avg >= need_avg and low >= need_min
-    ok = rubric_ok and render_status == flow_status == "PASS"
-    verdict = ("Đạt (browser)" if brief == "05-native" else "Đạt") if ok else "UNKNOWN" if flow_status == "UNKNOWN" and rubric_ok and render_status == "PASS" else "Chưa đạt"
-    weakest = "mọi chiều" if len(set(values)) == 1 else ", ".join(DIMENSIONS[k] for k, v in entry["scores"].items() if v == low)
+    if hard or "FAIL" in (flow_status, render_status) or render_status in ("MISSING", "CHECK_FAILED"):
+        verdict = "Còn lỗi"
+    elif render_status == flow_status == "PASS":
+        verdict = "Không thấy lỗi (browser)" if brief == "05-native" else "Không thấy lỗi"
+    else:
+        verdict = "UNKNOWN"
     sample_source = check.get("sample", {}).get("source", {})
     kind_label = "Đề mới (tái dùng)" if isinstance(sample_source, dict) and sample_source.get("kind") == "reuse-new-brief" else RUN_KINDS[protocol['kind']]
     return (
         f"| {run} | {kind_label} | {'Có' if protocol['independent_review'] else 'Không'} | {brief} | {entry['size']} | {check.get('errors', '?')} | {check.get('warnings', '?')} | "
-        f"{flow_status} | {len(hard)} | {avg:.2f} | {low} ({weakest}) | {verdict} |"
+        f"{flow_status} | {len(hard)} | {verdict} |"
     )
 
 
@@ -269,13 +273,14 @@ def build() -> tuple[str, list[str]]:
         "Sinh tự động bởi `python3 benchmarks/report.py`. Không sửa tay.",
         f"Generator SHA256: `{hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}`.",
         "",
-        "Điểm rubric từ 1 tới 5 theo [quality-bar-rubric](../skills_UIUX/design-critique-and-rationale/references/quality-bar-rubric.md).",
+        "Bảng chỉ đếm lỗi, không chấm điểm và không nói bài nào đẹp: đẹp hay xấu do chủ repo xem ảnh quyết định.",
+        "*Hard fail* theo [quality-bar-rubric](../skills_UIUX/design-critique-and-rationale/references/quality-bar-rubric.md). *Không thấy lỗi* nghĩa là checker của lần chạy đó không thấy, theo luật tại thời điểm chạy.",
         "Cột *Soát* là lỗi/cảnh báo render; lượt mới kiểm 390/1024/1280/1440px sáng/tối và reflow 320px. Đề 04 thêm layout strict.",
         "Lượt sửa tiếp đo khả năng cải tiến mẫu có sẵn; chỉ lượt làm mới mới dùng để đánh giá chất lượng bản đầu.",
-        "Review độc lập lượt mới gắn với packet/ảnh/điểm có hash; agent độc lập vẫn là heuristic, không phải người dùng thật.",
+        "Review độc lập lượt mới gắn với packet/ảnh có hash; agent độc lập vẫn là heuristic, không phải người dùng thật.",
         "",
-        "| Lần chạy | Kiểu lượt | Review độc lập | Đề | Cỡ | Lỗi soát | Cảnh báo | Luồng | Hard fail | TB | Thấp nhất | Ngưỡng |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Lần chạy | Kiểu lượt | Review độc lập | Đề | Cỡ | Lỗi soát | Cảnh báo | Luồng | Hard fail | Kết quả |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     problems: list[str] = []
     notes: list[str] = []
@@ -293,14 +298,14 @@ def build() -> tuple[str, list[str]]:
         for brief, entry in sorted(scores["briefs"].items()):
             lines.append(row(run.name, brief, entry, checks["briefs"][brief], scores["protocol"]))
         if checks.get("version") != 2:
-            notes.append(f"- **{run.name}**: bằng chứng luồng/provenance/review lịch sử `UNKNOWN`; giữ nguyên điểm và kết luận gốc trong scores.json, bảng hiện tại không suy Đạt.")
+            notes.append(f"- **{run.name}**: bằng chứng luồng/provenance/review lịch sử `UNKNOWN`; điểm và kết luận gốc vẫn nằm trong scores.json, bảng này không dùng.")
         else:
             patch_hash = checks.get("source", {}).get("manifest", {}).get("sha256", "UNKNOWN")
             notes.append(f"- **{run.name}**: code local chưa commit, manifest `{patch_hash}`; native của đề 05 `UNKNOWN` (browser-only).")
         label = "Ghi chú gốc lịch sử, chưa tái kiểm" if checks.get("version") != 2 else "Ghi chú lượt mới"
         notes.append(f"- **{run.name}** ({scores['reviewer']}, repo `{scores.get('repo_commit') or 'UNKNOWN'}`), {label}: {scores.get('summary', '')}")
     if not runs:
-        lines.append("| (chưa có lần chạy) | | | | | | | | |")
+        lines.append("| (chưa có lần chạy) | | | | | | | | | |")
     lines += ["", "## Ghi chú từng lần chạy", ""] + (notes or ["(chưa có)"]) + [""]
     return "\n".join(lines), problems
 
