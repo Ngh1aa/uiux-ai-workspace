@@ -1,38 +1,41 @@
-# Landing Page Playbook
+# Playbook landing page
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `landing-page`). Dùng khi: Domain playbook cho campaign/lead/sales landing page một mục tiêu chính. Dùng khi traffic đến từ ads, email, SEO campaign hoặc launch và page cần message match, trust, objection handling, focused CTA và performance cao mà không bị navigation/content thừa làm phân tán.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `landing-page`). Dùng cho trang đích một mục tiêu của chiến dịch, thu khách tiềm năng hoặc bán hàng. Khách đến từ quảng cáo, email, tìm kiếm hoặc đợt ra mắt; trang cần khớp thông điệp, có bằng chứng, gỡ lo ngại, một hành động chính và tải nhanh, không để điều hướng hay nội dung thừa làm phân tán.
 
-## One primary intent
+## Một mục đích chính
 
-Xác định traffic source + audience + promised outcome + conversion action trước layout.
+Xác định nguồn khách, đối tượng, kết quả được hứa và hành động chuyển đổi trước khi chọn bố cục.
 
-## Message match
+## Khớp thông điệp
 
-Headline/hero phải tiếp nối expectation từ ad/link/query. Không đưa user từ một promise cụ thể sang homepage-style slogan chung chung.
+Tiêu đề và phần đầu trang phải nối tiếp điều khách vừa thấy ở quảng cáo, liên kết hoặc kết quả tìm kiếm. Không đưa
+khách từ một lời hứa cụ thể sang khẩu hiệu chung chung kiểu trang chủ.
 
-## Recommended narrative
+## Mạch nội dung gợi ý
 
-`Promise → relevance/problem → value/mechanism → proof → details → objection handling → CTA`
+`Lời hứa → liên quan tới vấn đề → giá trị và cách hoạt động → bằng chứng → chi tiết → gỡ lo ngại → hành động`
 
-Không bắt buộc đúng thứ tự nếu evidence cho thấy khác, nhưng mọi section phải có job.
+Không bắt buộc đúng thứ tự nếu có bằng chứng khác, nhưng section nào cũng phải có việc của nó.
 
-## CTA
+## Nút hành động
 
-Một primary conversion action; secondary chỉ để giảm friction (ví dụ xem demo trước form). Repeat CTA sau proof/objection points, không spam mỗi section.
+Một hành động chuyển đổi chính; hành động phụ chỉ để giảm ngại ngần (ví dụ xem bản dùng thử trước khi điền form).
+Lặp lại nút sau phần bằng chứng và phần gỡ lo ngại, không rải ở mọi section.
 
-## Forms
+## Form
 
-Ask minimum information needed at current stage. Explain what happens next and response expectation.
+Chỉ hỏi thông tin tối thiểu cần cho bước này. Nói rõ điều gì xảy ra sau khi gửi và bao lâu thì có phản hồi.
 
-## Performance
+## Tốc độ
 
-Landing page paid traffic phải ưu tiên fast first experience: critical content/media tối ưu, third-party scripts có rationale.
+Trang nhận khách từ quảng cáo trả tiền phải ưu tiên lần hiển thị đầu thật nhanh: nội dung và ảnh quan trọng được tối ưu,
+script bên thứ ba phải có lý do.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] Message match rõ.
-- [ ] One primary conversion goal.
-- [ ] Proof gần decision point.
-- [ ] Form friction hợp lý.
-- [ ] Mobile CTA/form usable.
-- [ ] No unnecessary navigation distraction nếu campaign yêu cầu focus.
+- [ ] Thông điệp khớp với nguồn khách.
+- [ ] Một mục tiêu chuyển đổi chính.
+- [ ] Bằng chứng nằm gần chỗ khách quyết định.
+- [ ] Form hỏi vừa đủ.
+- [ ] Nút hành động và form dùng tốt trên điện thoại.
+- [ ] Không có điều hướng thừa khi chiến dịch cần tập trung.

@@ -1,19 +1,20 @@
 # Quality bar rubric
 
-A scoring rubric for expert design review at the level expected by product design teams at large
-technology companies. Use it on **rendered** output (screenshots or live UI), never on code or a
-description alone. It is an expert heuristic: it improves work before handoff, but a score is not
-evidence of user preference or task success. Record scores as `agent-heuristic` or
-`expert-review`, never as user research.
+**Không chấm điểm.** Repo chỉ dùng rubric này để tìm lỗi: hard fail và chỗ người dùng bị kẹt. Đẹp hay xấu do chủ repo
+quyết định khi xem ảnh. Bảng 10 chiều bên dưới là danh sách câu hỏi để nhìn cho đủ, không phải thang điểm.
+
+An error-finding rubric for design review. Use it on **rendered** output (screenshots or live UI), never on code or a
+description alone. It is an expert heuristic: record findings as `agent-heuristic` or `expert-review`, never as user
+research.
 
 ## How to use
 
 1. Render every screen in scope at the required sizes, both themes when supported, and the key
    states (default, empty, loading, error, long content, largest text size).
-2. Check **hard fails** first. Any hard fail = the work is not ready, regardless of scores.
-3. Score each dimension 1–5 using the anchors. Write one observation per score below 4, with the
-   screen and element.
-4. Fix, re-render, re-score. Do not raise a score without a new render.
+2. Check **hard fails** first. Any hard fail = the work is not ready.
+3. Walk each user role's path ([vai trò người dùng](../../../workflows/user-roles.md)) through the renders. Use the
+   dimensions as prompts; write one observation per problem, with the screen, the element and the fix.
+4. Fix, re-render, check again.
 
 ## Hard fails
 
@@ -45,20 +46,19 @@ evidence of user preference or task success. Record scores as `agent-heuristic` 
 | **9. Platform fit & responsiveness** | Desktop UI shrunk to mobile; non-native patterns | Adapts per breakpoint/platform | Feels native on each platform and size class while keeping one brand |
 | **10. Craft & distinctiveness** | Generic template look, visual noise | Clean and professional | Memorable signature details that serve the brand and the task; nothing decorative without purpose |
 
-Accessibility is not a separate score: it is enforced through the hard fails and is part of
+Accessibility is not a separate dimension: it is enforced through the hard fails and is part of
 dimensions 4, 5, 7 and 9.
 
-## Thresholds by task size (see `WORKFLOWS.md`)
+## Requirements by task size (see `WORKFLOWS.md`)
 
 | Size | Requirement |
 |---|---|
 | XS | No hard fail on affected screens |
-| S | No hard fail; relevant dimensions ≥ 3 |
-| M | No hard fail; average ≥ 3.5; no dimension < 3 |
-| L | No hard fail; average ≥ 4.0; no dimension < 3.5 |
-| XL | As L, plus design-system validation passes and dimension 6 ≥ 4 |
+| S | No hard fail; every observation fixed or kept with a reason |
+| M, L | As S, and every user role can finish its path |
+| XL | As L, plus design-system validation passes |
 
-Averages never hide a failure: one dimension below its floor fails the gate.
+Runs before 2026-12-01 carry 1–5 scores; they are kept as history only.
 
 ## Three-round critique (L and XL)
 
@@ -74,13 +74,13 @@ as `expert-review`; otherwise label it `agent-heuristic`. Package round 3 with
 `scripts/review-packet.py` so the reviewer sees only screenshots, brief and rubric; the procedure
 and the prompt for a fresh-session agent reviewer are in [independent-review.md](independent-review.md).
 
-## Score record template
+## Record template
 
 ```text
 Screen / state:            <name, size, theme>
 Hard fails:                none | HF-n: <observation>
-Scores:                    1:_ 2:_ 3:_ 4:_ 5:_ 6:_ 7:_ 8:_ 9:_ 10:_   avg: _
-Below-4 observations:      <dimension> — <screen/element> — <fix>
+Role paths:                <role>: PASS | FAIL at <screen> | UNKNOWN
+Observations:              <dimension>, <screen/element>, <fix>
 Evidence:                  <capture file + digest>
 Reviewer class:            agent-heuristic | expert-review
 ```

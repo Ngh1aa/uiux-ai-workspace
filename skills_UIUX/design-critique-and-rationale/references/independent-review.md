@@ -1,8 +1,8 @@
 # Duyệt độc lập bằng hồ sơ ảnh
 
-Người làm tự chấm luôn cao hơn thực tế: họ biết mình định làm gì nên nhìn thấy điều đó cả khi màn chưa
+Người làm khó thấy lỗi của chính mình: họ biết mình định làm gì nên nhìn thấy điều đó cả khi màn chưa
 nói ra. Duyệt độc lập tách hai việc: **người duyệt chỉ thấy điều người dùng thấy** (ảnh chụp), cùng brief
-và rubric, không thấy code, ghi chú hay điểm tự chấm.
+và rubric, không thấy code hay ghi chú. Việc của người duyệt là tìm lỗi, không chấm điểm.
 
 ## Khi nào bắt buộc
 
@@ -28,15 +28,15 @@ và mẫu kết quả. Không chép thêm gì vào đó.
 **Người thật** (ưu tiên): gửi thư mục, ghi `reviewer.kind: expert-review`.
 
 **Agent ở phiên mới**: mở một agent không mang ngữ cảnh của phiên làm, chỉ đưa đường dẫn hồ sơ và lời
-giao dưới đây. Không kể lý do thiết kế, không gợi ý điểm.
+giao dưới đây. Không kể lý do thiết kế, không gợi ý lỗi.
 
 ```text
 Bạn là người duyệt thiết kế độc lập. Chỉ đọc các file trong <đường dẫn hồ sơ>.
 Không mở file nào khác trong repo, kể cả khi có quyền. Làm đúng theo REVIEWER.md:
 vòng 1 trả lời ba câu đọc lạnh cho từng ảnh trước khi mở brief.md; vòng 2 soát hard fail
-và chấm 10 chiều theo rubric.md. Ghi kết quả vào review.json theo review.template.json,
-reviewer.kind là agent-heuristic, reviewer.independent là true. Điểm dưới 4 phải có ghi nhận
-kèm tên ảnh và cách sửa. Điều không kiểm được từ ảnh ghi vào not_checked.
+và đi theo đường của từng vai trò người dùng trong brief để tìm chỗ kẹt. Không chấm điểm. Ghi kết quả vào review.json theo review.template.json,
+reviewer.kind là agent-heuristic, reviewer.independent là true. Mỗi ghi nhận phải có
+tên ảnh và cách sửa. Điều không kiểm được từ ảnh ghi vào not_checked.
 ```
 
 ## Bước 3: kiểm và dùng kết quả
@@ -45,12 +45,11 @@ kèm tên ảnh và cách sửa. Điều không kiểm được từ ảnh ghi v
 python3 scripts/review-packet.py verify review/
 ```
 
-Lệnh này bắt: ảnh bị đổi sau khi đóng gói, thiếu câu đọc lạnh, hard fail không trỏ vào ảnh, điểm dưới 4
-không có cách sửa. Nó in trung bình, điểm thấp nhất và kết luận đạt hay chưa theo ngưỡng cỡ việc.
+Lệnh này bắt: ảnh bị đổi sau khi đóng gói, thiếu câu đọc lạnh, hard fail không trỏ vào ảnh, ghi nhận
+không có cách sửa. Nó in số hard fail và số chỗ cần sửa.
 
 So câu trả lời đọc lạnh với ý định trong brief. Lệch ở câu "màn này để làm gì" là lỗi thứ bậc hoặc nội
-dung, nặng hơn mọi điểm số. Ghi cả hai điểm (tự chấm và độc lập) vào ghi chú giao; khi chênh nhau từ 0,5
-trở lên ở một chiều, chiều đó được sửa trước.
+dung, sửa trước mọi thứ khác. Ghi lỗi tìm được và cách đã sửa vào ghi chú giao.
 
 ## Chi phí
 

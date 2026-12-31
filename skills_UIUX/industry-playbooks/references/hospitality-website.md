@@ -1,41 +1,41 @@
-# Hospitality Website Playbook
+# Playbook website khách sạn, nhà hàng
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `hospitality-website`). Dùng khi: Domain playbook cho hotel, resort, restaurant group và hospitality property. Dùng khi website cần truyền tải experience bằng media nhưng vẫn giúp user hiểu rooms/services, location, availability/booking, policies và giá trị trước khi đặt chỗ.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `hospitality-website`). Dùng cho khách sạn, khu nghỉ dưỡng, chuỗi nhà hàng và cơ sở lưu trú. Website truyền cảm giác bằng ảnh, video nhưng vẫn phải giúp khách hiểu phòng, dịch vụ, vị trí, lịch trống, chính sách và giá trị trước khi đặt.
 
-## Core journey
+## Hành trình chính
 
-`Inspiration → property fit → rooms/offers/experience → location & trust → availability/booking → confirmation`
+`Cảm hứng → thấy hợp → phòng, ưu đãi, trải nghiệm → vị trí và độ tin cậy → lịch trống, đặt chỗ → xác nhận`
 
-## Content hierarchy
+## Thứ bậc nội dung
 
-- Distinctive property promise.
-- Rooms/accommodation or service catalogue.
-- Amenities/experiences/dining.
-- Gallery with useful captions/context.
-- Location/access.
-- Offers/packages.
-- Policies/FAQ.
-- Booking/contact.
+- Lời hứa riêng của nơi này.
+- Phòng hoặc danh mục dịch vụ.
+- Tiện ích, trải nghiệm, ẩm thực.
+- Bộ ảnh có chú thích hữu ích.
+- Vị trí, cách đi.
+- Ưu đãi, gói.
+- Chính sách, câu hỏi thường gặp.
+- Đặt chỗ, liên hệ.
 
-## Media
+## Ảnh và video
 
-Use real property media with consistent art direction. Hero video must never make text unreadable or delay access to booking.
+Dùng ảnh thật của cơ sở, cùng một hướng nghệ thuật. Video đầu trang không được làm chữ khó đọc hay làm chậm đường tới đặt chỗ.
 
-## Booking UX
+## Đặt chỗ
 
-- Date/guest/room inputs obvious.
-- Price inclusions and fees transparent.
-- Availability failure has alternatives.
-- External booking engine transition should feel intentional and trustworthy.
+- Ô chọn ngày, số khách, phòng dễ thấy.
+- Nói rõ giá gồm gì và các khoản phí.
+- Hết chỗ thì có lựa chọn khác.
+- Chuyển sang hệ thống đặt chỗ bên ngoài phải có chủ ý và đáng tin.
 
-## Mobile
+## Điện thoại
 
-Sticky/visible booking action can help, but must not cover content or accessibility controls.
+Nút đặt chỗ cố định có ích, nhưng không được che nội dung hay điều khiển hỗ trợ tiếp cận.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] Experience and practical booking info balance.
-- [ ] Media is purposeful and performant.
-- [ ] Booking transition is clear.
-- [ ] Fees/policies are not hidden.
-- [ ] Mobile booking controls are usable.
+- [ ] Cân bằng giữa trải nghiệm và thông tin đặt chỗ.
+- [ ] Ảnh, video có mục đích và tải nhanh.
+- [ ] Bước chuyển sang đặt chỗ rõ ràng.
+- [ ] Không giấu phí và chính sách.
+- [ ] Điều khiển đặt chỗ dùng tốt trên điện thoại.

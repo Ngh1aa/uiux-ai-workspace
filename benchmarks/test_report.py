@@ -124,7 +124,26 @@ class ReportTests(unittest.TestCase):
         brief, entry = next(iter(self.scores["briefs"].items()))
         entry["hard_fails"] = ["HF-5"]
         row = report.row("trial", brief, entry, self.checks["briefs"][brief], self.scores["protocol"])
-        self.assertIn("Chưa đạt", row)
+        self.assertIn("Còn lỗi", row)
+
+    def test_new_run_needs_no_scores_and_table_shows_none(self):
+        for entry in self.scores["briefs"].values():
+            entry.pop("scores")
+        self.assertEqual(self.errors(), [])
+        brief, entry = next(iter(self.scores["briefs"].items()))
+        check = {"errors": 0, "warnings": 2, "render": {"status": "PASS"}, "flow": {"status": "PASS"}}
+        row = report.row("trial", brief, entry, check, self.scores["protocol"])
+        self.assertIn("Không thấy lỗi", row)
+        self.assertNotRegex(row, r"\d\.\d\d")
+        check["flow"]["status"] = "FAIL"
+        self.assertIn("Còn lỗi", report.row("trial", brief, entry, check, self.scores["protocol"]))
+
+    def test_historical_run_cannot_drop_its_scores(self):
+        self.run = Path("2026-10-29-v1")
+        self.scores["run"] = self.checks["run"] = self.run.name
+        self.assertEqual(self.errors(), [])
+        next(iter(self.scores["briefs"].values())).pop("scores")
+        self.assertTrue(self.errors())
 
 
 if __name__ == "__main__":

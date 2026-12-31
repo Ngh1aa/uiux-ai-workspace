@@ -52,6 +52,18 @@ class ReviewPacketTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("ĐẠT", result.stdout)
 
+    def test_new_packet_asks_for_errors_not_scores(self):
+        template = json.loads((self.packet / "review.template.json").read_text())
+        self.assertNotIn("scores", template)
+        self.assertIn("Không chấm điểm", (self.packet / "REVIEWER.md").read_text(encoding="utf-8"))
+        review = self.good_review()
+        review.pop("scores")
+        result = self.verify(review)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("KHÔNG HARD FAIL", result.stdout)
+        review["observations"] = [{"dimension": "1", "image": "home-390-light.png", "element": "nút", "fix": ""}]
+        self.assertEqual(self.verify(review).returncode, 1)
+
     def test_missing_cold_read_is_rejected(self):
         review = self.good_review()
         next(iter(review["cold"].values()))["Màn này để làm gì?"] = ""

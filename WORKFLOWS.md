@@ -47,14 +47,14 @@ dựng từ token, viết chữ cho lỗi và trạng thái rỗng. Bước chi 
 
 Đọc trước khi dựng: [FLOW](FLOW.md) và bốn SKILL.md dưới đây; reference chỉ mở đúng phần cần.
 
-1. **Khung vấn đề** (1 trang): người dùng là ai, việc chính, câu "Làm sao để", kết quả đo được.
+1. **Khung vấn đề** (1 trang): bảng [vai trò người dùng](workflows/user-roles.md) (hoàn cảnh, việc cần xong, điều lo,
+   đường đi), câu "Làm sao để", kết quả đo được. Mỗi khối trên trang phải giúp một vai trò đi tiếp.
    Brief chỉ nêu giải pháp, hoặc chưa ai biết người dùng là ai, thì chạy
    [`design-thinking-lite`](skills_UIUX/design-thinking-lite/SKILL.md) ở mức M.
-2. **Bối cảnh và nội dung trước**: ba câu người dùng ở đâu, vội thế nào, sợ gì khi bấm.
-   Viết chữ, số, đối tượng, trạng thái tiếng Việt thật; dữ liệu minh hoạ ghi rõ và vẫn khớp xuyên luồng.
+2. **Nội dung trước**: viết chữ, số, đối tượng, trạng thái tiếng Việt thật; dữ liệu minh hoạ ghi rõ và vẫn khớp xuyên luồng.
    **Luồng** theo [FLOW.md](FLOW.md): đường chính và ít nhất 2 nhánh lỗi/khôi phục phù hợp tác vụ.
 3. **Kiểm kê màn hình × trạng thái** trước khi vẽ.
-4. **Khung dây** (wireframe) và đi thử 5 kịch bản. Sửa lỗi trải nghiệm trước khi tô màu.
+4. **Khung dây** (wireframe) và đi thử 5 kịch bản, đủ mọi vai trò. Sửa lỗi trải nghiệm trước khi tô màu.
 5. **Thị giác**: theo phong cách đã chọn (brief, mẫu, bộ gu); design system và
    [thư viện pattern](design-system/patterns/README.md) là điểm xuất phát, không bắt buộc. Dựng 2–3
    hướng cho màn quyết định chính rồi qua **cổng duyệt hướng** (dưới đây) trước khi làm các màn còn lại.

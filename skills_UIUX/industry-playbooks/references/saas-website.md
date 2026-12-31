@@ -1,42 +1,46 @@
-# SaaS Website Playbook
+# Playbook website SaaS
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `saas-website`). Dùng khi: Domain playbook cho SaaS/product marketing website. Dùng khi cần explain software value, features/use cases, integrations, pricing, security/trust và chuyển user sang trial/signup/demo trong khi giữ messaging cụ thể và tránh generic SaaS card-grid UI.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `saas-website`). Dùng cho website giới thiệu phần mềm: giải thích giá trị, tính năng, tình huống dùng, tích hợp, giá, bảo mật và đưa khách tới dùng thử, đăng ký hoặc đặt lịch giới thiệu. Thông điệp phải cụ thể, tránh lưới card SaaS chung chung.
 
-## Core journey
+## Hành trình chính
 
-`Problem recognition → value understanding → capability fit → proof/risk reduction → pricing/commitment → signup/demo`
+`Nhận ra vấn đề → hiểu giá trị → thấy hợp khả năng → bằng chứng, giảm rủi ro → giá và cam kết → đăng ký hoặc đặt lịch giới thiệu`
 
-## Messaging
+## Thông điệp
 
-Hero phải nói outcome + audience/context, không chỉ slogan trừu tượng. Feature copy giải thích user job/result, không list technical noun.
+Phần đầu trang nói kết quả, dành cho ai và trong hoàn cảnh nào, không chỉ một khẩu hiệu trừu tượng. Chữ mô tả tính năng
+giải thích việc người dùng làm được, không liệt kê danh từ kỹ thuật.
 
-## Core pages
+## Các trang chính
 
-- Product/features.
-- Use cases/solutions.
-- Pricing.
-- Integrations if relevant.
-- Security/trust.
-- Customers/case studies.
-- Resources/docs.
-- Signup/demo/contact.
+- Sản phẩm, tính năng.
+- Tình huống dùng, giải pháp theo ngành.
+- Bảng giá.
+- Tích hợp, nếu có.
+- Bảo mật và độ tin cậy.
+- Khách hàng, câu chuyện khách hàng.
+- Tài liệu, hướng dẫn.
+- Đăng ký, đặt lịch giới thiệu, liên hệ.
 
-## Product proof
+## Bằng chứng về sản phẩm
 
-Use real UI/screenshots/demos selectively. Screenshot phải có context/annotation nếu complexity cao; không tạo decorative dashboard fake chỉ để nhìn tech.
+Chọn lọc giao diện thật, ảnh chụp thật hoặc bản dùng thử. Ảnh chụp phức tạp cần ngữ cảnh hoặc chú thích; không dựng
+dashboard giả chỉ để trông có vẻ công nghệ.
 
-## Pricing
+## Bảng giá
 
-Clarify plan difference, billing unit, limits và next action. Comparison table focus decision criteria, không hàng trăm checkmarks vô nghĩa.
+Nói rõ các gói khác nhau ở đâu, đơn vị tính tiền, giới hạn và bước tiếp theo. Bảng so sánh tập trung vào tiêu chí quyết
+định, không phải hàng trăm dấu tích vô nghĩa.
 
-## Conversion
+## Chuyển đổi
 
-Distinguish self-serve (`Start trial`) và sales-assisted (`Book demo`) nếu cả hai tồn tại. Không để chúng cạnh tranh mọi viewport.
+Phân biệt tự đăng ký (`Dùng thử`) và có người tư vấn (`Đặt lịch giới thiệu`) nếu có cả hai. Không để hai nút tranh nhau ở mọi
+khung nhìn.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] Value proposition cụ thể.
-- [ ] Product proof có context.
-- [ ] Pricing/plan differences understandable.
-- [ ] Signup/demo flow match business model.
-- [ ] UI không rơi vào generic card soup nếu brand không yêu cầu.
+- [ ] Giá trị nêu cụ thể.
+- [ ] Bằng chứng về sản phẩm có ngữ cảnh.
+- [ ] Hiểu được giá và khác biệt giữa các gói.
+- [ ] Luồng đăng ký hoặc đặt lịch đúng với cách bán hàng.
+- [ ] Không thành một loạt card giống nhau khi thương hiệu không yêu cầu.

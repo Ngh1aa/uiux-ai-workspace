@@ -1,48 +1,51 @@
-# Startup & Incubator Website Playbook
+# Playbook website vườn ươm, tăng tốc khởi nghiệp
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `startup-and-incubator-website`). Dùng khi: Domain playbook cho accelerator, incubator, innovation hub và startup ecosystem website. Dùng khi site cần thu hút founders/startups, mentors, investors, corporate partners và programme applicants; giải thích programme value, eligibility, portfolio và application journey.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `startup-and-incubator-website`). Dùng cho chương trình tăng tốc, vườn ươm, trung tâm đổi mới và hệ sinh thái khởi nghiệp. Website thu hút nhà sáng lập, cố vấn, nhà đầu tư, đối tác doanh nghiệp và người nộp đơn; giải thích giá trị chương trình, điều kiện, các công ty đã tham gia và cách nộp đơn.
 
-## Audience split
+## Chia nhóm đối tượng
 
-- Founders/startups.
-- Mentors/experts.
-- Investors.
-- Corporate/ecosystem partners.
-- Media/community.
+- Nhà sáng lập, startup.
+- Cố vấn, chuyên gia.
+- Nhà đầu tư.
+- Đối tác doanh nghiệp, đối tác hệ sinh thái.
+- Báo chí, cộng đồng.
 
-Homepage phải giúp mỗi nhóm self-select nhanh thay vì dùng một narrative mơ hồ “innovation”.
+Trang chủ phải giúp mỗi nhóm tự nhận ra lối của mình thật nhanh, thay vì một câu chuyện mơ hồ về "đổi mới sáng tạo".
 
-## Founder journey
+## Hành trình của nhà sáng lập
 
-`Discover programme → eligibility/fit → benefits/resources → portfolio/outcomes → timeline/process → apply`
+`Biết chương trình → điều kiện, mức phù hợp → quyền lợi, nguồn lực → công ty đã tham gia, kết quả → thời gian, quy trình → nộp đơn`
 
-## Core content
+## Nội dung chính
 
-- Programmes/cohorts.
-- Eligibility and application process.
-- Mentors/network.
-- Portfolio/startups.
-- Outcomes/success stories.
-- Events/resources.
-- Partner/investor opportunities.
-- Apply/contact.
+- Chương trình, các khoá.
+- Điều kiện và quy trình nộp đơn.
+- Cố vấn, mạng lưới.
+- Các startup đã tham gia.
+- Kết quả, câu chuyện thành công.
+- Sự kiện, tài liệu.
+- Cơ hội cho đối tác, nhà đầu tư.
+- Nộp đơn, liên hệ.
 
-## Programme page
+## Trang chương trình
 
-Trả lời: dành cho ai, giải quyết stage nào, duration, support, commitments, selection, timeline, outcome và CTA.
+Trả lời: dành cho ai, giải quyết giai đoạn nào, kéo dài bao lâu, hỗ trợ gì, cam kết gì, chọn thế nào, mốc thời gian, kết quả và nút
+nộp đơn.
 
-## Portfolio
+## Danh sách startup
 
-Portfolio startup nên filter theo cohort/sector/stage nếu volume đủ. Detail có founder/company summary, programme relation và outcome/update nếu public.
+Lọc theo khoá, lĩnh vực, giai đoạn nếu đủ nhiều. Trang chi tiết có tóm tắt nhà sáng lập và công ty, quan hệ với chương trình, kết quả
+hoặc cập nhật nếu được công khai.
 
-## Conversion
+## Chuyển đổi
 
-Application form dài chỉ khi user đã hiểu fit. Trước đó cung cấp eligibility summary/FAQ/info session/contact để giảm low-quality applications.
+Chỉ đưa form nộp đơn dài khi người dùng đã hiểu mình có phù hợp không. Trước đó có tóm tắt điều kiện, câu hỏi thường gặp, buổi giới
+thiệu hoặc liên hệ, để bớt đơn không phù hợp.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] Audience segmentation rõ.
-- [ ] Programme fit/eligibility understandable.
-- [ ] Portfolio/outcomes tạo proof.
-- [ ] Application timeline/process rõ.
-- [ ] Partner/investor path không bị chôn dưới founder content.
+- [ ] Chia nhóm đối tượng rõ.
+- [ ] Hiểu được điều kiện và mức phù hợp.
+- [ ] Danh sách startup và kết quả tạo được bằng chứng.
+- [ ] Thời gian và quy trình nộp đơn rõ.
+- [ ] Đường của đối tác, nhà đầu tư không bị chôn dưới nội dung cho nhà sáng lập.

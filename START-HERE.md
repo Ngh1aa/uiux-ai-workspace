@@ -9,7 +9,7 @@ Repo giúp thiết kế website/app đúng tác vụ, thương hiệu và chất
    Có mẫu: [from-reference](workflows/from-reference.md).
    Một trang: [landing-fast](workflows/landing-fast.md); nhiều trang: [website-system](workflows/website-system.md).
 2. Chọn cỡ và track trong WORKFLOWS. Đọc TASTE (chuẩn chất lượng); từ S thêm CRAFT; từ M thêm FLOW.
-3. Chỉ mở skill và reference theo điều kiện. Nội dung thật và bối cảnh người dùng có trước bố cục.
+3. Chỉ mở skill và reference theo điều kiện. Nội dung thật và [vai trò người dùng](workflows/user-roles.md) có trước bố cục.
 4. Dựng tại nguồn, tái dùng component/token đang có. Qua cổng hướng trước khi nhân rộng.
 5. Soát source, render và hành vi riêng. Mở ảnh mobile/desktop sáng/tối, sửa rồi kiểm lại.
 6. Giao ngắn: thay đổi, kiểm tra, bằng chứng, giới hạn. Chưa kiểm ghi `UNKNOWN`, không suy PASS.

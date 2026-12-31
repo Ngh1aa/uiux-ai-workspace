@@ -28,7 +28,7 @@ repo này chỉ dùng làm checklist chất lượng.
 
 - Khách hàng, ngành:
 - Làm gì: `website / app iOS / app Android / web app` (một hay nhiều):
-- Người dùng chính, việc chính họ cần làm:
+- Người dùng: hai đến bốn vai trò, mỗi vai trò ở hoàn cảnh nào, cần xong việc gì, lo điều gì (vai trò chính ghi đầu):
 - Ngôn ngữ nội dung: `tiếng Việt / tiếng Anh / cả hai`
 - Có dark mode không:
 

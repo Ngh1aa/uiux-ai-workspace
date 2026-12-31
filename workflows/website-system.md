@@ -21,7 +21,9 @@ Hỏi một lượt, rồi dừng chờ trả lời. Hai câu đầu chặn ph�
 
 ## 2. Sơ đồ trang và nội dung
 
-- Lập bảng trang trong ghi chú dự án: trang, file, **nhãn ở menu**, việc chính của khách, loại trang (trang chủ,
+- Điền bảng [vai trò người dùng](user-roles.md) trước. Sơ đồ trang suy ra từ đường đi của các vai trò: trang không nằm
+  trên đường của ai thì hỏi lại brief; vai trò chưa có trang trả lời điều họ lo thì thêm khối vào trang sẵn có.
+- Lập bảng trang trong ghi chú dự án: trang, file, **nhãn ở menu**, vai trò và việc của họ ở trang đó, loại trang (trang chủ,
   danh sách, chi tiết, giới thiệu, liên hệ hoặc form, bài viết), đường vào. Chỉ có các trang brief yêu cầu;
   không tự thêm trang.
 - Chốt menu header và footer một lần: nhãn, thứ tự, đích. Tên trang và tiêu đề section dùng đúng chữ ở menu.
@@ -44,7 +46,7 @@ Dự án mới: `node scripts/new-project.cjs <thư mục> --kind website` tạo
 chú dự án có sẵn bảng sơ đồ trang. Menu của khung trỏ tới `#section` của một trang: đổi sang file trang
 (`lop-hoc.html`...) theo bảng sơ đồ trang, và thay mọi chữ `[trong ngoặc vuông]` (static-check báo `starter-left`
 khi còn sót). Form của khung (`editorial.js`) chịu được nhiều trường: `[data-result-<name>]` hiện giá trị ô cùng
-`name`, và liên kết `?<name>=<giá trị>` chọn sẵn ô đó, để nút "Đặt chỗ" của từng mục mở đúng mục.
+`name`, và liên kết `?<name>=<giá trị>` chọn sẵn ô đó (ô chọn vẫn có mục đầu trống "Chọn...", để ai vào thẳng form không gửi nhầm), để nút "Đặt chỗ" của từng mục mở đúng mục.
 Thẻ sản phẩm của khung chưa có liên kết: bọc ảnh và tên bằng `<a>` tới trang chi tiết hoặc đúng mục trong trang
 danh sách (`flow-check` cảnh báo `item-no-link` khi thẻ có giá mà không bấm được, `same-target` khi mọi thẻ dẫn về
 cùng một chỗ).
@@ -80,13 +82,14 @@ node scripts/design-check.cjs <mọi trang .html> --kind web
 
 Lệnh soát từng trang ở 390, 768, 1280, 1440 px và reflow 320 px, rồi chạy `site-check` cho cả website: liên
 kết gãy, trang không có đường vào, menu và footer lệch giữa các trang, trang thiếu CSS chung, tên trang khác
-chữ ở menu. Chạy riêng: `node scripts/site-check.cjs <thư mục website>`.
+chữ ở menu; và `role-check`: đường đi của từng vai trò có thật không. Chạy riêng: `node scripts/site-check.cjs <thư mục website>`.
 
 Sau đó tự làm ba việc công cụ không làm thay:
 
 1. Mở ảnh từng trang, điện thoại và máy tính, đối chiếu TASTE và phong cách đã chọn.
 2. Bấm thử theo [FLOW.md](../FLOW.md): từ trang chủ tới từng trang qua menu, Back, nút chính của từng trang,
-   form gửi được và có màn kết quả, một nhánh lỗi.
+   form gửi được và có màn kết quả, một nhánh lỗi. Đi hết đường của từng vai trò theo
+   [user-roles](user-roles.md) mục 3 và ghi kết quả vào `DESIGN-NOTES.md`.
 3. Xem chuyển động thật trong trình duyệt và bản tĩnh khi bật giảm chuyển động.
 
 ## 8. Giao

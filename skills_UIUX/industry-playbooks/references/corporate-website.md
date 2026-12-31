@@ -1,57 +1,59 @@
-# Corporate Website Playbook
+# Playbook website doanh nghiệp
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `corporate-website`). Dùng khi: Domain playbook cho corporate/company website. Dùng khi xây website doanh nghiệp cần giới thiệu năng lực, dịch vụ/sản phẩm, case studies, khách hàng, tuyển dụng, investor/partner information và lead generation với độ tin cậy cao.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `corporate-website`). Dùng khi website doanh nghiệp cần giới thiệu năng lực, dịch vụ, sản phẩm, dự án, khách hàng, tuyển dụng, thông tin cho nhà đầu tư và đối tác, và thu khách tiềm năng với độ tin cậy cao.
 
-## Primary audiences
+## Đối tượng chính
 
-Ưu tiên theo project: prospective clients, partners, candidates, investors/media và existing customers.
+Ưu tiên theo dự án: khách hàng tiềm năng, đối tác, ứng viên, nhà đầu tư, báo chí và khách hàng hiện có.
 
-## Core journey
+## Hành trình chính
 
-`Need/brand discovery → credibility → capability fit → proof → contact/conversion`
+`Có nhu cầu hoặc biết tới thương hiệu → tin được → thấy hợp năng lực → bằng chứng → liên hệ`
 
-## Recommended IA patterns
+## Kiến trúc thông tin gợi ý
 
-- Home.
-- About/Company.
-- Capabilities: products/services/solutions.
-- Projects/case studies.
-- Industries/use cases nếu hữu ích.
-- Insights/news/resources.
-- Careers.
-- Contact.
+- Trang chủ.
+- Về công ty.
+- Năng lực: sản phẩm, dịch vụ, giải pháp.
+- Dự án, câu chuyện khách hàng.
+- Ngành phục vụ, tình huống dùng, nếu hữu ích.
+- Bài viết, tin tức, tài liệu.
+- Tuyển dụng.
+- Liên hệ.
 
-Không biến org chart nội bộ thành navigation chính nếu user không tìm theo cấu trúc đó.
+Không biến sơ đồ tổ chức nội bộ thành menu chính nếu người dùng không tìm theo cấu trúc đó.
 
-## Homepage jobs
+## Việc của trang chủ
 
-Trong vài viewport đầu phải trả lời:
+Trong vài khung nhìn đầu phải trả lời:
 
 1. Công ty làm gì?
 2. Cho ai?
-3. Khác biệt/credibility ở đâu?
+3. Khác biệt và đáng tin ở đâu?
 4. Bằng chứng nào?
-5. Next action là gì?
+5. Bước tiếp theo là gì?
 
-## Trust evidence
+## Bằng chứng tin cậy
 
-Ưu tiên measurable proof: years, clients, certifications, projects, locations, outcomes, partner logos, case studies. Không dùng số liệu không nguồn hoặc testimonial vô danh.
+Ưu tiên bằng chứng đo được: số năm, khách hàng, chứng nhận, dự án, địa điểm, kết quả, logo đối tác, câu chuyện khách hàng.
+Không dùng số liệu không nguồn hay lời khen vô danh.
 
-## Page design
+## Thiết kế từng loại trang
 
-- Service page: problem → capability → process → proof → CTA.
-- Case study: context → challenge → solution → execution → measurable result.
-- About: purpose, scale, leadership, history chỉ khi hỗ trợ trust.
-- Careers: EVP, culture evidence, roles, process, candidate CTA.
+- Trang dịch vụ: vấn đề → năng lực → quy trình → bằng chứng → hành động.
+- Câu chuyện khách hàng: bối cảnh → thách thức → giải pháp → triển khai → kết quả đo được.
+- Về công ty: mục đích, quy mô, lãnh đạo; lịch sử chỉ khi giúp tăng tin cậy.
+- Tuyển dụng: lý do nên vào làm, bằng chứng về văn hoá, vị trí, quy trình, nút ứng tuyển.
 
-## Conversion
+## Chuyển đổi
 
-CTA commitment phù hợp stage: `Xem năng lực`, `Xem dự án`, `Nhận tư vấn`, `Liên hệ`, `Ứng tuyển`. Không ép tất cả user vào một form dài.
+Mức cam kết của nút hợp với giai đoạn: `Xem năng lực`, `Xem dự án`, `Nhận tư vấn`, `Liên hệ`, `Ứng tuyển`. Không ép mọi người
+vào một form dài.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] Value proposition rõ trên homepage.
-- [ ] Capability pages có proof.
-- [ ] Case studies có outcome, không chỉ gallery.
-- [ ] Contact path ngắn và visible.
-- [ ] IA không phản ánh org chart một cách máy móc.
+- [ ] Trang chủ nói rõ giá trị.
+- [ ] Trang năng lực có bằng chứng.
+- [ ] Câu chuyện khách hàng có kết quả, không chỉ có ảnh.
+- [ ] Đường tới liên hệ ngắn và dễ thấy.
+- [ ] Menu không sao chép máy móc sơ đồ tổ chức.

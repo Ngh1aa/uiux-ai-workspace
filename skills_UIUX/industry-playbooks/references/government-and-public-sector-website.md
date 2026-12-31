@@ -1,42 +1,44 @@
-# Government & Public Sector Website Playbook
+# Playbook website cơ quan nhà nước
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `government-and-public-sector-website`). Dùng khi: Domain playbook cho government/public-sector/service portal. Dùng khi website phục vụ công dân, doanh nghiệp hoặc cộng đồng cần tìm dịch vụ/thông tin chính thức, hoàn thành thủ tục và truy cập nội dung đáng tin cậy với accessibility, clarity, multilingual và resilience cao.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `government-and-public-sector-website`). Dùng cho cổng dịch vụ công và website cơ quan phục vụ công dân, doanh nghiệp, cộng đồng: tìm dịch vụ và thông tin chính thức, làm thủ tục, đọc nội dung đáng tin. Đòi hỏi cao về khả năng tiếp cận, rõ ràng, đa ngôn ngữ và chạy được trong điều kiện xấu.
 
-## Task-first IA
+## Kiến trúc thông tin theo việc cần làm
 
-Organize theo user tasks/life events/services nếu có thể, không chỉ theo cơ cấu phòng ban.
+Sắp theo việc của người dùng, sự kiện trong đời hoặc dịch vụ khi có thể, không chỉ theo phòng ban.
 
-## Core jobs
+## Việc chính
 
-- Find official information.
-- Understand eligibility/requirements.
-- Complete application/form/service.
-- Find office/contact/status.
-- Access alerts/notices/documents.
+- Tìm thông tin chính thức.
+- Hiểu điều kiện và yêu cầu.
+- Hoàn thành đơn, form, dịch vụ.
+- Tìm địa điểm, liên hệ, tình trạng hồ sơ.
+- Xem cảnh báo, thông báo, tài liệu.
 
-## Content clarity
+## Nội dung rõ ràng
 
-Plain language, exact dates/deadlines, authority/source và last-updated info khi cần. Avoid bureaucratic labels nếu user không biết department names.
+Ngôn ngữ thường ngày, ngày và hạn chính xác, cơ quan ban hành, nguồn và ngày cập nhật khi cần. Tránh nhãn hành chính nếu
+người dùng không biết tên phòng ban.
 
-## Accessibility
+## Khả năng tiếp cận
 
-Accessibility là launch gate, không optional enhancement. Keyboard, zoom, focus, forms, documents, contrast và multilingual content cần review kỹ.
+Là điều kiện để ra mắt, không phải phần làm thêm. Soát kỹ bàn phím, phóng to, focus, form, tài liệu, tương phản và nội dung
+nhiều ngôn ngữ.
 
-## Forms/services
+## Form và dịch vụ
 
-- Eligibility/requirements trước form.
-- Save/progress nếu task dài và platform hỗ trợ.
-- Clear validation/error/recovery.
-- Confirmation/reference/next steps rõ.
+- Nêu điều kiện, yêu cầu trước khi vào form.
+- Lưu tiến độ nếu việc dài và nền tảng hỗ trợ.
+- Kiểm tra dữ liệu, báo lỗi và cách khắc phục rõ ràng.
+- Có xác nhận, mã hồ sơ và bước tiếp theo.
 
-## Reliability
+## Độ bền
 
-Emergency/critical info phải dễ cập nhật và không phụ thuộc visual effect/script nặng để access.
+Thông tin khẩn cấp, quan trọng phải dễ cập nhật và đọc được mà không phụ thuộc hiệu ứng hay script nặng.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] Task-first paths rõ.
-- [ ] Official/source/status information visible.
-- [ ] Accessibility gate nghiêm.
-- [ ] Forms explain requirements and next steps.
-- [ ] Critical notices resilient trên mobile/slow connection.
+- [ ] Lối đi theo việc cần làm rõ ràng.
+- [ ] Thấy được nguồn chính thức và tình trạng thông tin.
+- [ ] Soát khả năng tiếp cận nghiêm ngặt.
+- [ ] Form nói rõ yêu cầu và bước tiếp theo.
+- [ ] Thông báo quan trọng vẫn đọc được trên điện thoại và mạng chậm.

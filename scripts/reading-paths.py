@@ -21,6 +21,21 @@ PATHS = {
 }
 
 
+def ensure_baseline():
+    """Clone nông (--depth 1) không có commit mốc: tự lấy đúng một commit đó, không được thì nói rõ cách làm."""
+    def present():
+        return subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', f'{BASELINE}^{{commit}}'], capture_output=True).returncode == 0
+    if present():
+        return
+    try:
+        subprocess.run(['git', '-C', str(ROOT), 'fetch', '--quiet', '--depth=1', 'origin', BASELINE], capture_output=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        pass
+    if not present():
+        raise SystemExit(f'Clone này thiếu commit mốc {BASELINE[:12]} (thường do clone --depth 1) và không tự tải được.\n'
+                         f'Chạy: git fetch --depth=1 origin {BASELINE}\nrồi chạy lại. Đây không phải lỗi của tài liệu.')
+
+
 def measure(paths, ref=None):
     result = {}
     for name in paths:
@@ -39,6 +54,7 @@ def measure(paths, ref=None):
 
 
 def build():
+    ensure_baseline()
     paths = {name: {'before': measure(files, BASELINE), 'after': measure(files)} for name, files in PATHS.items()}
     return {'baseline': BASELINE, 'unit': 'Unicode whitespace split; full file including code/frontmatter; no token estimate',
             'scope': 'Đường khởi đầu M phổ biến; reference mở theo quyết định chưa tính là đã đọc. Native/redesign lớn có đường đọc riêng, không gán mục tiêu M cho mọi tác vụ.',

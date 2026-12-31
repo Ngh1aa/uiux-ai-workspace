@@ -125,3 +125,48 @@ f.addEventListener('submit', (e) => { e.preventDefault();
   fs.writeFileSync(path.join(dir, 'index.html'), withLink('#khong-co'));
   assert.match((await flow.check([path.join(dir, 'index.html')], [390])).results.find((r) => r.name === 'form dat-cho').note, /#khong-co không có/);
 });
+
+test('landing-flow: điện thoại mất menu mà không có nút mở thì FAIL; có nút mở được thì PASS', async (t) => {
+  const css = '@media (max-width: 800px) { .menu { display: none; } .menu.open { display: block; } }\n';
+  const lost = copy(t, { 'site.css': [['/* Chuyển động kể chuyện', `${css}/* Chuyển động kể chuyện`]] });
+  assert.match((await flow.check([lost], [390])).results.find((r) => r.name === 'nav').note, /không có nút mở menu/);
+  const button = (js) => `<button type="button" aria-label="Mở menu" onclick="${js}">Menu</button>\n  <nav class="menu"`;
+  const open = copy(t, { 'site.css': [['/* Chuyển động kể chuyện', `${css}/* Chuyển động kể chuyện`]], 'index.html': [['<nav class="menu"', button("document.querySelector('.menu').classList.toggle('open')")]] });
+  assert.equal((await flow.check([open], [390])).results.find((r) => r.name === 'nav').status, 'PASS');
+  const dead = copy(t, { 'site.css': [['/* Chuyển động kể chuyện', `${css}/* Chuyển động kể chuyện`]], 'index.html': [['<nav class="menu"', button('')]] });
+  assert.match((await flow.check([dead], [390])).results.find((r) => r.name === 'nav').note, /không nút nào trong header mở ra được/);
+});
+
+test('landing-flow: lớp phủ không đóng được thì FAIL, đóng được thì đi tiếp', async (t) => {
+  const pop = (inner) => [['<main id="main">', `<div id="pop" style="position:fixed;inset:0;background:#fff;z-index:99">${inner}</div><main id="main">`]];
+  const stuck = await flow.check([copy(t, { 'index.html': pop('Nhận tin') })], [390]);
+  assert.deepEqual(failed(stuck), ['popup']);
+  const closes = await flow.check([copy(t, { 'index.html': pop('<button type="button" onclick="this.parentNode.remove()">Đóng</button>') })], [390]);
+  assert.equal(closes.status, 'PASS', JSON.stringify(closes.results.filter((r) => r.status !== 'PASS')));
+});
+
+test('landing-flow: tiêu đề bị thanh cố định che khi nhảy tới mục; có scroll-margin-top thì không', async (t) => {
+  const bar = '.top { position: fixed; top: 0; left: 0; right: 0; height: 100px; background: #fff; z-index: 9; }\nsection { padding-top: 0 !important; }\n';
+  const patch = (extra) => ({ 'site.css': [['/* Chuyển động kể chuyện', `${bar}${extra}/* Chuyển động kể chuyện`]] });
+  assert.ok(failed(await flow.check([copy(t, patch(''))], [1440])).includes('anchor'));
+  assert.ok(!failed(await flow.check([copy(t, patch('section { scroll-margin-top: 120px; }\n'))], [1440])).includes('anchor'));
+});
+
+test('landing-flow: bỏ trống ô không bắt buộc thì kết quả không được có dòng thiếu giá trị', async (t) => {
+  const dir = fs.mkdtempSync(path.join(ROOT, 'scripts', 'tests', 'fixtures', 'tmp-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const js = fs.readFileSync(path.join(ROOT, 'design-system', 'starter', 'editorial.js'), 'utf8');
+  const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>t</title><style>[hidden]{display:none!important}</style></head><body><header><nav><a href="#f">Báo giá</a></nav></header><main>
+    <form id="f" novalidate data-news data-flow-form="f"><label for="t">Họ tên</label><input id="t" name="ten" required aria-describedby="e"><p id="e" role="alert" hidden>Nhập họ tên</p>
+    <label for="s">Món</label><select id="s" name="mon" required><option value="">Chọn món</option><option value="ban">Bàn</option><option value="ke">Kệ</option></select>
+    <label for="d">Số điện thoại</label><input id="d" name="sdt" type="tel" required aria-describedby="de"><p id="de" role="alert" hidden>Số điện thoại chưa đúng. Ví dụ: 0912 345 678</p>
+    <label for="g">Ghi chú</label><input id="g" name="ghi"><button type="submit" disabled>Gửi</button></form>
+    <div data-result hidden tabindex="-1"><dl><div><dt>Tên</dt><dd data-result-ten></dd></div><div><dt>Món</dt><dd data-result-mon></dd></div><div><dt>Ghi chú</dt><dd data-result-ghi></dd></div></dl><button type="button" data-done>Gửi thêm</button></div></main><script src="a.js"></script></body></html>`;
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  fs.writeFileSync(path.join(dir, 'a.js'), js);
+  const good = await flow.check([path.join(dir, 'index.html')], [390]);
+  assert.equal(good.results.find((r) => r.name === 'form f').status, 'PASS', good.results.find((r) => r.name === 'form f').note);
+  assert.ok(js.includes("row.hidden = slot.textContent === ''"));
+  fs.writeFileSync(path.join(dir, 'a.js'), js.replace("row.hidden = slot.textContent === ''", 'row.hidden = false'));
+  assert.match((await flow.check([path.join(dir, 'index.html')], [390])).results.find((r) => r.name === 'form f').note, /dòng thiếu giá trị.*"Ghi chú"/);
+});

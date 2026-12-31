@@ -6,21 +6,25 @@ Chạy từ gốc repo; tất cả chỉ cần Node.
 
 Mặc định mọi checker chỉ soát **chuẩn chất lượng** của `TASTE.md`, đúng với mọi phong cách. Luật phong cách
 (gradient, nhiều màu, " · ", dòng phụ dưới tiêu đề, nhãn nút quá 3 từ...) liệt kê ở [`style-rules.cjs`](style-rules.cjs),
-chỉ chạy khi thêm `--style toi-gian` (bộ gu trong `foundations/styles/`).
+chỉ chạy khi thêm `--style toi-gian` (bộ gu trong `foundations/styles/`). Chưa ghi phong cách lấy từ đâu (dòng "Phong cách
+lấy từ" của `DESIGN-NOTES.md`, hoặc `--style-source`) thì `design-check` thêm cảnh báo các dấu hiệu mặc định kiểu AI của
+[CRAFT mục 2](../../../CRAFT.md) (`--generic`): font mặc định, câu quảng cáo rỗng, hero căn giữa không ảnh, khối giống hệt nhau.
 
 | Lệnh | Việc |
 |---|---|
 | `node scripts/doctor.cjs` | Kiểm Node, Python, Playwright, Chromium, axe-core, git và in lệnh Python chạy được trên máy này. `--install` cài Playwright, Chromium, axe-core vào thư mục công cụ ngoài repo (`UIUX_TOOLS`, mặc định `~/.uiux-tools`); các checker tự tìm ở đó |
 | `node scripts/new-project.cjs <thư mục> --kind mobile|web|landing|landing-saas|website|desktop|ios|android` | Tạo khung dự án: trang starter, `brand.css`, design system chép vào `ds/`, `BRAND-BRIEF.md` và `DESIGN-NOTES.md` (kế hoạch thị giác, màn × trạng thái, cổng duyệt hướng, mẫu ghi luồng) |
-| `node scripts/design-check.cjs <trang.html> [--kind app|web|desktop] [--style toi-gian]` | Chạy `static-check`, `flow-check`, `taste-check` (đúng cỡ màn của loại sản phẩm, có chụp ảnh) và `check-brand` khi có `brand.css` cạnh trang; ghi `qa/design-check.json`. Loại `web` từ hai trang chạy thêm `site-check` |
+| `node scripts/design-check.cjs <trang.html> [--kind app|web|desktop] [--style toi-gian]` | Chạy `static-check`, `flow-check`, `taste-check` (đúng cỡ màn của loại sản phẩm, có chụp ảnh) và `check-brand` khi có `brand.css` cạnh trang; ghi `qa/design-check.json`. Loại `web` từ hai trang chạy thêm `site-check`; có bảng vai trò trong `DESIGN-NOTES.md` thì chạy `role-check` |
 | `node scripts/landing-flow.cjs <trang.html>` | Bấm thử thật bằng Playwright: menu trong header, Back, mỗi `form[data-flow-form]` (khoá khi trống, lỗi đúng trường, `[data-result]` khi đúng, Back về form nút không khoá khi ô còn chữ, kết quả nêu đúng mục đã chọn trong `<select>`, không gửi lặp được), liên kết `href="#"` trong nội dung, nút bấm không có tác dụng, form chưa khai `data-flow-form` (`UNKNOWN`), chữ không bị che khi bật giảm chuyển động, tràn ngang, lỗi JavaScript. `design-check --kind web` tự chạy lệnh này |
 | `node scripts/app-flow.cjs <trang.html>` | Bấm thử prototype app bằng Playwright, từng điều khiển một: nút và liên kết bấm phải có tác dụng, không `href="#"`, việc không hoàn tác hoặc liên quan tiền có bước xác nhận có Hủy, mỗi `[data-screen]` có đường vào, Back về đúng màn, không lỗi JavaScript. Trang khai `data-flow-mode="gallery"` thì `UNKNOWN`. `design-check --kind app|desktop` tự chạy lệnh này |
 | `node scripts/find-photos.cjs "<nhãn>" --out <dự án>/img/chon` | Tải ảnh chụp thật có giấy phép theo nhãn (Open Images, CC BY 2.0), ghi `contact.png` để mở xem và chọn, `CREDITS.md` để giao kèm; `--keep <id,...>` giữ ảnh đã chọn. `static-check` cảnh báo `media-placeholder` khi trang còn khung giữ chỗ ảnh |
 | `node scripts/ref-extract.cjs <link \| trang.html> --out qa/ref` | Đo trang mẫu bằng trình duyệt: chữ, màu, hình khối, bố cục từng section, chuyển động, và chỗ mẫu phạm chuẩn chất lượng. Ghi `ref.md` để dán vào ghi chú thiết kế, `ref.json` và ảnh chụp. Chạy lại trên bản dựng để so số đo. Cần Playwright |
 | `python3 scripts/ref-palette.py <ảnh mẫu>` | Bảng màu từ ảnh mẫu kèm vai trò gợi ý (nền, chữ, nhấn); `--compare <ảnh bản dựng> --out <ảnh.png>` ghép hai ảnh cạnh nhau để chủ repo so. Cần Pillow |
+| `node scripts/role-check.cjs <thư mục dự án>` | Đọc bảng "Vai trò người dùng" trong `DESIGN-NOTES.md` ([cách điền](../../../workflows/user-roles.md)): đường đi của từng vai trò có trang thật và trang trước dẫn được sang trang sau không; cảnh báo vai trò điền dở và trang không ai dùng |
 | `node scripts/site-check.cjs <thư mục website>` | Soát liên trang, không cần trình duyệt: liên kết gãy, trang không có đường vào, menu và footer lệch giữa các trang, trang thiếu CSS chung, tên trang khác chữ ở menu |
 
 `design-check` kết luận `FAIL` (có lỗi), `UNKNOWN` (lớp render hoặc brand chưa chạy được) hoặc `CHECKER_PASS`.
+Lớp chưa chạy được nêu ngay cạnh kết luận, ví dụ `CHECKER_PASS, thiếu: axe, vai trò người dùng`.
 `CHECKER_PASS` chưa phải "Đạt": lớp hành vi (`landing-flow` cho web, `app-flow` cho app và desktop) chỉ bấm luồng
 chung, nên vẫn phải mở ảnh và bấm thử luồng riêng của sản phẩm theo [`FLOW.md`](../../../FLOW.md); phần nhìn do chủ repo chấm khi xem ảnh. Các mục dưới đây mô tả từng checker khi cần chạy riêng.
 
@@ -63,7 +67,7 @@ Test: `node --test skills_UIUX/ui-craft-and-visual-qa/scripts/taste-check.test.c
 
 `taste-check.cjs` chỉ lo tham số, phục vụ file và in kết quả. Luật chạy trong trang nằm ở
 [`taste-check/`](taste-check/), mỗi nhóm một file: `text.js` (chữ), `card.js` (card và dấu hiệu "AI hoá"),
-`layout.js` (bố cục, vùng chạm, panel), `chart.js` (biểu đồ); `shared.js` là hàm dùng chung, `audit.js` gọi
+`layout.js` (bố cục, vùng chạm, panel), `chart.js` (biểu đồ), `generic.js` (dấu hiệu mặc định), `ux.js` (lỗi trải nghiệm); `shared.js` là hàm dùng chung, `audit.js` gọi
 các nhóm theo thứ tự cố định. Thêm luật thì sửa đúng file nhóm và thêm test.
 
 Script là tín hiệu tự động, không thay việc mở ảnh chụp ra nhìn.
@@ -72,6 +76,20 @@ Luật theo [`TASTE.md`](../../../TASTE.md), là **lỗi**: `demo-note` (ghi ch�
 (`{{…}}`), `small-text` (chữ < 12 px), `left-bar` (thanh màu bên trái card), `decor-overlap` (hoạ tiết đè chữ),
 `fixed-overlap` (thanh cố định ở đáy che nội dung khi đã cuộn hết). `subtitle` (dòng giải thích phụ dưới tiêu
 đề) là cảnh báo phải xem từng chỗ. Nhãn artboard hay gallery nằm ngoài màn thì đánh dấu `data-annotation`.
+
+Lỗi trải nghiệm hay gặp trên website, luôn chạy ở mọi phong cách:
+
+| Luật | Checker | Bắt điều gì |
+|---|---|---|
+| `placeholder-label` (lỗi) | static | Ô nhập chỉ có placeholder, gõ vào là mất tên ô |
+| `image-distorted` (lỗi) | taste | Ảnh bị kéo méo quá 8% |
+| `nav`, `popup`, `anchor` (lỗi) | landing-flow | Điện thoại mất menu mà không có nút mở; lớp phủ lúc mở không đóng được; thanh cố định che tiêu đề khi nhảy tới mục |
+| `form` (lỗi) | landing-flow | Bỏ trống ô không bắt buộc thì kết quả hiện dòng thiếu giá trị |
+| `select-preselected` | static | Ô chọn trong form chọn sẵn mục đầu, dễ gửi nhầm |
+| `input-type`, `input-zoom` | static, taste | Ô điện thoại, email không mở đúng bàn phím; chữ ô nhập dưới 16 px làm iPhone tự phóng to |
+| `vague-error`, `vague-link`, `foreign-label` | static | Lời lỗi không nói cách sửa; nhiều "Xem thêm" dẫn tới nơi khác nhau; nút tiếng Anh trên trang tiếng Việt |
+| `phone-plain` | static | Số điện thoại ở chân trang không bấm gọi được |
+| `first-action`, `popup-on-load`, `line-length` | taste | Nút chính nằm dưới màn đầu trên điện thoại; lớp phủ che trang khi mở; dòng chữ quá 105 ký tự |
 
 Luật dashboard và biểu đồ, theo [`data-visualization-and-dashboard-ux`](../../data-visualization-and-dashboard-ux/SKILL.md).
 Không cần đánh dấu gì thêm: script tự nhận canvas, SVG có đường/cột/vòng, `[role="img"]` có vạch, donut

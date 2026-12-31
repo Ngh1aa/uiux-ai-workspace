@@ -1,137 +1,141 @@
-# Portfolio Career Positioning
+# Định vị nghề nghiệp bằng portfolio
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `portfolio-career-positioning`). Dùng khi: Audit and shape a design/product portfolio as a recruiter-facing product: target-role positioning, identity consistency, case-study evidence, AI-assisted workflow proof, CV/link/repository hygiene, technical claims and recruiter scan paths. Use for portfolio rebuilds, role repositioning and career-facing case-study systems.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `portfolio-career-positioning`). Dùng khi soát và dựng lại portfolio thiết kế, sản phẩm để đi xin việc: định vị vai trò, nhất quán danh tính, bằng chứng trong case study, bằng chứng làm việc với AI, dọn CV, liên kết và repo, tuyên bố kỹ thuật và đường lướt của nhà tuyển dụng.
 
-## Goal
+## Mục tiêu
 
-Treat the portfolio as a product with a primary audience (recruiter/hiring manager/design/product/engineering reviewer), a decision to support (invite, interview, shortlist) and inspectable evidence — not as a gallery of screens.
+Coi portfolio là một sản phẩm có đối tượng chính (nhà tuyển dụng, quản lý tuyển dụng, người duyệt về thiết kế, sản phẩm, kỹ thuật),
+một quyết định cần hỗ trợ (mời, phỏng vấn, vào danh sách ngắn) và bằng chứng kiểm được; không phải một bộ ảnh màn hình.
 
-## Core model
+## Mô hình chính
 
-`target role → recruiter questions → evidence inventory → narrative hierarchy → case proof → technical/workflow proof → rendered QA → claim boundary`
+`vai trò nhắm tới → câu hỏi của nhà tuyển dụng → kiểm kê bằng chứng → thứ bậc câu chuyện → bằng chứng trong case → bằng chứng kỹ thuật, quy trình → soát bản đã dựng → ranh giới tuyên bố`
 
-## 1. Positioning contract
+## 1. Cam kết định vị
 
-Make these explicit before broad redesign:
+Ghi rõ trước khi thiết kế lại trên diện rộng:
 
-- primary target role/title;
-- secondary adjacent roles only if they do not dilute the primary story;
-- seniority/experience boundary;
-- preferred product/domain signals;
-- design thesis / working principle;
-- strongest differentiator that can be inspected, not merely claimed.
+- vai trò, chức danh nhắm tới chính;
+- vai trò lân cận, chỉ khi không làm loãng câu chuyện chính;
+- cấp bậc, giới hạn kinh nghiệm;
+- loại sản phẩm, lĩnh vực muốn làm;
+- quan điểm thiết kế, nguyên tắc làm việc;
+- điểm khác biệt mạnh nhất, kiểm được chứ không chỉ nói.
 
-Avoid conflicting identities such as Business Analyst naming paired with Product Designer messaging unless legacy naming is clearly explained or migrated.
+Tránh danh tính mâu thuẫn, ví dụ tên ghi Business Analyst mà thông điệp là Product Designer, trừ khi tên cũ được giải thích rõ hoặc
+đã chuyển đổi.
 
-## 2. Recruiter-critical inventory
+## 2. Kiểm kê những gì nhà tuyển dụng sẽ xem
 
-Audit public surfaces together:
+Soát chung mọi bề mặt công khai:
 
-- homepage title/hero/about;
-- flagship order;
-- supporting work;
-- each case-study route;
-- CV/resume file and link;
-- GitHub account/repository identity;
-- source code claims and actual framework/dependencies;
-- live prototype/deployment links;
-- Figma/design links where relevant;
-- contact links;
-- sitemap/SEO metadata when public discovery matters;
-- public scratch/internal notes or stale generated files that weaken the signal.
+- tiêu đề, phần đầu trang, phần giới thiệu ở trang chủ;
+- thứ tự dự án chủ lực;
+- dự án phụ;
+- từng đường dẫn case study;
+- file CV và liên kết;
+- danh tính tài khoản, repo GitHub;
+- tuyên bố về mã nguồn so với framework và thư viện thật;
+- liên kết mẫu thử, bản triển khai;
+- liên kết Figma, thiết kế khi cần;
+- liên kết liên hệ;
+- sơ đồ trang, metadata SEO khi cần được tìm thấy;
+- ghi chú nháp, nội bộ hay file sinh ra đã cũ đang công khai và làm yếu tín hiệu.
 
-No recruiter-critical CTA may remain a placeholder (`#`, dead route, stale PDF, inaccessible deployment).
+Không nút quan trọng nào với nhà tuyển dụng còn là chỗ giữ chỗ (`#`, đường dẫn chết, PDF cũ, bản triển khai không vào được).
 
-## 3. Case-study evidence model
+## 3. Mô hình bằng chứng của case study
 
-A strong case should make these inspectable where applicable:
+Một case mạnh cho kiểm được các điều sau, khi áp dụng:
 
-1. **Problem/context** — what decision or user/business tension existed?
-2. **Evidence** — DIRECT_USER / LIVE_BEHAVIOR / PROXY / DESK_EVIDENCE / HYPOTHESIS / UNKNOWN.
-3. **Product reasoning** — flows, states, IA, system model, constraints.
-4. **Decision and trade-off** — what was chosen, rejected and why?
-5. **Design/system response** — reusable components, behavior and visual logic.
-6. **Working proof** — prototype/code/live route/screenshots.
-7. **Validation** — real evidence if it exists; otherwise planned/blocker explicitly labeled.
-8. **Outcome/measurement** — only verified metrics; otherwise measurement plan/UNKNOWN.
+1. **Vấn đề, bối cảnh**: có quyết định hay mâu thuẫn nào giữa người dùng và kinh doanh?
+2. **Bằng chứng**: DIRECT_USER / LIVE_BEHAVIOR / PROXY / DESK_EVIDENCE / HYPOTHESIS / UNKNOWN.
+3. **Lập luận sản phẩm**: luồng, trạng thái, kiến trúc thông tin, mô hình hệ thống, ràng buộc.
+4. **Quyết định và đánh đổi**: chọn gì, loại gì, vì sao?
+5. **Đáp ứng bằng thiết kế, hệ thống**: component dùng lại, hành vi, logic thị giác.
+6. **Bằng chứng chạy được**: mẫu thử, mã, đường dẫn thật, ảnh chụp.
+7. **Kiểm chứng**: bằng chứng thật nếu có; không có thì ghi rõ là dự định hoặc điều đang cản.
+8. **Kết quả, đo lường**: chỉ số đã kiểm chứng; không có thì ghi kế hoạch đo hoặc UNKNOWN.
 
-Independent concepts must remain visibly independent concepts. Do not convert polish into business impact.
+Bài concept tự làm phải luôn hiện rõ là concept tự làm. Không biến độ trau chuốt thành tác động kinh doanh.
 
-## 4. AI-assisted work proof
+## 4. Bằng chứng làm việc với AI
 
-Do not use a generic “I use AI” tools list as the primary proof.
+Không lấy danh sách công cụ kiểu "tôi dùng AI" làm bằng chứng chính.
 
-Prefer an inspectable workflow such as:
+Nên cho xem một quy trình kiểm được, ví dụ:
 
-`ground project truth → synthesize/research → explore → design/code → rendered QA → repair → human release judgment`
+`nắm sự thật của dự án → tổng hợp, nghiên cứu → khám phá → thiết kế, viết mã → soát bản đã dựng → sửa → người quyết định phát hành`
 
-Show concrete artifacts when public/safe:
+Cho xem vật thật khi công khai được và an toàn:
 
-- agent/project contracts;
-- skill routing;
-- prompt/task manifest;
-- branch/PR workflow;
-- test/QA configuration;
-- rendered QA artifacts;
-- decision logs or evidence boundaries.
+- quy tắc cho agent, cho dự án;
+- cách chọn skill;
+- danh sách prompt, việc;
+- quy trình nhánh, pull request;
+- cấu hình test, kiểm tra;
+- kết quả soát bản đã dựng;
+- nhật ký quyết định, ranh giới bằng chứng.
 
-Separate responsibilities:
+Tách trách nhiệm:
 
-**Human-owned:** product problem, user truth, priorities, trade-offs, ethical/release decisions, final rationale.  
-**AI-assisted:** repo audit, synthesis, alternative generation, implementation acceleration, debugging, repetitive QA, evidence organization.
+**Người chịu:** vấn đề sản phẩm, sự thật về người dùng, ưu tiên, đánh đổi, quyết định đạo đức và phát hành, lý do cuối cùng.  
+**AI hỗ trợ:** soát repo, tổng hợp, tạo phương án, tăng tốc dựng, gỡ lỗi, kiểm tra lặp lại, sắp xếp bằng chứng.
 
-Never imply the AI conducted real user research unless actual sessions and evidence exist.
+Không bao giờ ngụ ý AI đã nghiên cứu người dùng thật nếu không có buổi làm việc và bằng chứng thật.
 
-## 5. Technical proof
+## 5. Bằng chứng kỹ thuật
 
-Every technical claim must be substantiated by current public source or clearly scoped private evidence.
+Mỗi tuyên bố kỹ thuật phải có mã nguồn công khai hiện tại hoặc bằng chứng riêng nêu rõ phạm vi.
 
-Examples:
+Ví dụ:
 
-- Claim React/Next.js only if dependency/source/build evidence exists.
-- Claim accessibility QA only if tests/review evidence exists.
-- Claim design-to-code if the reviewer can inspect design/source/working output.
-- Do not infer a framework from deployment provider alone.
+- Chỉ nói React/Next.js khi có bằng chứng ở thư viện, mã, bản build.
+- Chỉ nói có soát khả năng tiếp cận khi có test hoặc bản soát.
+- Nói từ thiết kế ra mã khi người duyệt xem được thiết kế, mã hoặc bản chạy.
+- Không suy ra framework chỉ từ nơi triển khai.
 
-For hybrid roles, prioritize at least one project with the exact stack the target role requests rather than relabeling static prototypes.
+Vai trò lai thì ưu tiên ít nhất một dự án đúng công nghệ mà vai trò đòi hỏi, thay vì đổi nhãn cho mẫu thử tĩnh.
 
-## 6. CV and identity hygiene
+## 6. Dọn CV và danh tính
 
-- Maintain one canonical recruiter CV per active positioning unless variants are intentionally managed outside the public root.
-- Filename should identify the candidate and target role clearly.
-- Homepage/resume links must point to that canonical file.
-- Explain or migrate legacy repo/account naming that could confuse reviewers.
-- Keep README public-facing and remove internal scratch notes from the public branch unless they are intentionally part of the case evidence.
+- Mỗi định vị đang dùng có một CV chính thức, trừ khi các bản khác được quản lý có chủ ý ngoài thư mục công khai.
+- Tên file cho biết rõ ứng viên và vai trò nhắm tới.
+- Liên kết ở trang chủ, phần CV trỏ đúng file chính thức đó.
+- Giải thích hoặc chuyển đổi tên repo, tài khoản cũ dễ gây nhầm.
+- README viết cho người ngoài đọc; bỏ ghi chú nháp nội bộ khỏi nhánh công khai, trừ khi chúng cố ý là bằng chứng của case.
 
-## 7. Recruiter scan path
+## 7. Đường lướt của nhà tuyển dụng
 
-Design for three depths:
+Thiết kế cho ba độ sâu:
 
-- **5 seconds:** who are you, what do you design/build, what differentiates you?
-- **60 seconds:** 2–3 flagship cases, role/scope, strongest evidence, working proof.
-- **10 minutes:** detailed decisions/trade-offs/research/technical evidence and source inspection.
+- **5 giây:** bạn là ai, thiết kế hay xây gì, khác biệt ở đâu?
+- **60 giây:** 2–3 case chủ lực, vai trò, phạm vi, bằng chứng mạnh nhất, bản chạy được.
+- **10 phút:** quyết định, đánh đổi, nghiên cứu, bằng chứng kỹ thuật và xem mã nguồn.
 
-Flagship order should support the target role, not chronology by default.
+Thứ tự dự án chủ lực phục vụ vai trò nhắm tới, không mặc định theo thời gian.
 
-## 8. QA contract
+## 8. Cam kết soát
 
-Before completion verify:
+Trước khi xong, kiểm:
 
-- hero/title/metadata agree on primary role;
-- flagship and supporting project links resolve;
-- canonical CV link resolves and duplicates are intentional or removed;
-- live/source/Figma/contact links are not placeholders;
-- case-study evidence labels do not overclaim;
-- technical stack claims match source;
-- desktop/mobile recruiter scan path renders without overflow/broken media;
-- navigation, keyboard focus and accessibility basics work;
-- public source does not expose stale internal scratch/version clutter that contradicts the system-thinking claim;
-- sitemap/discovery surfaces reflect current case routes when applicable.
+- phần đầu trang, tiêu đề, metadata thống nhất về vai trò chính;
+- liên kết dự án chủ lực và phụ đều mở được;
+- liên kết CV chính thức mở được, bản trùng là có chủ ý hoặc đã bỏ;
+- liên kết bản chạy, mã nguồn, Figma, liên hệ không phải chỗ giữ chỗ;
+- nhãn bằng chứng trong case không nói quá;
+- công nghệ nêu ra khớp mã nguồn;
+- đường lướt trên máy tính và điện thoại hiển thị đủ, không tràn, không hỏng ảnh;
+- điều hướng, focus bàn phím và khả năng tiếp cận cơ bản chạy đúng;
+- mã công khai không lộ đống nháp, phiên bản cũ trái với tuyên bố về tư duy hệ thống;
+- sơ đồ trang và các bề mặt tìm kiếm phản ánh đúng case hiện tại khi áp dụng.
 
-## Output
+## Giao
 
-For substantial portfolio work, leave an inspectable set of changes rather than only recommendations: updated recruiter narrative, case routes/content, identity/CV/link cleanup, technical/AI proof, claim boundaries and QA evidence.
+Với việc portfolio lớn, để lại một bộ thay đổi kiểm được chứ không chỉ lời khuyên: câu chuyện cho nhà tuyển dụng, đường dẫn và nội
+dung case, dọn danh tính, CV, liên kết, bằng chứng kỹ thuật và AI, ranh giới tuyên bố và bằng chứng soát.
 
-## Quality gate
+## Cổng chất lượng
 
-PASS only when a reviewer can answer **who this person is, what role they fit, how they think, what they actually made, how AI changes their workflow, and which claims are verified** without relying on unsupported inference.
+Chỉ PASS khi người duyệt trả lời được **người này là ai, hợp vai trò nào, nghĩ thế nào, thật sự đã làm gì, AI thay đổi cách làm của họ
+ra sao, và tuyên bố nào đã kiểm chứng** mà không phải suy đoán.

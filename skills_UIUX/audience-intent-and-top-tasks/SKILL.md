@@ -7,7 +7,7 @@ description: Đối tượng và việc chính. Dùng theo tác vụ được ch
 
 Chọn cỡ/track theo [WORKFLOWS.md](../../WORKFLOWS.md), không tự mở thêm quy trình.
 
-Ghi ai dùng, điểm vào, bối cảnh, sự gấp gáp và điều lo khi bấm. Xếp việc chính theo tần suất/hậu quả, gắn với nội dung và CTA; thiếu nguồn ghi HYPOTHESIS.
+Ghi ai dùng, điểm vào, bối cảnh, sự gấp gáp và điều lo khi bấm. Xếp việc chính theo tần suất/hậu quả, gắn với nội dung và CTA; thiếu nguồn ghi HYPOTHESIS. Ghi vào bảng của [user-roles](../../workflows/user-roles.md).
 
 Sai: persona có lời trích bịa. Đúng: giả thuyết có nguồn và kế hoạch kiểm.
 

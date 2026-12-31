@@ -1,6 +1,6 @@
 /* taste-check: chạy các nhóm luật trên từng màn, đúng thứ tự cũ để kết quả không đổi.
  * Chạy trong trang (Playwright evaluate), không phải module Node. taste-check.cjs ghép các file trong
- * thư mục này theo thứ tự shared, text, card, layout, chart, audit vào một hàm rồi chạy một lần mỗi trang.
+ * thư mục này theo thứ tự shared, text, card, layout, chart, generic, ux, audit vào một hàm rồi chạy một lần mỗi trang.
  * Mỗi luật nhận ctx = { root, all, isPart, rootRect, rootBg, errors, warnings, massOf, highlights }. */
 function auditScreens() {
   const roots = [...document.querySelectorAll('[data-screen]')].filter(visible);
@@ -45,6 +45,8 @@ function auditScreens() {
     cardRules.tileRainbow(ctx);
     cardRules.eyebrow(ctx);
     textRules.emoji(ctx);
+    genericRules.look(ctx);
+    uxRules.page(ctx);
 
     const dedupe = (items) => {
       const seen = new Set();

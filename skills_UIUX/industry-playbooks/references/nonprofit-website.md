@@ -1,35 +1,37 @@
-# Nonprofit Website Playbook
+# Playbook website phi lợi nhuận
 
-> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `nonprofit-website`). Dùng khi: Domain playbook cho NGO, charity, association và social-impact organization. Dùng khi website cần giải thích mission, programmes, impact, transparency và chuyển user sang donate, volunteer, partner hoặc seek-help action một cách đáng tin cậy và không thao túng cảm xúc.
+> Hướng dẫn con của skill `industry-playbooks` (trước đây là skill `nonprofit-website`). Dùng cho tổ chức phi chính phủ, từ thiện, hiệp hội và tổ chức tác động xã hội. Website giải thích sứ mệnh, chương trình, tác động, sự minh bạch và đưa người xem tới quyên góp, tình nguyện, hợp tác hoặc xin hỗ trợ một cách đáng tin, không thao túng cảm xúc.
 
-## Primary journeys
+## Hành trình chính
 
-- Supporter: mission → impact → trust → donate/volunteer.
-- Partner: programme fit → evidence → collaboration contact.
-- Beneficiary: find help/service → eligibility → access path.
+- Người ủng hộ: sứ mệnh → tác động → tin cậy → quyên góp, tình nguyện.
+- Đối tác: chương trình phù hợp → bằng chứng → liên hệ hợp tác.
+- Người cần hỗ trợ: tìm dịch vụ → điều kiện → cách tiếp cận.
 
-Không trộn các audience này thành một CTA duy nhất.
+Không trộn các nhóm này vào một nút duy nhất.
 
-## Trust architecture
+## Nền tảng tin cậy
 
-Use impact data with source/context, reports, governance, partners, programme evidence và clear contact information. Financial/transparency documents phải findable nếu relevant.
+Dùng số liệu tác động có nguồn và ngữ cảnh, báo cáo, cơ cấu quản trị, đối tác, bằng chứng về chương trình và thông tin liên hệ rõ.
+Tài liệu tài chính, minh bạch phải dễ tìm nếu có.
 
-## Storytelling
+## Kể chuyện
 
-Human stories nên tôn trọng dignity/consent, không dùng shock/guilt như default conversion tactic. Balance story với systemic/program evidence.
+Câu chuyện con người phải tôn trọng phẩm giá và sự đồng ý, không lấy gây sốc hay gây tội lỗi làm cách thuyết phục mặc định. Cân
+bằng câu chuyện với bằng chứng ở tầm hệ thống và chương trình.
 
-## Donation UX
+## Quyên góp
 
-- Amount/options understandable.
-- Recurring vs one-time distinction clear.
-- Explain what happens after donate.
-- Fees/data consent transparent.
-- Confirmation + receipt/support info.
+- Mức tiền và lựa chọn dễ hiểu.
+- Phân biệt rõ một lần và định kỳ.
+- Nói điều gì xảy ra sau khi quyên góp.
+- Minh bạch về phí và việc dùng dữ liệu.
+- Có xác nhận, biên nhận và thông tin hỗ trợ.
 
-## Acceptance criteria
+## Tiêu chí đạt
 
-- [ ] Mission và actual programmes liên kết rõ.
-- [ ] Impact claims có evidence/context.
-- [ ] Donate/volunteer/seek-help paths phân biệt.
-- [ ] Transparency information findable.
-- [ ] Storytelling không dùng dark emotional manipulation.
+- [ ] Sứ mệnh gắn rõ với chương trình thật.
+- [ ] Tuyên bố tác động có bằng chứng, ngữ cảnh.
+- [ ] Tách rõ đường quyên góp, tình nguyện, xin hỗ trợ.
+- [ ] Dễ tìm thông tin minh bạch.
+- [ ] Cách kể chuyện không thao túng cảm xúc.

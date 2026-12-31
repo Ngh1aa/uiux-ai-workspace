@@ -104,6 +104,18 @@ Một file cho cả dự án: điền dần khi làm, giao kèm khi xong. Quy tr
 - Phong cách lấy từ: (brief, mẫu tham khảo theo workflows/from-reference.md, hay bộ gu trong foundations/styles/)
 - Giả định đã dùng:
 
+## 1a. Vai trò người dùng
+
+Điền trước khi chia khối, theo \`${repo}/workflows/user-roles.md\`. Đường đi ghi tên file, cách nhau bằng dấu \`>\`.
+
+| Vai trò | Hoàn cảnh, thiết bị | Việc cần xong | Lo gì khi bấm | Cần thấy gì để yên tâm | Đường đi | Nguồn |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- Màn đầu trả lời câu hỏi nào của vai trò chính:
+- Khối đã bỏ vì không giúp vai trò nào:
+- Đi thử trong vai (mỗi vai trò một dòng, \`PASS / FAIL / UNKNOWN\`, bước kẹt, cách sửa):
+
 ${kinds.includes('website') ? `## 1b. Website: hỏi trước và sơ đồ trang
 
 Theo \`${repo}/workflows/website-system.md\`. Chưa có hai câu trả lời đầu thì chưa dựng thị giác.
@@ -112,7 +124,7 @@ Theo \`${repo}/workflows/website-system.md\`. Chưa có hai câu trả lời đ�
 - Phong cách lấy từ đâu (mẫu theo from-reference, bộ gu, hay tự gợi ý):
 - Cách bàn giao (HTML tĩnh, Tailwind, khác):
 
-| Trang | File | Nhãn ở menu | Việc chính của khách | Loại trang | Đường vào |
+| Trang | File | Nhãn ở menu | Vai trò và việc của họ ở trang này | Loại trang | Đường vào |
 |---|---|---|---|---|---|
 | Trang chủ | index.html | | | | |
 

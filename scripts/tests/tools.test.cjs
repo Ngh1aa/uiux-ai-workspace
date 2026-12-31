@@ -298,3 +298,56 @@ test('design-check: mặc định soát chuẩn chất lượng; --style lạ th
   runGate([path.join(dir, 'mobile.html'), '--skip-render', '--quiet', '--style', 'toi-gian']);
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'qa/design-check.json'), 'utf8')).style, 'toi-gian');
 });
+
+const roleCheck = require('../role-check.cjs');
+const ROLE_HEAD = '## 1a. Vai trò người dùng\n\n| Vai trò | Hoàn cảnh, thiết bị | Việc cần xong | Lo gì khi bấm | Cần thấy gì để yên tâm | Đường đi | Nguồn |\n|---|---|---|---|---|---|---|\n';
+function roleSite(t, rows, pages = { 'index.html': '<a href="ban.html">Bàn</a>', 'ban.html': '<h2 id="gia">Giá</h2><a href="index.html">Về</a>' }) {
+  const dir = tmp(t);
+  for (const [name, body] of Object.entries(pages)) fs.writeFileSync(path.join(dir, name), body);
+  fs.writeFileSync(path.join(dir, 'DESIGN-NOTES.md'), `# Ghi chú\n\n${ROLE_HEAD}${rows}\n\n## 2. Khác\n`);
+  return roleCheck.check(Object.keys(pages).map((name) => path.join(dir, name)), path.join(dir, 'DESIGN-NOTES.md'));
+}
+
+test('role-check: đường đi có thật thì PASS; bảng trống hoặc không có ghi chú thì UNKNOWN', (t) => {
+  const row = (who, walk) => `| ${who} | Tối, điện thoại | Biết giá | Phí phát sinh | Giá gồm gì | ${walk} | brief |\n`;
+  const good = roleSite(t, row('Người mua lần đầu', 'index.html > ban.html#gia') + row('Khách cũ', '`ban.html` → index.html'));
+  assert.equal(good.status, 'PASS');
+  assert.deepEqual(good.warnings, []);
+  assert.equal(roleSite(t, '| | | | | | | |\n').status, 'UNKNOWN');
+  assert.equal(roleCheck.check(['x.html'], path.join(tmp(t), 'DESIGN-NOTES.md')).status, 'UNKNOWN');
+});
+
+test('role-check: báo trang không có, ngõ cụt, thiếu #id, vai trò điền dở và trang không ai dùng', (t) => {
+  const rules = (result, key = 'errors') => result[key].map((i) => i.rule);
+  const row = (walk, job = 'Biết giá') => `| Người mua | Tối | ${job} | Phí | Giá | ${walk} | brief |\n`;
+  assert.deepEqual(rules(roleSite(t, row('index.html > thanh-toan.html'))), ['role-page-missing']);
+  assert.deepEqual(rules(roleSite(t, row('index.html > ban.html#khong-co'))), ['role-page-missing']);
+  const pages = { 'index.html': '<p>Không có liên kết</p>', 'ban.html': '<p>Bàn</p>' };
+  assert.deepEqual(rules(roleSite(t, row('index.html > ban.html'), pages)), ['role-dead-end']);
+  const half = rules(roleSite(t, row('index.html', '')), 'warnings');
+  for (const rule of ['role-incomplete', 'role-too-short', 'page-no-role']) assert.ok(half.includes(rule), rule);
+});
+
+test('role-check: khung của new-project có bảng vai trò mà role-check đọc được', (t) => {
+  const dir = path.join(tmp(t), 'web');
+  project.create(dir, ['website']);
+  const notes = fs.readFileSync(path.join(dir, 'DESIGN-NOTES.md'), 'utf8');
+  assert.deepEqual(roleCheck.readRoles(notes), []);
+  assert.match(notes, /workflows\/user-roles\.md/);
+});
+
+test('design-check: nêu lớp còn thiếu và đọc nguồn phong cách, bỏ qua chữ gợi ý của khung', (t) => {
+  const layers = [
+    { name: 'Render (taste-check)', required: true, status: 'PASS', axe: 'MISSING' },
+    { name: 'Thương hiệu (check-brand)', required: false, status: 'UNKNOWN' },
+    { name: 'Vai trò người dùng (role-check)', required: false, status: 'UNKNOWN' },
+  ];
+  assert.deepEqual(gate.gaps(layers), ['axe', 'brand.css', 'vai trò người dùng']);
+  assert.equal(gate.verdict(layers), 'CHECKER_PASS');
+  const dir = tmp(t);
+  const notes = (text) => { fs.writeFileSync(path.join(dir, 'DESIGN-NOTES.md'), text); return gate.styleSource({ style: '', styleSource: '' }, dir); };
+  assert.equal(notes('- Phong cách lấy từ: (brief, mẫu)\n'), '');
+  assert.equal(notes('- Phong cách lấy từ: tự đề xuất\n'), '');
+  assert.equal(notes('- Phong cách lấy từ: brief mục 3\n'), 'brief mục 3');
+  assert.equal(gate.styleSource({ style: 'toi-gian', styleSource: '' }, dir), 'bộ gu toi-gian');
+});
